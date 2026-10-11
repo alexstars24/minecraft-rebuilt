@@ -1,0 +1,90 @@
+{
+  "id": "e33a03a9-df60-41c9-ae25-9333ba239735",
+  "ownedName": "Disposable dragon completion audit",
+  "busy": false,
+  "assertions": 8,
+  "failures": [],
+  "observations": [
+    {
+      "label": "ready",
+      "dimension": "overworld"
+    },
+    {
+      "label": "start exit",
+      "dimension": "overworld"
+    },
+    {
+      "label": "owned save identified",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "saved End victory identified",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "earned exit touched",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original poem and credits displayed",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "finished exit",
+      "dimension": "end"
+    },
+    {
+      "label": "start hide",
+      "dimension": "end"
+    },
+    {
+      "label": "finished hide",
+      "dimension": "end"
+    },
+    {
+      "label": "start skip",
+      "dimension": "end"
+    },
+    {
+      "label": "owned save identified",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "ending ready to skip",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "returned home alive",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "home and completion flag survive reload",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "completion circuit finished",
+      "dimension": "overworld",
+      "cycle": 0
+    },
+    {
+      "label": "finished skip",
+      "dimension": "overworld"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+✔ remapped controls drive movement with the old key released, restore defaults, and retain event modifiers (28.8005ms)
+✔ hold and toggle modes use normal player crouch and sprint physics without modifying physical keys (18.2305ms)
+✔ new options and bindings persist while new defaults merge with old saves and each load owns its bindings (1.027083ms)
+✔ sound category sliders alter their own channels and subtitles remain available with master volume muted (1.631208ms)
+✔ malformed saved settings cannot create invalid viewports, frame limits or shared bindings (0.591167ms)
+✔ volume updates silence and restore already playing effects without waiting for another sound event (1.918834ms)
+(node:70710) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ clear daytime hides stars, midnight reveals them, rain obscures them, and midnight wraps continuously (3.408417ms)
+✔ original cloud cells join without internal walls and occupy a four-block layer (2.274166ms)
+✔ stars are deterministic varied quads distributed around the full sky (30.433125ms)
+✔ moon cycle advances at dawn and survives world serialization (2.663584ms)
+✔ footsteps follow real distance with unchanged original playback pitch (0.788875ms)
+✔ positional sound faces the same direction and up vector as the game camera (0.999167ms)
+✔ classic menu, survival and creative music pools use distinct original media and all assets match Mojang hashes (354.813917ms)
+✔ old six-chunk defaults increase to eight while deliberate other view distances survive (1.237208ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 826.842042

@@ -1,0 +1,75 @@
+{
+  "id": "e33a03a9-df60-41c9-ae25-9333ba239735",
+  "ownedName": "Disposable dragon completion audit",
+  "busy": false,
+  "assertions": 5,
+  "failures": [],
+  "observations": [
+    {
+      "label": "ready",
+      "dimension": "overworld"
+    },
+    {
+      "label": "start restore",
+      "dimension": "overworld"
+    },
+    {
+      "label": "owned save identified",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "finished restore",
+      "dimension": "end"
+    },
+    {
+      "label": "start arena",
+      "dimension": "end"
+    },
+    {
+      "label": "owned save identified",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "ten crystals and live dragon present",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "finished arena",
+      "dimension": "end"
+    },
+    {
+      "label": "start hide",
+      "dimension": "end"
+    },
+    {
+      "label": "finished hide",
+      "dimension": "end"
+    },
+    {
+      "label": "start dragon",
+      "dimension": "end"
+    },
+    {
+      "label": "owned save identified",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "articulated perched dragon rendered",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "finished dragon",
+      "dimension": "end"
+    }
+  ]
+}

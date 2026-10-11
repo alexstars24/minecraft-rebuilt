@@ -1,0 +1,356 @@
+{
+  "records": [
+    {
+      "action": "Initial boundary lighting",
+      "label": "Initial snow and pool",
+      "support": 1,
+      "snow": 23,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 0,
+      "meshes": 4
+    },
+    {
+      "action": "Snow restored cycle 1",
+      "label": "Support restored",
+      "support": 1,
+      "snow": 23,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 0,
+      "meshes": 4
+    },
+    {
+      "action": "Snow support broken cycle 1",
+      "label": "Support broken",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 0,
+      "meshes": 4
+    },
+    {
+      "action": "Build order changed cycle 1",
+      "label": "Build order reversed",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        1,
+        0
+      ],
+      "saves": 0,
+      "meshes": 4
+    },
+    {
+      "action": "Save roundtrip cycle 1",
+      "label": "Save reloaded",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        1,
+        0
+      ],
+      "saves": 1,
+      "meshes": 4
+    },
+    {
+      "action": "Snow restored cycle 2",
+      "label": "Support restored",
+      "support": 1,
+      "snow": 23,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        1,
+        0
+      ],
+      "saves": 1,
+      "meshes": 4
+    },
+    {
+      "action": "Snow support broken cycle 2",
+      "label": "Support broken",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        1,
+        0
+      ],
+      "saves": 1,
+      "meshes": 4
+    },
+    {
+      "action": "Build order changed cycle 2",
+      "label": "Build order reversed",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 1,
+      "meshes": 4
+    },
+    {
+      "action": "Save roundtrip cycle 2",
+      "label": "Save reloaded",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 2,
+      "meshes": 4
+    },
+    {
+      "action": "Snow restored cycle 3",
+      "label": "Support restored",
+      "support": 1,
+      "snow": 23,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 2,
+      "meshes": 4
+    },
+    {
+      "action": "Snow support broken cycle 3",
+      "label": "Support broken",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 2,
+      "meshes": 4
+    },
+    {
+      "action": "Build order changed cycle 3",
+      "label": "Build order reversed",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        1,
+        0
+      ],
+      "saves": 2,
+      "meshes": 4
+    },
+    {
+      "action": "Save roundtrip cycle 3",
+      "label": "Save reloaded",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        1,
+        0
+      ],
+      "saves": 3,
+      "meshes": 4
+    },
+    {
+      "action": "Final source snow restored cycle 1",
+      "label": "Support restored",
+      "support": 1,
+      "snow": 23,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 0,
+      "meshes": 4
+    },
+    {
+      "action": "Final source support broken cycle 1",
+      "label": "Support broken",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 0,
+      "meshes": 4
+    },
+    {
+      "action": "Final source build order cycle 1",
+      "label": "Build order reversed",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        1,
+        0
+      ],
+      "saves": 0,
+      "meshes": 4
+    },
+    {
+      "action": "Final source save roundtrip cycle 1",
+      "label": "Save reloaded",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        1,
+        0
+      ],
+      "saves": 1,
+      "meshes": 4
+    },
+    {
+      "action": "Final source snow restored cycle 2",
+      "label": "Support restored",
+      "support": 1,
+      "snow": 23,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        1,
+        0
+      ],
+      "saves": 1,
+      "meshes": 4
+    },
+    {
+      "action": "Final source support broken cycle 2",
+      "label": "Support broken",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        1,
+        0
+      ],
+      "saves": 1,
+      "meshes": 4
+    },
+    {
+      "action": "Final source build order cycle 2",
+      "label": "Build order reversed",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 1,
+      "meshes": 4
+    },
+    {
+      "action": "Final source save roundtrip cycle 2",
+      "label": "Save reloaded",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 2,
+      "meshes": 4
+    },
+    {
+      "action": "Final source snow restored cycle 3",
+      "label": "Support restored",
+      "support": 1,
+      "snow": 23,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 2,
+      "meshes": 4
+    },
+    {
+      "action": "Final source support broken cycle 3",
+      "label": "Support broken",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        0,
+        1
+      ],
+      "saves": 2,
+      "meshes": 4
+    },
+    {
+      "action": "Final source build order cycle 3",
+      "label": "Build order reversed",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        1,
+        0
+      ],
+      "saves": 2,
+      "meshes": 4
+    },
+    {
+      "action": "Final source save roundtrip cycle 3",
+      "label": "Save reloaded",
+      "support": 0,
+      "snow": 0,
+      "borderSky": 12,
+      "neighborSky": 12,
+      "buildOrder": [
+        1,
+        0
+      ],
+      "saves": 3,
+      "meshes": 4
+    }
+  ],
+  "subtitle": "Cow moos >",
+  "errors": []
+}

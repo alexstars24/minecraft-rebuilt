@@ -1,0 +1,33 @@
+✔ snow layers lose support immediately at positive and negative chunk edges, without drops; full snow blocks remain (31.066375ms)
+✔ snow placement checks full upper surfaces and responds to slab state changes and leaf removal (11.695208ms)
+✔ old saves with natural snow hovering above an edited support recover on chunk generation and stay fixed on reload (94.76875ms)
+✔ underwater skylight agrees at chunk faces in either build order, including unmeshed neighbors and reload (1391.236958ms)
+✔ torch light crosses diagonal chunk edges, disappears after removal and dirty neighbors rebuild (150.661166ms)
+✔ glass transmits direct skylight, water attenuates one level and stale lighting cannot hide an edited roof (81.943167ms)
+✔ lighting work yields before publication so streaming can spread large light updates across frames (85.167291ms)
+✔ a light job invalidated by an edit keeps the last complete light map and never labels stale output as current (66.73ms)
+✔ generation yields without publishing partial terrain, preserving all dimensions and seeds (258.47225ms)
+✔ collision or editing can finish a pending chunk safely and interrupted work resumes (400.466417ms)
+✔ lighting reuses valid results and rebuilds after adjacent emission edits (483.530375ms)
+✔ lava contact hurts immediately, repeats every half second, ignites and survives reload (54.919542ms)
+✔ lava has greater drag and slower rising than water; Creative cannot burn (15.75575ms)
+✔ a fall entering lava applies contact damage immediately and dissipates falling distance (10.325209ms)
+✔ holding jump against a one-block lava shoreline lets the player climb out (8.330958ms)
+✔ entering water extinguishes a burning player without a delayed extra fire tick (5.850917ms)
+✔ rendered snow retains all eight heights and does not hide taller faces beside thinner snow (71.849458ms)
+✔ incremental chunk meshes publish atomically and discard intervening block or state changes (529.624625ms)
+✔ streaming preserves a partially built chunk until completion without displaying partial geometry (273.309875ms)
+✔ new distant terrain is loaded before recurring distant foliage edits, then those edits are rebuilt (2.112417ms)
+✔ damage and selection follow the half slab instead of enclosing an empty half cube (1.680375ms)
+✔ stair boundary has no internal box faces or seam across a coplanar front (1.473666ms)
+✔ sloped fluid meshes share identical edge heights, omit internal walls and use rotated original flow UVs (300.963208ms)
+✔ suspended fluid has a visible underside and source pools keep still texture UVs (47.172084ms)
+✔ lava uses opaque depth-writing geometry while water retains translucent geometry (75.014125ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2088.849292

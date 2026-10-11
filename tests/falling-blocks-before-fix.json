@@ -1,0 +1,98 @@
+{
+  "updatedAt": "2026-10-11T01:56:10.357Z",
+  "cases": [
+    {
+      "name": "falling motion",
+      "trace": [
+        {
+          "tick": 1,
+          "positions": [
+            6
+          ]
+        },
+        {
+          "tick": 2,
+          "positions": [
+            4
+          ]
+        },
+        {
+          "tick": 3,
+          "positions": [
+            4
+          ]
+        },
+        {
+          "tick": 4,
+          "positions": [
+            4
+          ]
+        },
+        {
+          "tick": 5,
+          "positions": [
+            4
+          ]
+        },
+        {
+          "tick": 6,
+          "positions": [
+            4
+          ]
+        },
+        {
+          "tick": 7,
+          "positions": [
+            4
+          ]
+        },
+        {
+          "tick": 8,
+          "positions": [
+            4
+          ]
+        },
+        {
+          "tick": 9,
+          "positions": [
+            4
+          ]
+        },
+        {
+          "tick": 10,
+          "positions": [
+            4
+          ]
+        },
+        {
+          "tick": 11,
+          "positions": [
+            4
+          ]
+        },
+        {
+          "tick": 12,
+          "positions": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "torch landing",
+      "torch": false,
+      "gravelAtFloor": true,
+      "drops": []
+    },
+    {
+      "name": "bottom slab landing",
+      "sandY": [
+        5
+      ]
+    },
+    {
+      "name": "reload before fall",
+      "unsupportedSandStillAt8": true
+    }
+  ]
+}

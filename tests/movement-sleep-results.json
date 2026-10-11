@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-10-11T01:52:14.766Z",
+  "engine": {
+    "passed": 185,
+    "failed": 0,
+    "newMovementAndSleepTests": 27,
+    "report": "tests/last-test-run.txt"
+  },
+  "nativeInApp": {
+    "fixture": {
+      "observations": 229,
+      "assertions": 99,
+      "failures": 0,
+      "errors": [],
+      "report": "tests/movement-sleep-in-app-observations.json"
+    },
+    "normalGame": {
+      "settingsObservations": 16,
+      "commands": 22,
+      "logs": [],
+      "report": "tests/movement-settings-commands-in-app.json",
+      "assertions": 28,
+      "failures": 0
+    },
+    "combinedAssertions": 127,
+    "combinedFailures": 0,
+    "liveSleepMilliseconds": [
+      5020,
+      5020,
+      5034
+    ]
+  },
+  "limitations": [
+    "Fixtures exercise production controllers with scripted tick input; they do not establish captured manual gameplay.",
+    "Chrome was not opened in this pass. Native camera rotation, full-block auto-jump during captured gameplay and automatic recapture after bed waking remain unverified.",
+    "Original motion-planner lookahead/cone and sleep camera/fade/exit details still need broader behavioral comparison.",
+    "Bed occupancy, bouncing, dimensions, complete settings, full terrain/entity parity and the broader goal remain incomplete."
+  ],
+  "sourceSHA256": {
+    "src/auto-jump.js": "e59acde51e4698e46bee1f6345231babc9a9e7ccfdc65aa93022020acb988785",
+    "src/player.js": "24e6a6291370242118fa03c2dab0d5db21f769d84a5e2243632f87b618f8b509",
+    "src/sleep.js": "0933680edc2231022e7f8fddee5279110f65d3c075e68a7112b591a2d4a9f19e",
+    "src/main.js": "801a2dd4fbd2871b0ae75d5b4911561d2030113a3eccaad3f8aa1472ca11ba23",
+    "src/ui.js": "607e4eac1ab6e936d78b732fa9f3030f3716f7820b925b9029fe3dc3890ed52d",
+    "src/avatar.js": "1604bee1ff81ed1ad279e44fab746a3b93a431f27db50ac2e2e0a6cfabcf58a3",
+    "src/style.css": "298b94295c4d210a86751b5f655eaf8108ba2b69bb66f548f39274a2841b49ae",
+    "src/weather.js": "09cf0aa1bfd9fe0a67cd0e6bac462da10afc9936677ca316bccddf58ceacd98f",
+    "src/world.js": "cdd074ebb2aba7434f97d29ffe493aac8e97212504460a2c23c3c1417429c688",
+    "src/storage.js": "5bdadac790873d74045aeda6ef2d74521058bc2a876b535281e259694c1cb2df",
+    "tests/movement.test.mjs": "bbc7cf59e2ff74b8e28760e7080f186c72ad732ed51f44dcd02e916e5c907e80",
+    "tests/sleep.test.mjs": "09cd8ad942ffe1ed678e93a0a35f69c1e466357a601c0eea8ebb324799b6cc6f",
+    "tests/settings.test.mjs": "7450ff4d8ebdcb1b378d567409abd5694299e37f74a8a7ccdcf39e0daa337460",
+    "tests/movement-sleep-fixture.html": "159d12967bb4716eda02e4d12160dbb503dd55e2e1f4cce29a5ff33e9399540a"
+  }
+}

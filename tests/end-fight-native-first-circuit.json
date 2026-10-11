@@ -1,0 +1,260 @@
+{
+  "id": "e33a03a9-df60-41c9-ae25-9333ba239735",
+  "ownedName": "Disposable dragon completion audit",
+  "busy": false,
+  "assertions": 32,
+  "failures": [
+    {
+      "label": "original poem and credits displayed",
+      "dimension": "end",
+      "assertion": true,
+      "pass": false
+    },
+    {
+      "label": "action error",
+      "dimension": "end",
+      "assertion": true,
+      "pass": false,
+      "error": "Error: original poem and credits displayed\n    at check (http://127.0.0.1:4173/tests/end-fight-fixture.html:97:26)\n    at Object.cycleResume (http://127.0.0.1:4173/tests/end-fight-fixture.html:310:11)\n    at async button.onclick (http://127.0.0.1:4173/tests/end-fight-fixture.html:397:13)"
+    }
+  ],
+  "observations": [
+    {
+      "label": "ready",
+      "dimension": "overworld"
+    },
+    {
+      "label": "start restore",
+      "dimension": "overworld"
+    },
+    {
+      "label": "owned save identified",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "finished restore",
+      "dimension": "end"
+    },
+    {
+      "label": "start dragon",
+      "dimension": "end"
+    },
+    {
+      "label": "owned save identified",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "articulated perched dragon rendered",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "finished dragon",
+      "dimension": "end"
+    },
+    {
+      "label": "start hide",
+      "dimension": "end"
+    },
+    {
+      "label": "finished hide",
+      "dimension": "end"
+    },
+    {
+      "label": "start audio",
+      "dimension": "end"
+    },
+    {
+      "label": "original media decoded mob.enderdragon.hurt",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original media decoded mob.enderdragon.death",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original media decoded mob.enderdragon.flap",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original media decoded mob.enderdragon.growl",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original media decoded xp.pickup",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original credits music exists",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "finished audio",
+      "dimension": "end"
+    },
+    {
+      "label": "start cycle",
+      "dimension": "end"
+    },
+    {
+      "label": "owned save identified",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "crystal shot consumed 0",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "crystal shot consumed 1",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "crystal shot consumed 2",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "crystal shot consumed 3",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "crystal shot consumed 4",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "crystal shot consumed 5",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "crystal shot consumed 6",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "crystal shot consumed 7",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "crystal shot consumed 8",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "crystal shot consumed 9",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "head reachable by melee",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "head reachable by melee",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "head reachable by melee",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "head reachable by melee",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "mid-fight save retained damage",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "death sequence restored before reward",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "dragon defeated and exit earned",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "first reward remains physical and saved",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "dragon egg generated",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "victory persisted without a second dragon",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original poem and credits displayed",
+      "dimension": "end",
+      "assertion": true,
+      "pass": false
+    },
+    {
+      "label": "action error",
+      "dimension": "end",
+      "assertion": true,
+      "pass": false,
+      "error": "Error: original poem and credits displayed\n    at check (http://127.0.0.1:4173/tests/end-fight-fixture.html:97:26)\n    at Object.cycleResume (http://127.0.0.1:4173/tests/end-fight-fixture.html:310:11)\n    at async button.onclick (http://127.0.0.1:4173/tests/end-fight-fixture.html:397:13)"
+    },
+    {
+      "label": "finished cycle",
+      "dimension": "end"
+    }
+  ]
+}

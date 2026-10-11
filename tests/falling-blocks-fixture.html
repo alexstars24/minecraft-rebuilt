@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>Falling block and landing audit</title>
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+    </script>
+    <style>
+      body {
+        margin: 0;
+        background: #111;
+      }
+      canvas {
+        display: block;
+      }
+      #toolbar,
+      #report {
+        position: fixed;
+        z-index: 2;
+        color: #fff;
+        background: #222e;
+        padding: 8px;
+        font:
+          12px Helvetica,
+          sans-serif;
+      }
+      #toolbar {
+        top: 8px;
+        left: 8px;
+      }
+      #report {
+        bottom: 8px;
+        left: 8px;
+        max-height: 38vh;
+        overflow: hidden;
+        white-space: pre-wrap;
+        pointer-events: none;
+      }
+      button,
+      select {
+        margin: 2px;
+        padding: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="toolbar">
+      <label
+        >Landing
+        <select id="scenario">
+          <option>Floor</option>
+          <option>Torch</option>
+          <option>Bottom slab</option>
+          <option>Top slab</option>
+          <option>Fence</option>
+          <option>One snow layer</option>
+          <option>Eight snow layers</option>
+          <option>Water</option>
+          <option>Stack</option>
+          <option>Suffocation</option>
+        </select></label
+      ><button id="reset">Reset</button
+      ><button id="step">Advance one tick</button
+      ><button id="eight">Advance eight ticks</button
+      ><button id="finish">Finish fall</button
+      ><button id="reload">Save and reload</button
+      ><button id="edge">Switch chunk edge</button
+      ><button id="live">Run in real time</button
+      ><button id="escape">Walk out of sand</button>
+      <button id="database">Verify IndexedDB reload</button>
+    </div>
+    <pre id="report">Loading supplied textures...</pre>
+    <script type="module">
+      import * as THREE from "three";
+      import { World } from "../src/world.js";
+      import { Player } from "../src/player.js";
+      import { Entities } from "../src/entities.js";
+      import { B } from "../src/blocks.js";
+      import { defaults } from "../src/storage.js";
+      import { saveWorld, loadWorld, deleteWorld } from "../src/storage.js";
+      import { VoxelRenderer } from "../src/render.js";
+      const settings = {
+        ...defaults,
+        renderDistance: 2,
+        music: 0,
+        particles: "Minimal",
+      };
+      const renderer = new VoxelRenderer(
+        document.querySelector("#game"),
+        settings,
+      );
+      await renderer.init();
+      const game = {
+        renderer,
+        settings,
+        player: null,
+        world: null,
+        audio: { play() {} },
+        ui: { refreshHUD() {} },
+      };
+      const entities = new Entities(game);
+      let scenario = "Floor",
+        edge = 15,
+        ticks = 0,
+        saves = 0,
+        running = false,
+        started = 0,
+        elapsed = null,
+        last = performance.now(),
+        accumulator = 0,
+        world,
+        player,
+        cameraPlayer,
+        trace = [],
+        dropEvents = [],
+        databaseChecks = [];
+      function build() {
+        renderer.bind(world);
+        for (const cx of [
+          Math.floor(edge / 16) - 1,
+          Math.floor(edge / 16),
+          Math.floor(edge / 16) + 1,
+        ])
+          renderer.build(world.generate(cx, 0));
+      }
+      function wire() {
+        game.world = world;
+        game.player = player;
+        world.onDrop = (id, pos, count) => {
+          dropEvents.push({ id, pos, count });
+          entities.drop(id, count, new THREE.Vector3(pos.x, pos.y, pos.z));
+        };
+      }
+      function reset() {
+        running = false;
+        ticks = 0;
+        elapsed = null;
+        trace = [];
+        dropEvents = [];
+        entities.clear();
+        world = new World({
+          type: "Superflat",
+          time: 6000,
+          randomTickSpeed: 0,
+          doWeatherCycle: false,
+        });
+        player = new Player(
+          world,
+          scenario === "Suffocation"
+            ? { x: edge + 0.5, y: 4, z: 0.5 }
+            : { x: edge + 2.5, y: 4, z: 2.5 },
+        );
+        player.hunger = 10;
+        cameraPlayer = new Player(
+          world,
+          { x: edge + 4.5, y: 6, z: 8.5 },
+          "Creative",
+        );
+        cameraPlayer.yaw = Math.atan2(4, 8);
+        cameraPlayer.pitch = 0;
+        if (scenario === "Torch") world.set(edge, 4, 0, B.TORCH);
+        if (scenario.includes("slab")) {
+          world.set(edge, 4, 0, B.OAK_SLAB);
+          if (scenario === "Top slab")
+            world.setState(edge, 4, 0, { half: "top" });
+        }
+        if (scenario === "Fence") world.set(edge, 4, 0, B.OAK_FENCE);
+        if (scenario.includes("snow")) {
+          world.set(edge, 4, 0, B.SNOW);
+          world.setState(edge, 4, 0, {
+            layers: scenario.startsWith("Eight") ? 8 : 1,
+          });
+        }
+        if (scenario === "Water")
+          for (let y = 4; y <= 8; y++) world.set(edge, y, 0, B.WATER);
+        world.set(edge, 11, 0, B.GRAVEL);
+        if (scenario === "Stack" || scenario === "Suffocation")
+          for (let y = 12; y <= (scenario === "Stack" ? 14 : 12); y++)
+            world.set(edge, y, 0, B.GRAVEL);
+        wire();
+        build();
+        report();
+      }
+      function tick() {
+        world.tick();
+        if (scenario === "Suffocation") player.tick(new Set());
+        entities.tick();
+        ticks++;
+        trace.push({
+          ticks,
+          falling: world.falling.entries.map((e) => ({
+            id: e.id,
+            y: e.pos.y,
+            velocity: e.vel.y,
+          })),
+          health: player.health,
+        });
+        if (running && !world.falling.entries.length && ticks > 2) {
+          running = false;
+          elapsed = Math.round(performance.now() - started);
+        }
+        report();
+      }
+      function report() {
+        const landed = [];
+        for (let y = 4; y <= 14; y++)
+          if (world.get(edge, y, 0) === B.GRAVEL) landed.push(y);
+        document.querySelector("#report").textContent = JSON.stringify(
+          {
+            scenario,
+            edge,
+            ticks,
+            saves,
+            running,
+            elapsed,
+            falling: world.falling.entries.map((e) => ({
+              id: e.id,
+              y: Number(e.pos.y.toFixed(5)),
+              velocity: Number(e.vel.y.toFixed(5)),
+              age: e.age,
+            })),
+            landed,
+            support: world.get(edge, 4, 0),
+            dropEvents: dropEvents.map((e) => ({ id: e.id, count: e.count })),
+            liveDrops: entities.drops.map((e) => ({
+              id: e.id,
+              count: e.count,
+            })),
+            rendered: renderer.fallingRenderer.views.size,
+            health: player.health,
+            player: player.pos,
+            sneaking: player.sneaking,
+            scheduled: world.fluidPending.size,
+            databaseChecks,
+          },
+          null,
+          2,
+        );
+      }
+      document.querySelector("#scenario").onchange = (e) => {
+        scenario = e.target.value;
+        reset();
+      };
+      document.querySelector("#reset").onclick = reset;
+      document.querySelector("#step").onclick = () => {
+        running = false;
+        tick();
+      };
+      document.querySelector("#eight").onclick = () => {
+        running = false;
+        for (let i = 0; i < 8; i++) tick();
+      };
+      document.querySelector("#finish").onclick = () => {
+        running = false;
+        for (let i = 0; i < 60; i++) tick();
+      };
+      document.querySelector("#edge").onclick = () => {
+        edge = edge === 15 ? -1 : 15;
+        reset();
+      };
+      document.querySelector("#reload").onclick = () => {
+        running = false;
+        const save = JSON.parse(JSON.stringify(world.serialize())),
+          entitySave = entities.serialize(),
+          p = player.serialize();
+        world = new World(save.meta);
+        world.restore(save);
+        player = new Player(world, p.pos);
+        player.restore(p);
+        cameraPlayer.world = world;
+        wire();
+        build();
+        entities.restore(entitySave);
+        saves++;
+        report();
+      };
+      document.querySelector("#live").onclick = () => {
+        reset();
+        running = true;
+        started = performance.now();
+        accumulator = 0;
+        report();
+      };
+      document.querySelector("#escape").onclick = () => {
+        for (let i = 0; i < 30; i++) {
+          world.tick();
+          player.tick(new Set(["KeyD"]));
+          entities.tick();
+          ticks++;
+        }
+        report();
+      };
+      document.querySelector("#database").onclick = async () => {
+        const id = "temporary-falling-audit-" + crypto.randomUUID();
+        const original = new World({
+          type: "Superflat",
+          randomTickSpeed: 0,
+          doWeatherCycle: false,
+        });
+        original.set(edge, 12, 0, B.SAND);
+        const auditPlayer = new Player(original, {
+          x: edge + 3.5,
+          y: 4,
+          z: 3.5,
+        });
+        try {
+          for (const stage of ["pending", "airborne", "landed"]) {
+            if (stage === "airborne")
+              for (let n = 0; n < 8; n++) original.tick();
+            if (stage === "landed")
+              for (let n = 0; n < 60; n++) original.tick();
+            await saveWorld(id, original, auditPlayer);
+            const saved = await loadWorld(id),
+              copy = new World(saved.meta);
+            copy.restore(saved);
+            databaseChecks.push({
+              stage,
+              equal:
+                JSON.stringify(copy.serialize()) ===
+                JSON.stringify(original.serialize()),
+            });
+          }
+        } catch (error) {
+          databaseChecks.push({ error: String(error) });
+        } finally {
+          await deleteWorld(id);
+          report();
+        }
+      };
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        if (running) {
+          accumulator += dt;
+          while (accumulator >= 0.05) {
+            accumulator -= 0.05;
+            tick();
+          }
+        }
+        entities.render(running ? accumulator / 0.05 : 1);
+        renderer.stream(cameraPlayer.pos, 2, 8);
+        renderer.update(
+          cameraPlayer,
+          dt,
+          false,
+          0,
+          running ? accumulator / 0.05 : 1,
+        );
+        report();
+        requestAnimationFrame(frame);
+      }
+      reset();
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

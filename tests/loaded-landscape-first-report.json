@@ -1,0 +1,99 @@
+{
+  "busy": false,
+  "assertions": 2,
+  "failures": [],
+  "observations": [
+    {
+      "label": "ready; no world or settings saved"
+    },
+    {
+      "label": "started terrain"
+    },
+    {
+      "label": "isolated unsaved world ready",
+      "assertion": true,
+      "pass": true,
+      "dimension": "overworld"
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 166,
+      "meshedChunks": 67
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 147,
+      "meshedChunks": 86
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 127,
+      "meshedChunks": 106
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 108,
+      "meshedChunks": 125
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 88,
+      "meshedChunks": 145
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 69,
+      "meshedChunks": 164
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 48,
+      "meshedChunks": 185
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 29,
+      "meshedChunks": 204
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 9,
+      "meshedChunks": 224
+    },
+    {
+      "label": "full eight-chunk view finished loading",
+      "assertion": true,
+      "pass": true,
+      "dimension": "overworld",
+      "loadingSeconds": 28.383900000035762,
+      "initialChunks": 233,
+      "pending": 0
+    },
+    {
+      "label": "native rendered movement measurement",
+      "dimension": "overworld",
+      "seconds": 20,
+      "fullyLoadedAtStart": true,
+      "resolution": 1,
+      "distance": 422.9567901234593,
+      "frames": 1200,
+      "fps": 60.00330018150997,
+      "p95": 17.099999999998545,
+      "worstFrame": 17.700000000004366,
+      "chunkWorkMaxMs": 7.899999976158142,
+      "peakChunks": 249
+    },
+    {
+      "label": "finished terrain"
+    }
+  ]
+}

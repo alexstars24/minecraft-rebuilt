@@ -1,0 +1,123 @@
+{
+  "date": "2026-10-11",
+  "reportCreatedAt": "2026-10-10T21:46:31.028Z",
+  "status": "Completed for the documented engine and in-app scope; captured rotation remains unverified",
+  "latestEngineTests": {
+    "passed": 145,
+    "failed": 0,
+    "log": "tests/last-test-run.txt",
+    "logSha256": "8b0975a508d8948b7c863c9e307bc3c4d8bc1715d10e41d36955ab1a629781a4",
+    "newCaptureRegressions": 10,
+    "newSnowRegressions": 9,
+    "newSnowRendererRegressions": 1
+  },
+  "method": "Independent production capture controller, snow placement, world, player physics, rendering, inventory recipes and random ticks. Native in-app buttons/keys and DOM/screenshot observations. The snow fixture uses an in-memory isolated world with a fixed viewing camera; actual game checks use the owned 127.0.0.1 audit profile.",
+  "nativeChecks": {
+    "snowObservations": 43,
+    "snowFullDepthRounds": 3,
+    "snowPlacementLayers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "landedY": [
+      4.875009118611176,
+      4.875009118611176,
+      4.875009118611176
+    ],
+    "saveReloadRounds": 3,
+    "supportRemovalRounds": 1,
+    "torchMeltRounds": 2,
+    "torchBlockLight": 12,
+    "ninthLayerAboveFullDepth": true,
+    "actualGameWorldLoad": true,
+    "actualGameInventoryCycles": 3,
+    "actualGameObservations": 7
+  },
+  "captureChanges": [
+    "Scoped promise rejection cannot cancel a newer request",
+    "Inventory recapture waits for the previous asynchronous unlock",
+    "Late menu grants release without enabling gameplay",
+    "Unexpected Escape/focus release remains distinct from inventory release",
+    "Request timeouts, legacy event errors, synchronous failures and transient limits remain recoverable"
+  ],
+  "snowChanges": [
+    "Visual and selection heights use the stored depth; collision excludes the top layer",
+    "Top/side placement, full-depth support, collision occupancy and cascaded support removal",
+    "Depth-preserving saves and single-layer legacy defaults",
+    "Shovel-only snowballs per layer and both snow crafting recipes",
+    "Thin snow preserves grass, thick snow decays covered grass",
+    "All layers melt on random ticks at completed block light 12 or greater; skylight does not melt them"
+  ],
+  "correctedFailure": {
+    "evidence": "tests/capture-timer-before-fix.json",
+    "finding": "Extracted browser timer calls used the MouseCapture instance as receiver, causing Illegal invocation and stopping world loading",
+    "correction": "Wrap the default browser timer functions",
+    "verification": "Receiver-sensitive regression, corrected native world entry and three inventory cycles",
+    "correctedRunStartedAfter": "2026-10-10T21:41:35.307Z",
+    "historicalErrorsRetained": [
+      {
+        "level": "error",
+        "message": "TypeError: Illegal invocation\n    at MouseCapture.request (http://127.0.0.1:4173/src/mouse-capture.js:64:10)\n    at Game.lock (http://127.0.0.1:4173/src/main.js:468:23)\n    at Game.load (http://127.0.0.1:4173/src/main.js:393:10)\n    at http://127.0.0.1:4173/src/ui.js:247:27\n    at HTMLButtonElement.<anonymous> (http://127.0.0.1:4173/src/ui.js:123:7)",
+        "timestamp": "2026-10-10T21:40:25.427Z",
+        "url": "http://127.0.0.1:4173/src/mouse-capture.js"
+      }
+    ]
+  },
+  "rawObservations": [
+    "tests/snow-depth-in-app-observations.json",
+    "tests/capture-wiring-in-app-observations.json"
+  ],
+  "screenshots": [
+    "tests/snow-depth-in-app.jpg",
+    "tests/snow-depth-final-in-app.jpg",
+    "tests/capture-wiring-in-app.jpg"
+  ],
+  "errorsAfterCorrection": [],
+  "sourceHashesAtReportCreation": {
+    "src/mouse-capture.js": "aac39d5bc2bd383a497d609c0398c70558cfbdca592a8159d8868b9fe8afd188",
+    "src/main.js": "ef05ce9ffd50dbd7864be9fc6611d94920ec6df3b8dd0a7a58a8b4bd2f59fbcb",
+    "src/snow-state.js": "7d568abcc6a1f8a31748e2044035860db6498e7d6b6c8f76cca4c5e0dde0e7e7",
+    "src/snow.js": "a6523858d817df645dd72b14ed8efc609a8bcbcb7dc10ab51a45d0311218396a",
+    "src/shapes.js": "2c44169c74ad283b8a8728ecf95e564e68eb555c45953aa17cff6828465376e8",
+    "src/player.js": "ba288cdc5495f26fac28b04edae92ad04e2c31865903989954ea15b66030b9a9",
+    "src/render.js": "74b8fc092ab226c16d1ab85c45805c7bc94a755331a42946ea687de85533140d",
+    "src/world.js": "0ff6a7975a2f99271c2cc5ebe14063b3d1e1f1cb29c6ad6ae8d53f71aa0368b9",
+    "src/agriculture.js": "b5604f987fcbe391e376c87216e9050cf63710a0212516d22be2e013e4f865bb",
+    "src/blocks.js": "10683e2c13dcfbb51ecf223648fedaf2f93cfe3132b79199f644fdf48f7cc824",
+    "src/inventory.js": "5213cba59ca5b0ff76c75a91ed098e323efc2519954b9bcca8a5357f143bc3de",
+    "assets/definitions.json": "cfb2371dff45f6a2a8adb0387b140f6de7167e317e6f5081673599dbcc6d9b5b",
+    "tests/mouse-capture.test.mjs": "d07f1bd1042223d5d51bdd27fb8e50e44d5bc6705882a669a1c66a8632f294fe",
+    "tests/snow.test.mjs": "acef541fa7263b74abfea558ba5350cc4ae2d7be480a61a9f752711731f63d2a",
+    "tests/render-boundary.test.mjs": "05bffbd6fb3386f5dc720fdb9878cbefde168a45663d5f3002da7ce588ae6041",
+    "tests/snow-fixture.html": "eaf8b8ab67873bae89d3cdc91d1dc9e548dba09a6a98bc323c48696ba4a78d6c"
+  },
+  "sourceHashScope": "Final source at report creation. The documented browser timer failure occurred before correction; successful native observations use the corrected source.",
+  "nativeCapture": {
+    "status": "Not verified this continuation",
+    "blocker": "The native Chrome app tool reports the Mac is locked and cannot automatically unlock it",
+    "cleanup": "One temporary diagnostic tab in the existing Chrome browser was closed. No new Chrome profile/window was launched. No human world was modified."
+  },
+  "notVerified": [
+    "Actual captured camera rotation/recovery on the new controller",
+    "Captured manual snow placement/mining, movement or combat",
+    "Native right/middle held inventory gestures",
+    "Snowfall accumulation/regeneration and snow golems",
+    "Snow melting in simulation-only chunks without a completed lighting map"
+  ],
+  "remainingLimitations": [
+    "Snow melting defers until a valid light map exists, rather than forcing costly synchronous lighting inside a random tick",
+    "Full Minecraft menu/settings, entities, world generation and progression remain incomplete"
+  ],
+  "references": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_Lock_API",
+    "https://www.w3.org/TR/pointerlock-2/",
+    "https://wiki.ronlab.site/content/minecraftwiki_en_all_maxi_2025-11/Snow"
+  ],
+  "sourcePolicy": "Gameplay/interface descriptions and generic browser API references only. No Minecraft implementation or recreation code was obtained or adapted. Supplied textures and official sound/music files remain preserved."
+}

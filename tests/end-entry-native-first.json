@@ -1,0 +1,440 @@
+{
+  "busy": false,
+  "id": "ad46c72f-f5b0-4400-b88b-c4ba384a6e62",
+  "assertions": 44,
+  "failures": [],
+  "observations": [
+    {
+      "label": "ready",
+      "dimension": "overworld",
+      "ownedName": "Disposable stronghold and End entry audit"
+    },
+    {
+      "label": "start create",
+      "dimension": "overworld"
+    },
+    {
+      "label": "test origin isolated",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "owned disposable record created",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "created",
+      "dimension": "overworld",
+      "ownedName": "Disposable stronghold and End entry audit"
+    },
+    {
+      "label": "finished create",
+      "dimension": "overworld"
+    },
+    {
+      "label": "start room",
+      "dimension": "overworld"
+    },
+    {
+      "label": "natural room has twelve portal frames",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true,
+      "center": {
+        "x": -964,
+        "y": -4,
+        "z": 964
+      }
+    },
+    {
+      "label": "natural room has a silverfish spawner",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "portal room view",
+      "dimension": "overworld",
+      "room": 37,
+      "turn": 2,
+      "position": {
+        "x": -963.5,
+        "y": -6,
+        "z": 972.5
+      }
+    },
+    {
+      "label": "finished room",
+      "dimension": "overworld"
+    },
+    {
+      "label": "start repeat",
+      "dimension": "overworld"
+    },
+    {
+      "label": "natural room has twelve portal frames",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true,
+      "center": {
+        "x": -964,
+        "y": -4,
+        "z": 964
+      }
+    },
+    {
+      "label": "natural room has a silverfish spawner",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "portal room view",
+      "dimension": "overworld",
+      "room": 37,
+      "turn": 2,
+      "position": {
+        "x": -963.5,
+        "y": -6,
+        "z": 972.5
+      }
+    },
+    {
+      "label": "cycle 1 twelve eyes consumed and ring activated",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 1 real portal trigger intersects player",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 1 controller entered the End",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 1 safe arrival and original west view",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 1 inventory retained",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 1 End edits and dimension persisted",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 1 filled frame persists after return",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 1 arrival clears old obstruction",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "natural room has twelve portal frames",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true,
+      "center": {
+        "x": -964,
+        "y": -4,
+        "z": 964
+      }
+    },
+    {
+      "label": "natural room has a silverfish spawner",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "portal room view",
+      "dimension": "overworld",
+      "room": 37,
+      "turn": 2,
+      "position": {
+        "x": -963.5,
+        "y": -6,
+        "z": 972.5
+      }
+    },
+    {
+      "label": "cycle 2 twelve eyes consumed and ring activated",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 2 real portal trigger intersects player",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 2 controller entered the End",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 2 safe arrival and original west view",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 2 inventory retained",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 2 End edits and dimension persisted",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 2 filled frame persists after return",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 2 arrival clears old obstruction",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "natural room has twelve portal frames",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true,
+      "center": {
+        "x": -964,
+        "y": -4,
+        "z": 964
+      }
+    },
+    {
+      "label": "natural room has a silverfish spawner",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "portal room view",
+      "dimension": "overworld",
+      "room": 37,
+      "turn": 2,
+      "position": {
+        "x": -963.5,
+        "y": -6,
+        "z": 972.5
+      }
+    },
+    {
+      "label": "cycle 3 twelve eyes consumed and ring activated",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 3 real portal trigger intersects player",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 3 controller entered the End",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 3 safe arrival and original west view",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 3 inventory retained",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 3 End edits and dimension persisted",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "cycle 3 filled frame persists after return",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "natural room has twelve portal frames",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true,
+      "center": {
+        "x": -964,
+        "y": -4,
+        "z": 964
+      }
+    },
+    {
+      "label": "natural room has a silverfish spawner",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "portal room view",
+      "dimension": "overworld",
+      "room": 37,
+      "turn": 2,
+      "position": {
+        "x": -963.5,
+        "y": -6,
+        "z": 972.5
+      }
+    },
+    {
+      "label": "three End entry circuits complete",
+      "dimension": "overworld"
+    },
+    {
+      "label": "finished repeat",
+      "dimension": "overworld"
+    },
+    {
+      "label": "start audio",
+      "dimension": "overworld"
+    },
+    {
+      "label": "original decoded audio end_portal.fill",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original decoded audio end_portal.open",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original decoded audio ender_eye.launch",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original decoded audio ender_eye.death",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original decoded audio ender_pearl.throw",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original decoded audio mob.silverfish.hit",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "original decoded audio mob.silverfish.kill",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "audio events checked",
+      "dimension": "overworld"
+    },
+    {
+      "label": "finished audio",
+      "dimension": "overworld"
+    },
+    {
+      "label": "start eye",
+      "dimension": "overworld"
+    },
+    {
+      "label": "Eye launched with production use action",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "Eye flight restored after reload",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "Eye flight view",
+      "dimension": "overworld",
+      "projectiles": {
+        "arrows": [],
+        "eyes": [
+          {
+            "pos": [
+              -1072.5,
+              73.52000000000001,
+              984.5
+            ],
+            "origin": [
+              -1081.5,
+              67.52000000000001,
+              984.5
+            ],
+            "target": [
+              -1069.5,
+              75.52000000000001,
+              984.5
+            ],
+            "age": 20,
+            "shatter": false
+          }
+        ],
+        "pearls": [],
+        "fireballs": []
+      }
+    },
+    {
+      "label": "finished eye",
+      "dimension": "overworld"
+    }
+  ]
+}

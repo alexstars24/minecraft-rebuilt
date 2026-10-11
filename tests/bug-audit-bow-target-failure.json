@@ -1,0 +1,115 @@
+{
+  "started": "2026-10-10T13:13:14.137Z",
+  "unitTests": {
+    "code": 0,
+    "seconds": 0.3,
+    "stdout": "✔ every registered block sound has original hit, break and step media, including glass (10.251625ms)\n✔ bow charge caps after one second, and arrows trace the full tick instead of tunnelling (4.741792ms)\n✔ lit furnaces emit light and double slabs stop skylight (19.809417ms)\n✔ texture animation preserves frame durations, ordered repeats and interpolation (0.191083ms)\n✔ sprite item model has pixel thickness and no walls across transparent holes (0.63425ms)\n✔ generation is deterministic, including chunks generated in different orders (25.564875ms)\n✔ world edits survive negative chunk boundaries and serialization (24.143833ms)\n✔ ray traversal supports cardinal rays and returns placement normals (0.121375ms)\n✔ Survival jump clears a full block and lands without damage (2.606334ms)\n✔ walking speed settles near 4.317 blocks/second (4.536959ms)\n✔ double-tap sprint stays active until forward movement stops (2.1575ms)\n✔ releasing crouch underneath a slab does not clip the player's head (2.311833ms)\n✔ player cannot tunnel through a wall during fast motion (1.122666ms)\n✔ fall damage begins beyond three blocks (0.46525ms)\n✔ crafting patterns trim empty offsets and consume exact quantities (0.244375ms)\n✔ tool tiers enforce ore drops and mining durations (0.061125ms)\n✔ empty-hand mining is defined for every block, including leaves, glass and plants (0.087125ms)\n✔ right click splits a stack and distributes one item (0.070833ms)\n✔ shift crafting fills inventory stacks while preserving the cursor (0.090334ms)\n✔ quick transfer preserves overflow, and pick block never fabricates Survival items (0.091333ms)\n✔ skylight is blocked by an enclosed roof while a torch illuminates the room (11.817708ms)\n✔ held blocks never masquerade as harvesting tools (0.064459ms)\n✔ ocean-origin seeds find a dry safe spawn (3.468583ms)\n✔ placed water spreads over a floor with decreasing levels and drains after source removal (21.256625ms)\n✔ water creates a falling column and flows after reaching solid ground (6.4755ms)\n✔ water touching source lava produces obsidian (2.502417ms)\n✔ closing a full inventory returns overflow instead of deleting items (0.077833ms)\n✔ tool durability is preserved by inventory transfers (0.061ms)\n✔ emptying a dead player's inventory includes equipment, crafting and cursor exactly once (0.086583ms)\n✔ an autosave keeps crafting and cursor stacks, including damaged tools (0.110042ms)\n✔ slab collision lands at half height, without using a full cube (1.07675ms)\n✔ walking automatically steps onto a half slab (1.035125ms)\n✔ door opening rotates its collision shape and is saved (1.078ms)\n✔ raycasting skips the empty half of a slab (0.997208ms)\n✔ replacing a container clears its block inventory and spills contents (0.981958ms)\n✔ breaking either half of a door removes the whole door (1.002291ms)\n✔ farmland hydrates at four blocks including diagonals, but not five blocks away or below soil (2.473834ms)\n✔ dry farmland retains a crop, dries one moisture stage per random tick, and reverts without a crop (0.606125ms)\n✔ crop growth uses hydration, neighbouring farmland, crowding, raw skylight, and the species age limit (0.758958ms)\n✔ bone meal advances crop stages, mature harvest returns replanting material, and losing soil drops the harvest (0.998167ms)\n✔ farmland collision is fifteen pixels tall and crop targeting grows without becoming solid (4.119833ms)\n✔ random tick speed samples three blocks per active section, can be disabled, and persists its sequence (2.098666ms)\n✔ sugar cane requires adjacent water and grows one block after sixteen random ticks up to height three (1.714166ms)\n✔ farm products connect to bone meal, bread, hay, paper, soup and baking recipes (0.285083ms)\n✔ animal and hostile faces point in their direction of travel, and zombie feet stay above the floor (3.280292ms)\n✔ feeding two cows consumes wheat, produces one baby after courtship and enforces adult cooldown (4.697458ms)\n✔ animals follow their food, remain saved outside the active radius, and chickens lay eggs (0.942708ms)\n✔ damage and selection follow the half slab instead of enclosing an empty half cube (0.967417ms)\n✔ stair boundary has no internal box faces or seam across a coplanar front (0.331833ms)\n✔ original colormaps supply distinct grass and foliage colors, with fixed birch and spruce leaves (0.8115ms)\n✔ biome colors blend across borders over a five by five neighborhood (0.152666ms)\n✔ logs show end grain on their axis and bark UVs run along horizontal pillars (0.142083ms)\n✔ leaves require a face-connected path within six edges; persistent leaves survive and serialize (7.637542ms)\n✔ leaf drops use each species sapling, independent sticks, and oak-only apples (0.428375ms)\n✔ legacy saves preserve player-built foliage while natural leaves remain eligible for decay (2.100167ms)\n✔ decaying leaves drop through the world, while removing a supporting log updates the distance (4.895834ms)\n✔ all saplings retain their species through bone meal and natural growth without overwriting buildings (16.77975ms)\nℹ tests 57\nℹ suites 0\nℹ pass 57\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 235.012292\n",
+    "stderr": ""
+  },
+  "runs": [
+    {
+      "script": "input-check.cjs",
+      "pass": 1,
+      "code": 0,
+      "seconds": 48.3,
+      "stdout": "inventory cycle 0 passed\ninventory cycle 1 passed\ninventory cycle 2 passed\ninventory cycle 3 passed\ninventory cycle 4 passed\ninventory cycle 5 passed\ninventory cycle 6 passed\ninventory cycle 7 passed\ninventory cycle 8 passed\ninventory cycle 9 passed\ninventory cycle 10 passed\ninventory cycle 11 passed\n{\"errors\":[],\"checks\":[\"inventory cycle 0\",\"inventory cycle 1\",\"inventory cycle 2\",\"inventory cycle 3\",\"inventory cycle 4\",\"inventory cycle 5\",\"inventory cycle 6\",\"inventory cycle 7\",\"inventory cycle 8\",\"inventory cycle 9\",\"inventory cycle 10\",\"inventory cycle 11\",\"rapid inventory cycle 0\",\"rapid inventory cycle 1\",\"rapid inventory cycle 2\",\"rapid inventory cycle 3\",\"rapid inventory cycle 4\",\"rapid inventory cycle 5\",\"rapid inventory cycle 6\",\"rapid inventory cycle 7\",\"rapid inventory cycle 8\",\"rapid inventory cycle 9\",\"rapid inventory cycle 10\",\"rapid inventory cycle 11\",\"command exit\",\"focused Creative search 0\",\"focused Creative search 1\",\"focused Creative search 2\",\"focused Creative search 3\",\"chat Escape\",\"pause/options resume 0\",\"pause/options resume 1\",\"pause/options resume 2\"]}\n",
+      "stderr": ""
+    },
+    {
+      "script": "tree-check.cjs",
+      "pass": 1,
+      "code": 0,
+      "seconds": 14.1,
+      "stdout": "{\"leafFaces\":{\"positive\":4,\"negative\":4},\"progress\":0.5722000000000003,\"hitCount\":16,\"hitIntervals\":[0.149,0.197,0.219,0.203,0.197,0.203,0.197,0.203,0.197,0.203,0.197,0.203,0.197,0.203,0.197],\"variants\":[\"hit.wood.1\",\"hit.wood.4\",\"hit.wood.2\",\"hit.wood.3\"],\"slab\":0.5009999871253967,\"decoded\":123,\"glass\":[\"hit.glass\",\"hit.glass\",\"hit.glass\",\"dig.glass\"],\"errors\":[],\"failed\":[]}\n",
+      "stderr": ""
+    },
+    {
+      "script": "gameplay-check.cjs",
+      "pass": 1,
+      "code": 0,
+      "seconds": 13.8,
+      "stdout": "Jump {\"before\":{\"x\":0.5,\"y\":4.000009023437499,\"z\":0.5},\"after\":{\"x\":0.5,\"y\":4.000009023437499,\"z\":-4.107156554023674},\"y\":5.176768308899258}\nTarget {\n  x: 0,\n  y: 3,\n  z: -7,\n  id: 1,\n  normal: { x: 0, y: 1, z: 0 },\n  distance: 2.291039573836827,\n  point: { x: 0.5, y: 4, z: -6.239028150270467 }\n} Player {\n  pos: { x: 0.5, y: 4.000009618626758, z: -4.619018531643709 },\n  held: { id: 7, count: 4 },\n  selected: 1,\n  locked: true,\n  state: 'playing'\n}\nMining trace {\n  progress: 0.3999666666666662,\n  key: '0,4,-7',\n  target: {\n    x: 0,\n    y: 4,\n    z: -7,\n    id: 7,\n    normal: { x: 0, y: 0, z: 1 },\n    distance: 1.9530027219353778,\n    point: { x: 0.5, y: 4.239028150270467, z: -6 }\n  },\n  left: true,\n  locked: true,\n  state: 'playing',\n  pos: { x: 0.5, y: 4.000009618626758, z: -4.619018531643709 },\n  stats: {\n    mined: 0,\n    placed: 1,\n    distance: 5.119018531643708,\n    crafted: 1,\n    kills: 0\n  },\n  held: { id: 7, count: 3 }\n}\n{\n  \"errors\": [],\n  \"failed\": [],\n  \"walkDistance\": 4.607156554023674,\n  \"jumpY\": 5.176768308899258,\n  \"state\": {\n    \"state\": \"playing\",\n    \"pos\": {\n      \"x\": 0.5,\n      \"y\": 4.000009618626758,\n      \"z\": -4.619018531643709\n    },\n    \"inventory\": [\n      {\n        \"id\": 5,\n        \"count\": 2\n      },\n      {\n        \"id\": 7,\n        \"count\": 3\n      }\n    ],\n    \"chunks\": 112,\n    \"fps\": 45\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "container-check.cjs",
+      "pass": 1,
+      "code": 0,
+      "seconds": 16.1,
+      "stdout": "{\n  \"errors\": [],\n  \"smelting\": true,\n  \"chest27\": true,\n  \"equipment\": true,\n  \"combat\": true,\n  \"fps\": 60\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "camera-check.cjs",
+      "pass": 1,
+      "code": 0,
+      "seconds": 20.3,
+      "stdout": "{\n  \"errors\": [],\n  \"samples\": {\n    \"walk\": 97,\n    \"sprint\": 97,\n    \"idle\": 97\n  },\n  \"maximumRoll\": 0,\n  \"flatGroundEyeRange\": 0,\n  \"fps\": 60\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "visual-check.cjs",
+      "pass": 1,
+      "code": 0,
+      "seconds": 10.1,
+      "stdout": "Flight { flying: true, pos: { x: 2.5, y: 68.55320902343757, z: 4.5 } }\n{\n  \"errors\": [],\n  \"state\": {\n    \"fps\": 37,\n    \"pos\": {\n      \"x\": 2.5,\n      \"y\": 68.55320902343757,\n      \"z\": 4.5\n    },\n    \"mobs\": 18,\n    \"chunks\": 86,\n    \"triangles\": 269388\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "farming-check.cjs",
+      "pass": 1,
+      "code": 0,
+      "seconds": 29.6,
+      "stdout": "/give @s wooden_hoe 1\n/give @s wheat_seeds 6\n/give @s bone_meal 64\n/give @s potato 4\n/give @s carrot 4\n/give @s beetroot_seeds 4\n/give @s wheat 6\n/give @s furnace 1\n/give @s coal 1\n/gamerule randomTickSpeed 0\n/tp @s 0.5 4 0.5 180 45\n/setblock 1 3 -2 water\n/gamerule randomTickSpeed 32\n/gamerule randomTickSpeed 0\n/tp @s 0.5 3.9376 -1.5 180 0\n/tp @s 12.5 4 0.5 180 45\n/tp @s 15.5 4 0.5 180 45\n/tp @s 18.5 4 0.5 180 45\n/summon cow 24.5 4 20.5\n/summon cow 26.5 4 20.5\n/tp @s 24.38350964823178 3.9999904296875 23.422346938599205 180 16\n/tp @s 25.840113449529603 3.9999904296875 24.41113925418032 180 16\n/tp @s 25.26172376659281 3.9999904296875 24.625032133500756 180 21\n{\n  \"errors\": [],\n  \"failed\": [],\n  \"crops\": [\n    {\n      \"x\": 12,\n      \"y\": 4,\n      \"z\": -2,\n      \"id\": 83,\n      \"age\": 7\n    },\n    {\n      \"x\": 15,\n      \"y\": 4,\n      \"z\": -2,\n      \"id\": 82,\n      \"age\": 7\n    },\n    {\n      \"x\": 18,\n      \"y\": 4,\n      \"z\": -2,\n      \"id\": 84,\n      \"age\": 3\n    }\n  ],\n  \"babyGrowth\": {\n    \"before\": -23991,\n    \"after\": -21605\n  },\n  \"fps\": 59,\n  \"mobs\": 27\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "menu-survival-check.cjs",
+      "pass": 1,
+      "code": 0,
+      "seconds": 17.2,
+      "stdout": "{\"errors\":[],\"checks\":[\"Escape returns through nested settings and pause submenus\",\"Creative tools keep durability when taken into Survival\",\"autosaving inside inventory restores cursor and crafting stacks after a browser reload\",\"death drops all inventory and equipment with damage preserved; saves do not duplicate it; respawn resets experience\",\"failed saving preserves the live world; quitting during an existing save flushes the final inventory\",\"Hardcore death enters flying Spectator at the death position and prevents world/item interactions\"]}\n",
+      "stderr": ""
+    },
+    {
+      "script": "input-check.cjs",
+      "pass": 2,
+      "code": 0,
+      "seconds": 48.4,
+      "stdout": "inventory cycle 0 passed\ninventory cycle 1 passed\ninventory cycle 2 passed\ninventory cycle 3 passed\ninventory cycle 4 passed\ninventory cycle 5 passed\ninventory cycle 6 passed\ninventory cycle 7 passed\ninventory cycle 8 passed\ninventory cycle 9 passed\ninventory cycle 10 passed\ninventory cycle 11 passed\n{\"errors\":[],\"checks\":[\"inventory cycle 0\",\"inventory cycle 1\",\"inventory cycle 2\",\"inventory cycle 3\",\"inventory cycle 4\",\"inventory cycle 5\",\"inventory cycle 6\",\"inventory cycle 7\",\"inventory cycle 8\",\"inventory cycle 9\",\"inventory cycle 10\",\"inventory cycle 11\",\"rapid inventory cycle 0\",\"rapid inventory cycle 1\",\"rapid inventory cycle 2\",\"rapid inventory cycle 3\",\"rapid inventory cycle 4\",\"rapid inventory cycle 5\",\"rapid inventory cycle 6\",\"rapid inventory cycle 7\",\"rapid inventory cycle 8\",\"rapid inventory cycle 9\",\"rapid inventory cycle 10\",\"rapid inventory cycle 11\",\"command exit\",\"focused Creative search 0\",\"focused Creative search 1\",\"focused Creative search 2\",\"focused Creative search 3\",\"chat Escape\",\"pause/options resume 0\",\"pause/options resume 1\",\"pause/options resume 2\"]}\n",
+      "stderr": ""
+    },
+    {
+      "script": "tree-check.cjs",
+      "pass": 2,
+      "code": 0,
+      "seconds": 14.1,
+      "stdout": "{\"leafFaces\":{\"positive\":4,\"negative\":4},\"progress\":0.5666666666666668,\"hitCount\":16,\"hitIntervals\":[0.203,0.197,0.203,0.197,0.203,0.197,0.203,0.197,0.203,0.197,0.203,0.197,0.203,0.197,0.203],\"variants\":[\"hit.wood.3\",\"hit.wood.2\",\"hit.wood.1\",\"hit.wood.4\"],\"slab\":0.5009999871253967,\"decoded\":123,\"glass\":[\"hit.glass\",\"hit.glass\",\"hit.glass\",\"dig.glass\"],\"errors\":[],\"failed\":[]}\n",
+      "stderr": ""
+    },
+    {
+      "script": "gameplay-check.cjs",
+      "pass": 2,
+      "code": 0,
+      "seconds": 13.9,
+      "stdout": "Jump {\"before\":{\"x\":0.5,\"y\":4.000009023437499,\"z\":0.5},\"after\":{\"x\":0.5,\"y\":4.000009023437499,\"z\":-3.9892977179920757},\"y\":5.176768308899258}\nTarget {\n  x: 0,\n  y: 3,\n  z: -7,\n  id: 1,\n  normal: { x: 0, y: 1, z: 0 },\n  distance: 2.291039573836827,\n  point: { x: 0.5, y: 4, z: -6.546783506685867 }\n} Player {\n  pos: { x: 0.5, y: 4.000009618626758, z: -4.926773888059109 },\n  held: { id: 7, count: 4 },\n  selected: 1,\n  locked: true,\n  state: 'playing'\n}\nMining trace {\n  progress: 0.3999999999999997,\n  key: '0,4,-7',\n  target: {\n    x: 0,\n    y: 4,\n    z: -7,\n    id: 7,\n    normal: { x: 0, y: 0, z: 1 },\n    distance: 1.517770922999754,\n    point: { x: 0.5, y: 4.546783506685867, z: -6 }\n  },\n  left: true,\n  locked: true,\n  state: 'playing',\n  pos: { x: 0.5, y: 4.000009618626758, z: -4.926773888059109 },\n  stats: {\n    mined: 0,\n    placed: 1,\n    distance: 5.426773888059108,\n    crafted: 1,\n    kills: 0\n  },\n  held: { id: 7, count: 3 }\n}\n{\n  \"errors\": [],\n  \"failed\": [],\n  \"walkDistance\": 4.489297717992075,\n  \"jumpY\": 5.176768308899258,\n  \"state\": {\n    \"state\": \"playing\",\n    \"pos\": {\n      \"x\": 0.5,\n      \"y\": 4.000009618626758,\n      \"z\": -4.926773888059109\n    },\n    \"inventory\": [\n      {\n        \"id\": 5,\n        \"count\": 2\n      },\n      {\n        \"id\": 7,\n        \"count\": 3\n      }\n    ],\n    \"chunks\": 88,\n    \"fps\": 40\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "container-check.cjs",
+      "pass": 2,
+      "code": 0,
+      "seconds": 16,
+      "stdout": "{\n  \"errors\": [],\n  \"smelting\": true,\n  \"chest27\": true,\n  \"equipment\": true,\n  \"combat\": true,\n  \"fps\": 60\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "camera-check.cjs",
+      "pass": 2,
+      "code": 1,
+      "seconds": 50,
+      "stdout": "Failure state {\n  state: 'playing',\n  held: { id: 'bow', count: 1, durability: 383 },\n  target: null,\n  pos: { x: 0.5, y: 4, z: 0.5 },\n  yaw: 0,\n  pitch: -0,\n  locked: true,\n  capturePending: false,\n  intentionalUnlock: false,\n  recapture: false,\n  captureError: undefined,\n  pointerLock: 'game'\n}\n",
+      "stderr": "page.waitForFunction: Timeout 30000ms exceeded.\n    at /Users/alexchen/Desktop/minecraft-rebuilt/scripts/camera-check.cjs:234:16 {\n  log: [],\n  name: 'TimeoutError'\n}\n"
+    }
+  ]
+}

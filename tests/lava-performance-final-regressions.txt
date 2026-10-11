@@ -1,0 +1,44 @@
+✔ snow layers lose support immediately at positive and negative chunk edges, without drops; full snow blocks remain (30.311667ms)
+✔ snow placement checks full upper surfaces and responds to slab state changes and leaf removal (11.598875ms)
+✔ old saves with natural snow hovering above an edited support recover on chunk generation and stay fixed on reload (69.526291ms)
+✔ underwater skylight agrees at chunk faces in either build order, including unmeshed neighbors and reload (630.26025ms)
+✔ torch light crosses diagonal chunk edges, disappears after removal and dirty neighbors rebuild (100.963042ms)
+✔ glass transmits direct skylight, water attenuates one level and stale lighting cannot hide an edited roof (81.433667ms)
+✔ lighting work yields before publication so streaming can spread large light updates across frames (42.280042ms)
+✔ a light job invalidated by an edit keeps the last complete light map and never labels stale output as current (48.977292ms)
+✔ generation yields without publishing partial terrain, preserving all dimensions and seeds (231.172708ms)
+✔ collision or editing can finish a pending chunk safely and interrupted work resumes (136.68775ms)
+✔ lighting reuses valid results and rebuilds after adjacent emission edits (164.369625ms)
+✔ streaming abandons distant unfinished generation and a later request rebuilds it (259.685959ms)
+✔ lighting cache rejects an evicted neighbor even when its replacement has the same version (166.021709ms)
+✔ lava contact hurts immediately, repeats every half second, ignites and survives reload (51.65025ms)
+✔ lava has greater drag and slower rising than water; Creative cannot burn (12.199833ms)
+✔ a fall entering lava applies contact damage immediately and dissipates falling distance (6.103292ms)
+✔ holding jump against a one-block lava shoreline lets the player climb out (11.19575ms)
+✔ entering water extinguishes a burning player without a delayed extra fire tick (5.311167ms)
+✔ rendered snow retains all eight heights and does not hide taller faces beside thinner snow (63.76475ms)
+✔ incremental chunk meshes publish atomically and discard intervening block or state changes (224.421375ms)
+✔ streaming preserves a partially built chunk until completion without displaying partial geometry (48.726167ms)
+✔ new distant terrain is loaded before recurring distant foliage edits, then those edits are rebuilt (1.061875ms)
+✔ damage and selection follow the half slab instead of enclosing an empty half cube (1.058708ms)
+✔ stair boundary has no internal box faces or seam across a coplanar front (0.916375ms)
+✔ sloped fluid meshes share identical edge heights, omit internal walls and use rotated original flow UVs (150.381042ms)
+✔ suspended fluid has a visible underside and source pools keep still texture UVs (62.119167ms)
+✔ lava uses opaque depth-writing geometry while water retains translucent geometry (84.909916ms)
+(node:70844) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ remapped controls drive movement with the old key released, restore defaults, and retain event modifiers (15.953041ms)
+✔ hold and toggle modes use normal player crouch and sprint physics without modifying physical keys (9.111167ms)
+✔ new options and bindings persist while new defaults merge with old saves and each load owns its bindings (0.769083ms)
+✔ sound category sliders alter their own channels and subtitles remain available with master volume muted (0.940083ms)
+✔ malformed saved settings cannot create invalid viewports, frame limits or shared bindings (0.183292ms)
+✔ volume updates silence and restore already playing effects without waiting for another sound event (0.263625ms)
+✔ responsive graphics preset preserves view distance and later deliberate resolution choices (0.556625ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1163.73925

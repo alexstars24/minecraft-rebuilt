@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>Weather roof and biome audit</title>
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+    </script>
+    <style>
+      #toolbar,
+      #report {
+        position: fixed;
+        z-index: 100;
+        background: #202020;
+        color: white;
+        padding: 8px;
+        font:
+          13px Helvetica,
+          sans-serif;
+      }
+      #toolbar {
+        left: 8px;
+        top: 8px;
+      }
+      #report {
+        left: 8px;
+        bottom: 8px;
+        white-space: pre-wrap;
+        pointer-events: none;
+      }
+      #toolbar button,
+      #toolbar select {
+        padding: 6px;
+        margin-right: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hud"></div>
+    <div id="screens"></div>
+    <div id="tooltip"></div>
+    <div id="toast"></div>
+    <div id="toolbar">
+      <label
+        >Biome
+        <select id="biome">
+          <option>Plains</option>
+          <option>Snowy Plains</option>
+          <option>Desert</option>
+          <option>Savanna</option>
+          <option>Taiga</option>
+        </select></label
+      >
+      <button id="roof">Remove roof</button><button id="rain">Rain</button
+      ><button id="clear">Clear</button>
+      <button id="advance">Advance 25 weather ticks</button
+      ><button id="accumulate">Regrow snow</button>
+      <button id="move">Cross chunk edge</button
+      ><button id="reload">Save and reload</button>
+      <button id="shelter">Enter shelter</button>
+    </div>
+    <pre id="report">Loading supplied textures...</pre>
+    <script type="module">
+      import { World } from "../src/world.js";
+      import { Player } from "../src/player.js";
+      import { B } from "../src/blocks.js";
+      import { VoxelRenderer } from "../src/render.js";
+      import { defaults } from "../src/storage.js";
+      import {
+        precipitationAt,
+        precipitationColumns,
+        accumulateSnow,
+      } from "../src/weather.js";
+      import { snowLayers } from "../src/snow-state.js";
+      let biome = "Plains",
+        roof = true,
+        saves = 0,
+        regrew = null;
+      let world = new World({
+        type: "Superflat",
+        weather: "rain",
+        doWeatherCycle: false,
+        randomTickSpeed: 0,
+      });
+      const climate = () => {
+        world.column = () => ({ height: 3, biome });
+      };
+      climate();
+      for (let x = 14; x <= 18; x++)
+        for (let z = 1; z <= 7; z++) world.set(x, 7, z, B.OAK_PLANKS);
+      for (const x of [14, 18])
+        for (const z of [1, 7])
+          for (let y = 4; y < 7; y++) world.set(x, y, z, B.OAK_LOG);
+      const renderer = new VoxelRenderer(document.querySelector("#game"), {
+        ...defaults,
+        renderDistance: 4,
+      });
+      await renderer.init();
+      const viewer = new Player(world, { x: 16.5, y: 4, z: 11.5 }, "Creative");
+      viewer.pitch = 0.04;
+      viewer.renderEye = viewer.eye;
+      let label = "Rain with roof";
+      function rebuild() {
+        renderer.bind(world);
+        for (const cx of [0, 1])
+          for (const cz of [-1, 0, 1]) renderer.build(world.generate(cx, cz));
+      }
+      function report() {
+        const columns = precipitationColumns(world, {
+          ...viewer.pos,
+          y: viewer.pos.y + viewer.eye,
+        });
+        document.querySelector("#report").textContent = JSON.stringify(
+          {
+            label,
+            biome,
+            roof,
+            saves,
+            regrew,
+            position: viewer.pos,
+            rainStrength: Number(world.weatherState.rainStrength.toFixed(2)),
+            columns: {
+              rain: columns.filter((c) => c.kind === "rain").length,
+              snow: columns.filter((c) => c.kind === "snow").length,
+            },
+            underRoofWet: precipitationAt(world, 16, 5, 4, "rain"),
+            surface: world.precipitationSurface(16, 4),
+            snowUnderRoof:
+              world.get(16, 4, 4) === B.SNOW
+                ? snowLayers(world.states.get("16,4,4"))
+                : 0,
+            snowOnRoof:
+              world.get(16, 8, 4) === B.SNOW
+                ? snowLayers(world.states.get("16,8,4"))
+                : 0,
+          },
+          null,
+          2,
+        );
+      }
+      const action = (id, callback) =>
+        (document.querySelector(id).onclick = () => {
+          callback();
+          report();
+        });
+      document.querySelector("#biome").onchange = (event) => {
+        biome = event.target.value;
+        climate();
+        label = "Biome changed";
+        report();
+      };
+      action("#roof", () => {
+        roof = !roof;
+        for (let x = 14; x <= 18; x++)
+          for (let z = 1; z <= 7; z++)
+            world.set(x, 7, z, roof ? B.OAK_PLANKS : 0);
+        document.querySelector("#roof").textContent = roof
+          ? "Remove roof"
+          : "Restore roof";
+        rebuild();
+        label = "Roof edited";
+      });
+      action("#rain", () => {
+        world.weatherState.set("rain", 24000);
+        label = "Rain requested";
+      });
+      action("#clear", () => {
+        world.weatherState.set("clear", 24000);
+        label = "Clear requested";
+      });
+      action("#advance", () => {
+        for (let i = 0; i < 25; i++) world.weatherState.tick(false);
+        label = "Weather advanced";
+      });
+      action("#accumulate", () => {
+        regrew = accumulateSnow(world, 16, 4);
+        rebuild();
+        label = "Snow accumulation attempt";
+      });
+      action("#move", () => {
+        viewer.pos.x = viewer.pos.x < 16 ? 16.5 : 15.5;
+        viewer.renderPos = { ...viewer.pos };
+        label = "Chunk edge crossed";
+      });
+      action("#shelter", () => {
+        viewer.pos.z = viewer.pos.z > 7 ? 4.5 : 11.5;
+        viewer.renderPos = { ...viewer.pos };
+        document.querySelector("#shelter").textContent =
+          viewer.pos.z > 7 ? "Enter shelter" : "Leave shelter";
+        label = "Shelter crossed";
+      });
+      action("#reload", () => {
+        const save = JSON.parse(JSON.stringify(world.serialize()));
+        world = new World(save.meta);
+        world.restore(save);
+        climate();
+        viewer.world = world;
+        saves++;
+        rebuild();
+        label = "World reloaded";
+      });
+      rebuild();
+      report();
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        renderer.update(viewer, dt, false);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

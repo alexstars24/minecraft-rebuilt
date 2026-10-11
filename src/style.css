@@ -1,0 +1,1052 @@
+@font-face {
+  font-family: Minecraft;
+  src: url("../assets/minecraft.ttf") format("truetype");
+  font-display: block;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  user-select: none;
+}
+body {
+  font-family: Minecraft, monospace;
+  font-size: 8px;
+  color: #fff;
+  image-rendering: pixelated;
+}
+button,
+input {
+  font: inherit;
+}
+canvas#game {
+  outline: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+#screens,
+#hud {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  text-shadow: 1px 1px #3f3f3f;
+}
+#screens > * {
+  pointer-events: auto;
+}
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.boss-bar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 182px;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.boss-name {
+  margin-bottom: 4px;
+  font-size: 9px;
+}
+.boss-background {
+  height: 5px;
+  width: 182px;
+  background: url("../textures/gui/sprites/boss_bar/pink_background.png") 0
+    0/182px 5px;
+}
+.boss-progress {
+  height: 5px;
+  background: url("../textures/gui/sprites/boss_bar/pink_progress.png") 0
+    0/182px 5px;
+}
+.ending-screen {
+  background: #131313 url("../textures/block/dirt.png") 0 0/32px 32px;
+  overflow: hidden;
+}
+.ending-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#000b, transparent 15%, transparent 85%, #000b);
+}
+.ending-content {
+  position: absolute;
+  top: 0;
+  width: 274px;
+  font-size: 8px;
+  line-height: 12px;
+  text-align: left;
+}
+.ending-content p {
+  min-height: 12px;
+  margin: 0 0 12px;
+  white-space: pre-wrap;
+}
+.ending-logo {
+  display: block;
+  width: 256px;
+  margin: 0 auto 70px;
+}
+.ending-gap {
+  height: 80px;
+}
+.ending-content .ending-section {
+  text-align: center;
+  color: #ff5;
+  font-size: 10px;
+  margin: 36px 0 16px;
+}
+.ending-content .ending-job {
+  text-align: center;
+  color: #aaa;
+  margin: 18px 0 5px;
+}
+.ending-content .ending-name {
+  text-align: center;
+  margin-bottom: 5px;
+}
+.ending-obfuscated {
+  filter: blur(1px);
+}
+.backdrop {
+  background: rgba(0, 0, 0, 0.64);
+}
+.menu-bg {
+  background-image: url("../textures/gui/menu_background.png");
+  background-size: 16px 16px;
+}
+.screen-title {
+  position: absolute;
+  top: 16px;
+  font-size: 8px;
+  color: #fff;
+}
+.mc-button {
+  height: 20px;
+  width: 200px;
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  cursor: pointer;
+  text-shadow: 1px 1px #3f3f3f;
+  background: url("../textures/gui/sprites/widget/button.png") center/100% 100%;
+  padding: 0 4px;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+.mc-button:hover,
+.mc-button:focus-visible {
+  background-image: url("../textures/gui/sprites/widget/button_highlighted.png");
+  outline: none;
+}
+.mc-button:disabled {
+  background-image: url("../textures/gui/sprites/widget/button_disabled.png");
+  color: #a0a0a0;
+  cursor: default;
+}
+.mc-button.small {
+  width: 98px;
+}
+.mc-button.tiny {
+  width: 20px;
+}
+.mc-button.active {
+  background-image: url("../textures/gui/sprites/widget/button_highlighted.png");
+}
+.row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.menu-stack {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+}
+.footer {
+  position: absolute;
+  bottom: 3px;
+  font-size: 8px;
+}
+.left {
+  left: 2px;
+}
+.right {
+  right: 2px;
+}
+.logo {
+  position: absolute;
+  top: 30px;
+  width: 274px;
+  height: auto;
+  image-rendering: pixelated;
+}
+.edition {
+  position: absolute;
+  top: 81px;
+  width: 128px;
+  height: 16px;
+}
+.splash {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  margin-left: 80px;
+  color: #ffff00;
+  transform: rotate(-20deg);
+  font-size: 12px;
+  animation: splash 1s ease-in-out infinite;
+  text-shadow: 1px 1px #3f3f00;
+  white-space: nowrap;
+}
+@keyframes splash {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.05;
+  }
+}
+.label {
+  color: #a0a0a0;
+  margin: 4px 0;
+}
+.field {
+  height: 20px;
+  width: 308px;
+  background: #000;
+  border: 1px solid #a0a0a0;
+  color: #fff;
+  padding: 4px;
+  font-size: 8px;
+  outline: none;
+  user-select: text;
+}
+.field:focus {
+  border-color: #fff;
+}
+.form {
+  position: absolute;
+  width: 310px;
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+}
+.form .mc-button {
+  width: 150px;
+}
+.form label {
+  color: #a0a0a0;
+  display: block;
+  margin: 3px 0;
+}
+.tabs {
+  position: absolute;
+  top: 32px;
+}
+.tabs .mc-button {
+  width: 100px;
+}
+.bottom-buttons {
+  position: absolute;
+  bottom: 14px;
+  display: flex;
+  gap: 8px;
+}
+.bottom-buttons .mc-button {
+  width: 150px;
+}
+.world-list {
+  position: absolute;
+  top: 48px;
+  bottom: 74px;
+  width: 310px;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 2px;
+}
+.world-row {
+  padding: 5px 5px 5px 40px;
+  min-height: 40px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  position: relative;
+  line-height: 11px;
+  color: #a0a0a0;
+}
+.world-row.selected {
+  border: 1px solid #fff;
+}
+.world-row .name {
+  color: #fff;
+}
+.world-icon {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 32px;
+  height: 32px;
+  background: url("../assets/icons/1.png") center/32px;
+}
+.world-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.note {
+  color: #a0a0a0;
+  text-align: center;
+  line-height: 12px;
+  max-width: 300px;
+}
+.settings-grid {
+  position: absolute;
+  top: 58px;
+  width: 310px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  bottom: 45px;
+  overflow-y: auto;
+  align-content: start;
+}
+.settings-grid .mc-button {
+  width: 153px;
+}
+.slider {
+  height: 20px;
+  position: relative;
+  width: 153px;
+  background: url("../textures/gui/sprites/widget/slider.png") center/100% 100%;
+  text-align: center;
+  line-height: 20px;
+  overflow: hidden;
+}
+.slider input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.slider .handle {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 20px;
+  background: url("../textures/gui/sprites/widget/slider_handle.png")
+    center/100% 100%;
+  pointer-events: none;
+}
+.slider .slider-label {
+  position: relative;
+  pointer-events: none;
+}
+.controls {
+  position: absolute;
+  top: 52px;
+  bottom: 45px;
+  overflow: auto;
+  width: 310px;
+  line-height: 18px;
+}
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+.control-name {
+  flex: 1;
+}
+.control-heading {
+  text-align: center;
+  margin: 8px 0 4px;
+  color: #ddd;
+}
+.binding-selected {
+  color: #ffff55;
+}
+.binding-conflict {
+  color: #ffff55;
+}
+.sound-subtitles {
+  position: absolute;
+  right: 2px;
+  bottom: 35px;
+  text-align: right;
+  line-height: 11px;
+}
+.sound-subtitles div {
+  background: rgb(0 0 0 / 60%);
+  padding: 1px 3px;
+}
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translate(-50%, -50%);
+  background: url("../textures/gui/sprites/hud/crosshair.png") center/100%;
+  mix-blend-mode: difference;
+}
+.hotbar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 182px;
+  height: 22px;
+  transform: translateX(-50%);
+  background: url("../textures/gui/sprites/hud/hotbar.png") center/100% 100%;
+  display: flex;
+  padding: 3px;
+}
+.hotbar-slot {
+  width: 20px;
+  height: 18px;
+  position: relative;
+  padding: 0 2px;
+}
+.hotbar-selected {
+  position: absolute;
+  bottom: -1px;
+  width: 24px;
+  height: 24px;
+  background: url("../textures/gui/sprites/hud/hotbar_selection.png")
+    center/100%;
+  left: -1px;
+}
+.item-icon {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  pointer-events: none;
+}
+.count {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  color: #fff;
+  font-size: 8px;
+  line-height: 8px;
+  text-shadow: 1px 1px #000;
+  pointer-events: none;
+}
+.durability {
+  position: absolute;
+  left: 1px;
+  bottom: 1px;
+  width: 14px;
+  height: 2px;
+  background: #000;
+}
+.durability span {
+  display: block;
+  height: 1px;
+  background: #7f0;
+}
+.bars {
+  position: absolute;
+  bottom: 31px;
+  left: 50%;
+  width: 182px;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+}
+.hearts,
+.food {
+  display: flex;
+  width: 81px;
+  height: 9px;
+  gap: 0;
+}
+.heart,
+.food-icon {
+  width: 9px;
+  height: 9px;
+  position: relative;
+  background: url("../textures/gui/sprites/hud/heart/container.png") center/100%;
+}
+.heart img,
+.food-icon img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 9px;
+  height: 9px;
+}
+.food-icon {
+  background-image: url("../textures/gui/sprites/hud/food_empty.png");
+}
+.xp {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  width: 182px;
+  height: 5px;
+  transform: translateX(-50%);
+  background: url("../textures/gui/sprites/hud/experience_bar_background.png")
+    center/100%;
+}
+.xp-fill {
+  height: 5px;
+  background: url("../textures/gui/sprites/hud/experience_bar_progress.png")
+    left/182px 5px;
+}
+.xp-level {
+  position: absolute;
+  bottom: 31px;
+  width: 182px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #80ff20;
+  font-size: 8px;
+  text-shadow: 1px 1px #000;
+}
+.air {
+  position: absolute;
+  bottom: 41px;
+  left: 50%;
+  margin-left: 10px;
+  display: flex;
+}
+.air img {
+  width: 9px;
+  height: 9px;
+}
+.item-name {
+  position: absolute;
+  bottom: 59px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  transition: opacity 0.3s;
+  font-size: 8px;
+}
+.debug {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  font-size: 8px;
+  line-height: 10px;
+  white-space: pre;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.3);
+}
+.inventory-screen {
+  background: rgba(0, 0, 0, 0.52);
+}
+.inv-panel {
+  position: absolute;
+  width: 176px;
+  height: 166px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: url("../textures/gui/container/inventory.png") 0 0/256px 256px;
+  text-shadow: none;
+  color: #404040;
+}
+.slot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.slot:hover,
+.slot.drag-preview {
+  background: rgba(255, 255, 255, 0.45);
+}
+.inventory-title {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+}
+.craft-title {
+  position: absolute;
+  left: 86px;
+  top: 6px;
+}
+.cursor-item {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 9999;
+}
+.inv-player {
+  position: absolute;
+  left: 26px;
+  top: 10px;
+  width: 46px;
+  height: 65px;
+  image-rendering: pixelated;
+}
+.catalog {
+  position: absolute;
+  top: 18px;
+  left: 9px;
+  width: 162px;
+  height: 90px;
+  overflow: hidden;
+}
+.catalog .slot {
+  width: 16px;
+  height: 16px;
+}
+.catalog-search {
+  position: absolute;
+  left: 82px;
+  top: 6px;
+  width: 88px;
+  height: 10px;
+  background: transparent;
+  color: #fff;
+  border: 0;
+  padding: 0;
+  font-size: 8px;
+  outline: none;
+}
+.creative-tab {
+  position: absolute;
+  width: 26px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-size: 26px 32px;
+  image-rendering: pixelated;
+  cursor: pointer;
+  z-index: -1;
+}
+.creative-tab.selected {
+  z-index: 1;
+}
+.creative-tab img {
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+}
+.creative-tab[style*="132px"] img {
+  top: 6px;
+}
+.creative-scroll-track {
+  position: absolute;
+  left: 175px;
+  top: 18px;
+  width: 12px;
+  height: 110px;
+  touch-action: none;
+}
+.creative-scroll-thumb {
+  position: absolute;
+  left: 0;
+  width: 12px;
+  height: 15px;
+  background-size: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.creative-player {
+  left: 75px;
+  top: 6px;
+  width: 30px;
+  height: 43px;
+}
+.creative-destroy {
+  position: absolute;
+  left: 173px;
+  top: 112px;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.creative-destroy:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+.recipe-button {
+  position: absolute;
+  left: -23px;
+  top: 55px;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  background: url("../textures/gui/sprites/recipe_book/button.png") center/100%;
+  color: white;
+  cursor: pointer;
+}
+.recipe-panel {
+  position: absolute;
+  right: calc(100% + 6px);
+  top: 0;
+  width: 145px;
+  height: 166px;
+  background: #c6c6c6;
+  border: 2px solid #555;
+  padding: 5px;
+  overflow: auto;
+}
+.recipe-entry {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  height: 20px;
+  color: #333;
+  font-size: 8px;
+  gap: 8px;
+}
+.recipe-entry:hover {
+  background: #ddd;
+}
+.recipe-entry img {
+  width: 16px;
+  height: 16px;
+}
+.furnace-progress {
+  position: absolute;
+  left: 79px;
+  top: 34px;
+  width: 24px;
+  height: 17px;
+  background: url("../textures/gui/sprites/container/furnace/burn_progress.png")
+    left/24px 17px;
+}
+.furnace-fire {
+  position: absolute;
+  left: 56px;
+  top: 36px;
+  width: 14px;
+  height: 14px;
+  background: url("../textures/gui/sprites/container/furnace/lit_progress.png")
+    left bottom/14px 14px;
+}
+#tooltip {
+  position: absolute;
+  background: #100010ee;
+  border: 2px solid #250050;
+  color: #fff;
+  padding: 6px;
+  font: 24px Minecraft;
+  pointer-events: none;
+  z-index: 10000;
+  display: none;
+  white-space: nowrap;
+  text-shadow: 2px 2px #333;
+}
+#toast {
+  pointer-events: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #222;
+  border: 3px solid #aaa;
+  padding: 12px 18px;
+  font: 20px Minecraft;
+  color: #ffff55;
+  display: none;
+  z-index: 10000;
+  max-width: 360px;
+  line-height: 1.5;
+}
+#fatal {
+  position: absolute;
+  inset: 20%;
+  padding: 25px;
+  font: 20px monospace;
+  color: #fff;
+  background: #600;
+  user-select: text;
+}
+.loading-square {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 1px;
+  border: 1px solid #888;
+  padding: 1px;
+  background: #333;
+}
+.loading-square i {
+  background: #36a536;
+}
+.death {
+  background: rgba(120, 0, 0, 0.45);
+}
+.death-title {
+  position: absolute;
+  top: 35%;
+  font-size: 16px;
+}
+.chat {
+  position: absolute;
+  bottom: 45px;
+  left: 2px;
+  width: 80%;
+  background: #0008;
+  padding: 2px;
+  line-height: 12px;
+}
+.chat-input {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  width: calc(100% - 4px);
+  height: 16px;
+  background: #0009;
+  border: 0;
+  outline: none;
+  color: #fff;
+  padding: 3px;
+}
+.sleep-fade {
+  position: absolute;
+  inset: 0;
+  background: #101020;
+  pointer-events: none;
+}
+.leave-bed {
+  position: absolute;
+  bottom: 40px;
+}
+.sleep-screen .leave-bed {
+  z-index: 1;
+}
+.save-indicator {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  color: #ccc;
+}
+.hit-tint {
+  position: absolute;
+  inset: 0;
+  background: #ff000015;
+  pointer-events: none;
+}
+.empty-message {
+  padding: 20px;
+  text-align: center;
+  line-height: 14px;
+  color: #aaa;
+}
+.tab-label {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  color: #404040;
+}
+
+.armor-bar {
+  position: absolute;
+  bottom: 41px;
+  left: 50%;
+  margin-left: -91px;
+  display: flex;
+}
+.armor-bar img {
+  width: 9px;
+  height: 9px;
+}
+
+.catalog::-webkit-scrollbar {
+  display: none;
+}
+.catalog {
+  scrollbar-width: none;
+}
+.game-rule-list {
+  position: absolute;
+  top: 60px;
+  bottom: 56px;
+  width: min(420px, 90%);
+  left: 50%;
+  transform: translateX(-50%);
+  overflow-y: auto;
+}
+.game-rule-heading {
+  padding: 8px 0;
+  color: #ffff55;
+  text-align: center;
+}
+.game-rule-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0;
+}
+.game-rule-row label {
+  font-size: 11px;
+}
+.game-rule-row .field {
+  width: 150px;
+  flex: none;
+}
+.game-rule-row .field[aria-invalid="true"] {
+  border-color: #ff5555;
+}
+.portal-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("../textures/block/nether_portal.png");
+  background-size: 100% 3200%;
+  image-rendering: pixelated;
+}
+
+/* Original animated fire sprite, displayed as two angled first-person sheets. */
+.fire-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fire-overlay::before,
+.fire-overlay::after {
+  content: "";
+  position: absolute;
+  bottom: -12%;
+  width: 68%;
+  height: 65%;
+  background: url("../textures/block/fire_0.png") no-repeat;
+  background-size: 100% 3200%;
+  image-rendering: pixelated;
+  opacity: 0.9;
+  animation: player-fire 1.6s steps(1, end) infinite;
+}
+.fire-overlay::before {
+  left: -12%;
+  transform: rotate(-10deg);
+}
+.fire-overlay::after {
+  right: -12%;
+  transform: rotate(10deg) scaleX(-1);
+}
+@keyframes player-fire {
+  0.000% {
+    background-position-y: 51.6129%;
+  }
+  3.125% {
+    background-position-y: 54.83871%;
+  }
+  6.250% {
+    background-position-y: 58.06452%;
+  }
+  9.375% {
+    background-position-y: 61.29032%;
+  }
+  12.500% {
+    background-position-y: 64.51613%;
+  }
+  15.625% {
+    background-position-y: 67.74194%;
+  }
+  18.750% {
+    background-position-y: 70.96774%;
+  }
+  21.875% {
+    background-position-y: 74.19355%;
+  }
+  25.000% {
+    background-position-y: 77.41935%;
+  }
+  28.125% {
+    background-position-y: 80.64516%;
+  }
+  31.250% {
+    background-position-y: 83.87097%;
+  }
+  34.375% {
+    background-position-y: 87.09677%;
+  }
+  37.500% {
+    background-position-y: 90.32258%;
+  }
+  40.625% {
+    background-position-y: 93.54839%;
+  }
+  43.750% {
+    background-position-y: 96.77419%;
+  }
+  46.875% {
+    background-position-y: 100%;
+  }
+  50.000% {
+    background-position-y: 0%;
+  }
+  53.125% {
+    background-position-y: 3.22581%;
+  }
+  56.250% {
+    background-position-y: 6.45161%;
+  }
+  59.375% {
+    background-position-y: 9.67742%;
+  }
+  62.500% {
+    background-position-y: 12.90323%;
+  }
+  65.625% {
+    background-position-y: 16.12903%;
+  }
+  68.750% {
+    background-position-y: 19.35484%;
+  }
+  71.875% {
+    background-position-y: 22.58065%;
+  }
+  75.000% {
+    background-position-y: 25.80645%;
+  }
+  78.125% {
+    background-position-y: 29.03226%;
+  }
+  81.250% {
+    background-position-y: 32.25806%;
+  }
+  84.375% {
+    background-position-y: 35.48387%;
+  }
+  87.500% {
+    background-position-y: 38.70968%;
+  }
+  90.625% {
+    background-position-y: 41.93548%;
+  }
+  93.750% {
+    background-position-y: 45.16129%;
+  }
+  96.875% {
+    background-position-y: 48.3871%;
+  }
+}

@@ -1,0 +1,5 @@
+- img "Iron Pickaxe"
+- img "Oak Planks"
+- generic: "64"
+- generic: "Minecraft Rebuilt | 60 fps 233 chunks | 72658 triangles XYZ: 0.500 / 4.000 / 6.500 Block: 0 4 6 Biome: Plains Facing: North Day: 1000 | Creative Seed: 48023883192192 Mouse: free"
+- generic: Click the game window to capture the mouse.

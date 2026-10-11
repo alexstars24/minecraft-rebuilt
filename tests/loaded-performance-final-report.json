@@ -1,0 +1,474 @@
+{
+  "busy": false,
+  "assertions": 27,
+  "failures": [],
+  "observations": [
+    {
+      "label": "ready; no world or settings saved"
+    },
+    {
+      "label": "started terrain"
+    },
+    {
+      "label": "isolated unsaved world ready",
+      "assertion": true,
+      "pass": true,
+      "dimension": "overworld"
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 166,
+      "meshedChunks": 67
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 146,
+      "meshedChunks": 87
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 125,
+      "meshedChunks": 108
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 107,
+      "meshedChunks": 126
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 86,
+      "meshedChunks": 147
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 66,
+      "meshedChunks": 167
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 46,
+      "meshedChunks": 187
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 25,
+      "meshedChunks": 208
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "overworld",
+      "pending": 4,
+      "meshedChunks": 229
+    },
+    {
+      "label": "full eight-chunk view finished loading",
+      "assertion": true,
+      "pass": true,
+      "dimension": "overworld",
+      "loadingSeconds": 27.68169999998808,
+      "initialChunks": 233,
+      "pending": 0
+    },
+    {
+      "label": "native rendered movement measurement",
+      "dimension": "overworld",
+      "seconds": 20,
+      "fullyLoadedAtStart": true,
+      "activeMobPopulation": true,
+      "mobs": 24,
+      "resolution": 1,
+      "distance": 422.9567901234593,
+      "frames": 1200,
+      "fps": 60.00150003750093,
+      "p95": 17.400000000001455,
+      "worstFrame": 18.80000000000291,
+      "chunkWorkMaxMs": 10.399999976158142,
+      "peakChunks": 250
+    },
+    {
+      "label": "finished terrain"
+    },
+    {
+      "label": "started nether"
+    },
+    {
+      "label": "isolated unsaved world ready",
+      "assertion": true,
+      "pass": true,
+      "dimension": "nether"
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 177,
+      "meshedChunks": 56
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 165,
+      "meshedChunks": 68
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 156,
+      "meshedChunks": 77
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 145,
+      "meshedChunks": 88
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 134,
+      "meshedChunks": 99
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 123,
+      "meshedChunks": 110
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 115,
+      "meshedChunks": 118
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 103,
+      "meshedChunks": 130
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 92,
+      "meshedChunks": 141
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 84,
+      "meshedChunks": 149
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 74,
+      "meshedChunks": 159
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 63,
+      "meshedChunks": 170
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 53,
+      "meshedChunks": 180
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 43,
+      "meshedChunks": 190
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 36,
+      "meshedChunks": 197
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 26,
+      "meshedChunks": 207
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 16,
+      "meshedChunks": 217
+    },
+    {
+      "label": "loading full eight-chunk view",
+      "dimension": "nether",
+      "pending": 6,
+      "meshedChunks": 227
+    },
+    {
+      "label": "full eight-chunk view finished loading",
+      "assertion": true,
+      "pass": true,
+      "dimension": "nether",
+      "loadingSeconds": 55.9575,
+      "initialChunks": 233,
+      "pending": 0
+    },
+    {
+      "label": "native rendered movement measurement",
+      "dimension": "nether",
+      "seconds": 20,
+      "fullyLoadedAtStart": true,
+      "activeMobPopulation": true,
+      "mobs": 0,
+      "resolution": 1,
+      "distance": 66.6999908789348,
+      "frames": 1199,
+      "fps": 60.00070059200022,
+      "p95": 17.5,
+      "worstFrame": 18.79999999998836,
+      "chunkWorkMaxMs": 13,
+      "peakChunks": 281
+    },
+    {
+      "label": "finished nether"
+    },
+    {
+      "label": "started lava"
+    },
+    {
+      "label": "isolated unsaved world ready",
+      "assertion": true,
+      "pass": true,
+      "dimension": "overworld"
+    },
+    {
+      "label": "fall applies immediate lava damage",
+      "assertion": true,
+      "pass": true,
+      "edge": -1,
+      "repeat": 1,
+      "tick": 11
+    },
+    {
+      "label": "lava fall burns without ground-impact cause",
+      "assertion": true,
+      "pass": true,
+      "edge": -1,
+      "repeat": 1,
+      "health": 8,
+      "position": {
+        "x": -0.5,
+        "y": 5.915522186126168,
+        "z": 0.5
+      }
+    },
+    {
+      "label": "fall applies immediate lava damage",
+      "assertion": true,
+      "pass": true,
+      "edge": -1,
+      "repeat": 2,
+      "tick": 11
+    },
+    {
+      "label": "lava fall burns without ground-impact cause",
+      "assertion": true,
+      "pass": true,
+      "edge": -1,
+      "repeat": 2,
+      "health": 8,
+      "position": {
+        "x": -0.5,
+        "y": 5.915522186126168,
+        "z": 0.5
+      }
+    },
+    {
+      "label": "fall applies immediate lava damage",
+      "assertion": true,
+      "pass": true,
+      "edge": -1,
+      "repeat": 3,
+      "tick": 11
+    },
+    {
+      "label": "lava fall burns without ground-impact cause",
+      "assertion": true,
+      "pass": true,
+      "edge": -1,
+      "repeat": 3,
+      "health": 8,
+      "position": {
+        "x": -0.5,
+        "y": 5.915522186126168,
+        "z": 0.5
+      }
+    },
+    {
+      "label": "fall applies immediate lava damage",
+      "assertion": true,
+      "pass": true,
+      "edge": 15,
+      "repeat": 1,
+      "tick": 11
+    },
+    {
+      "label": "lava fall burns without ground-impact cause",
+      "assertion": true,
+      "pass": true,
+      "edge": 15,
+      "repeat": 1,
+      "health": 8,
+      "position": {
+        "x": 15.5,
+        "y": 5.915522186126168,
+        "z": 0.5
+      }
+    },
+    {
+      "label": "fall applies immediate lava damage",
+      "assertion": true,
+      "pass": true,
+      "edge": 15,
+      "repeat": 2,
+      "tick": 11
+    },
+    {
+      "label": "lava fall burns without ground-impact cause",
+      "assertion": true,
+      "pass": true,
+      "edge": 15,
+      "repeat": 2,
+      "health": 8,
+      "position": {
+        "x": 15.5,
+        "y": 5.915522186126168,
+        "z": 0.5
+      }
+    },
+    {
+      "label": "fall applies immediate lava damage",
+      "assertion": true,
+      "pass": true,
+      "edge": 15,
+      "repeat": 3,
+      "tick": 11
+    },
+    {
+      "label": "lava fall burns without ground-impact cause",
+      "assertion": true,
+      "pass": true,
+      "edge": 15,
+      "repeat": 3,
+      "health": 8,
+      "position": {
+        "x": 15.5,
+        "y": 5.915522186126168,
+        "z": 0.5
+      }
+    },
+    {
+      "label": "fall applies immediate lava damage",
+      "assertion": true,
+      "pass": true,
+      "edge": 31,
+      "repeat": 1,
+      "tick": 11
+    },
+    {
+      "label": "lava fall burns without ground-impact cause",
+      "assertion": true,
+      "pass": true,
+      "edge": 31,
+      "repeat": 1,
+      "health": 8,
+      "position": {
+        "x": 31.5,
+        "y": 5.915522186126168,
+        "z": 0.5
+      }
+    },
+    {
+      "label": "fall applies immediate lava damage",
+      "assertion": true,
+      "pass": true,
+      "edge": 31,
+      "repeat": 2,
+      "tick": 11
+    },
+    {
+      "label": "lava fall burns without ground-impact cause",
+      "assertion": true,
+      "pass": true,
+      "edge": 31,
+      "repeat": 2,
+      "health": 8,
+      "position": {
+        "x": 31.5,
+        "y": 5.915522186126168,
+        "z": 0.5
+      }
+    },
+    {
+      "label": "fall applies immediate lava damage",
+      "assertion": true,
+      "pass": true,
+      "edge": 31,
+      "repeat": 3,
+      "tick": 11
+    },
+    {
+      "label": "lava fall burns without ground-impact cause",
+      "assertion": true,
+      "pass": true,
+      "edge": 31,
+      "repeat": 3,
+      "health": 8,
+      "position": {
+        "x": 31.5,
+        "y": 5.915522186126168,
+        "z": 0.5
+      }
+    },
+    {
+      "label": "saved burning survives reload",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "water extinguishes immediately",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "finished lava"
+    },
+    {
+      "label": "started fire"
+    },
+    {
+      "label": "isolated unsaved world ready",
+      "assertion": true,
+      "pass": true,
+      "dimension": "overworld"
+    },
+    {
+      "label": "burning uses original animated fire overlay",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "finished fire"
+    }
+  ]
+}

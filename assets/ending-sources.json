@@ -1,0 +1,35 @@
+{
+  "end.txt": {
+    "version": "1.21.5",
+    "resource": "assets/minecraft/texts/end.txt",
+    "source": "https://piston-data.mojang.com/v1/objects/b88808bbb3da8d9f453694b5d8f74a3396f1a533/client.jar",
+    "sha256": "672f9e20c6d0067b3b8ae8828c64b1007204f6ea2a653cd50b96da0a2a5d6e7d",
+    "crc32": 611554049,
+    "range": [
+      9888718,
+      3229
+    ]
+  },
+  "credits.json": {
+    "version": "1.21.5",
+    "resource": "assets/minecraft/texts/credits.json",
+    "source": "https://piston-data.mojang.com/v1/objects/b88808bbb3da8d9f453694b5d8f74a3396f1a533/client.jar",
+    "sha256": "65e1d8a566fcba2fd7a2b09380afd084bc9f2c9012631db301e57fecc8e9ae69",
+    "crc32": 1880022926,
+    "range": [
+      9897151,
+      29021
+    ]
+  },
+  "postcredits.txt": {
+    "version": "1.21.5",
+    "resource": "assets/minecraft/texts/postcredits.txt",
+    "source": "https://piston-data.mojang.com/v1/objects/b88808bbb3da8d9f453694b5d8f74a3396f1a533/client.jar",
+    "sha256": "7263145a94588055a9f8d2c8b72d418bbf345f766cb51fa440195f6f821a11aa",
+    "crc32": 1006779200,
+    "range": [
+      9926256,
+      182
+    ]
+  }
+}

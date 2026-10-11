@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>Movement and sleep controller audit</title>
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+    </script>
+    <style>
+      #toolbar,
+      #report {
+        position: fixed;
+        z-index: 100;
+        background: #202020;
+        color: white;
+        padding: 8px;
+        font:
+          12px Helvetica,
+          sans-serif;
+      }
+      #toolbar {
+        left: 8px;
+        top: 8px;
+        max-width: calc(100% - 16px);
+      }
+      #toolbar button,
+      #toolbar select {
+        padding: 5px;
+        margin: 2px;
+      }
+      #report {
+        left: 8px;
+        bottom: 8px;
+        white-space: pre-wrap;
+        pointer-events: none;
+        max-height: 50vh;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hud"></div>
+    <div id="screens"></div>
+    <div id="tooltip"></div>
+    <div id="toast"></div>
+    <div id="toolbar">
+      <label
+        >Scenario
+        <select id="scenario">
+          <option>Full block</option>
+          <option>Half slab</option>
+          <option>Fence</option>
+          <option>Low ceiling</option>
+          <option>Eight snow layers</option>
+          <option>Crouched slab</option>
+          <option>Sneak corner</option>
+          <option>Bed</option>
+        </select></label
+      >
+      <button id="reset">Reset scenario</button
+      ><button id="auto">Auto-Jump: ON</button>
+      <button id="walk">Walk 35 ticks</button
+      ><button id="step">Advance one tick</button>
+      <button id="edge">Switch chunk edge</button
+      ><button id="reload">Save and reload</button>
+      <br />
+      <button id="sleep">Use bed</button
+      ><button id="advance">Advance 25 ticks</button>
+      <button id="realtime">Run sleep in real time</button
+      ><button id="destroy">Break bed</button>
+      <button id="death">Die and respawn</button
+      ><button id="daylight">Daylight cycle: ON</button>
+      <button id="view">Third person</button>
+    </div>
+    <pre id="report">Loading supplied textures...</pre>
+    <script type="module">
+      import { World } from "../src/world.js";
+      import { Player } from "../src/player.js";
+      import { SleepController } from "../src/sleep.js";
+      import { VoxelRenderer } from "../src/render.js";
+      import { UI } from "../src/ui.js";
+      import { B } from "../src/blocks.js";
+      import { defaults } from "../src/storage.js";
+      let scenario = "Full block",
+        edge = 15,
+        ticks = 0,
+        jumps = 0,
+        peak = 4,
+        collision = false,
+        saves = 0,
+        message = "Ready",
+        running = false,
+        perspective = 0,
+        started = 0,
+        sleepMilliseconds = null;
+      const renderer = new VoxelRenderer(document.querySelector("#game"), {
+        ...defaults,
+        renderDistance: 4,
+      });
+      await renderer.init();
+      const game = {
+        settings: { ...defaults, autoJump: true },
+        renderer,
+        active: true,
+        audio: { click() {} },
+        hotbarStorage: {
+          getItem() {
+            return null;
+          },
+          setItem() {},
+        },
+        locked: false,
+        fps: 0,
+        leaveBed() {
+          game.sleep.leave();
+          running = false;
+          game.ui.playing();
+          message = "Left bed";
+          report();
+        },
+        command(text) {
+          game.ui.chatMessage("<Player> " + text);
+          message = "Chat sent while sleeping";
+          report();
+        },
+      };
+      game.ui = new UI(game);
+      function rebuild() {
+        renderer.bind(game.world);
+        for (const cx of [0, 1])
+          for (const cz of [
+            Math.floor(edge / 16) - 1,
+            Math.floor(edge / 16),
+            Math.floor(edge / 16) + 1,
+          ])
+            renderer.build(game.world.generate(cx, cz));
+      }
+      function reset() {
+        game.sleep?.leave();
+        running = false;
+        ticks = jumps = 0;
+        peak = 4;
+        collision = false;
+        sleepMilliseconds = null;
+        game.world = new World({
+          type: "Superflat",
+          time: 13000,
+          weather: "rain",
+          randomTickSpeed: 0,
+          doWeatherCycle: true,
+          doDaylightCycle: true,
+        });
+        game.player = new Player(game.world, { x: 0.5, y: 4, z: edge + 3.5 });
+        game.player.onGround = true;
+        const world = game.world;
+        if (scenario === "Bed") {
+          world.set(15, 4, edge, B.BED_HEAD);
+          world.set(15, 4, edge + 1, B.BED);
+          world.setState(15, 4, edge, {
+            facing: 0,
+            partner: [15, 4, edge + 1],
+          });
+          world.setState(15, 4, edge + 1, {
+            facing: 0,
+            partner: [15, 4, edge],
+          });
+          game.player.pos = { x: 16.5, y: 4, z: edge + 0.5 };
+          game.player.prev = { ...game.player.pos };
+          game.player.yaw = Math.PI / 2;
+        } else if (scenario === "Sneak corner") {
+          world.set(1, 3, edge + 1, 0);
+          game.player.pos = { x: 1.29, y: 4, z: edge + 1.29 };
+          game.player.prev = { ...game.player.pos };
+          game.player.vel.x = game.player.vel.z = 0.2;
+        } else if (scenario === "Crouched slab") {
+          world.set(1, 4, edge, B.OAK_SLAB);
+          for (let x = 0; x <= 3; x++) world.set(x, 6, edge, B.STONE);
+          game.player.pos.z = game.player.prev.z = edge + 0.5;
+        } else {
+          world.set(
+            0,
+            4,
+            edge,
+            scenario === "Half slab"
+              ? B.OAK_SLAB
+              : scenario === "Fence"
+                ? B.OAK_FENCE
+                : scenario === "Eight snow layers"
+                  ? B.SNOW
+                  : B.STONE,
+          );
+          if (scenario === "Eight snow layers")
+            world.setState(0, 4, edge, { layers: 8 });
+          if (scenario === "Low ceiling")
+            for (let z = edge - 1; z <= edge + 4; z++)
+              world.set(0, 6, z, B.STONE);
+        }
+        game.sleep = new SleepController(world, game.player);
+        game.ui.playing();
+        message = "Scenario reset";
+        perspective = 0;
+        document.querySelector("#daylight").textContent = "Daylight cycle: ON";
+        rebuild();
+        report();
+      }
+      function keys() {
+        return new Set(
+          scenario === "Sneak corner"
+            ? ["KeyD", "KeyS", "ShiftLeft"]
+            : scenario === "Crouched slab"
+              ? ["KeyD", "ShiftLeft"]
+              : scenario === "Bed"
+                ? []
+                : ["KeyW"],
+        );
+      }
+      function tick() {
+        game.player.tick(keys(), game.settings);
+        game.world.tick();
+        ticks++;
+        jumps += Number(game.player.autoJumped || false);
+        peak = Math.max(peak, game.player.pos.y);
+        collision ||= game.player.collides(
+          game.player.pos.x,
+          game.player.pos.y,
+          game.player.pos.z,
+        );
+        const woke = game.sleep.tick();
+        if (woke) {
+          if (running)
+            sleepMilliseconds = Math.round(performance.now() - started);
+          running = false;
+          game.ui.playing();
+          message = woke.reason;
+        } else if (game.sleep.session)
+          game.ui.updateSleep(game.sleep.session.elapsed);
+        report();
+      }
+      function report() {
+        document.querySelector("#report").textContent = JSON.stringify(
+          {
+            scenario,
+            edge,
+            message,
+            ticks,
+            jumps,
+            peak: Number(peak.toFixed(5)),
+            position: game.player.pos,
+            yaw: Number(game.player.yaw.toFixed(8)),
+            collision,
+            exhaustion: Number(game.player.exhaustion.toFixed(4)),
+            saves,
+            autoJump: game.settings.autoJump,
+            screen: game.ui.state,
+            sleeping: !!game.sleep.session,
+            sleepTicks: game.sleep.session?.elapsed ?? null,
+            sleepMilliseconds,
+            time: game.world.time,
+            day: game.world.day,
+            weather: game.world.weather,
+            rainStrength: Number(
+              game.world.weatherState.rainStrength.toFixed(2),
+            ),
+            respawnBed: game.player.respawnBed ?? null,
+          },
+          null,
+          2,
+        );
+      }
+      const action = (id, callback) =>
+        (document.querySelector(id).onclick = () => {
+          callback();
+          report();
+        });
+      document.querySelector("#scenario").onchange = (e) => {
+        scenario = e.target.value;
+        reset();
+      };
+      action("#reset", reset);
+      action("#auto", () => {
+        game.settings.autoJump = !game.settings.autoJump;
+        document.querySelector("#auto").textContent =
+          `Auto-Jump: ${game.settings.autoJump ? "ON" : "OFF"}`;
+      });
+      action("#walk", () => {
+        for (let i = 0; i < 35; i++) tick();
+        message = "Walk completed";
+      });
+      action("#step", tick);
+      action("#edge", () => {
+        edge = edge === 15 ? -17 : 15;
+        reset();
+      });
+      action("#sleep", () => {
+        const result = game.sleep.start(15, 4, edge);
+        message = result.ok ? "Entered bed" : result.reason;
+        if (result.ok) game.ui.sleeping();
+      });
+      action("#advance", () => {
+        for (let i = 0; i < 25; i++) tick();
+      });
+      action("#realtime", () => {
+        running = !!game.sleep.session;
+        started = performance.now();
+      });
+      action("#destroy", () => {
+        game.world.set(15, 4, edge, 0);
+        tick();
+        rebuild();
+      });
+      action("#death", () => {
+        game.sleep.leave("death");
+        game.player.health = 0;
+        game.player.dead = true;
+        const result = game.player.respawn();
+        message = result.missingBed
+          ? "Missing bed: world spawn"
+          : "Respawned beside bed";
+        running = false;
+        game.ui.playing();
+      });
+      action("#daylight", () => {
+        game.world.meta.doDaylightCycle = !game.world.meta.doDaylightCycle;
+        document.querySelector("#daylight").textContent =
+          `Daylight cycle: ${game.world.meta.doDaylightCycle ? "ON" : "OFF"}`;
+      });
+      action("#view", () => {
+        perspective = perspective ? 0 : 1;
+      });
+      action("#reload", () => {
+        const saved = JSON.parse(
+          JSON.stringify({
+            world: game.world.serialize(),
+            player: game.player.serialize(),
+          }),
+        );
+        game.sleep.leave("reload");
+        game.world = new World(saved.world.meta);
+        game.world.restore(saved.world);
+        game.player = new Player(game.world, saved.player.pos);
+        game.player.restore(saved.player);
+        game.sleep = new SleepController(game.world, game.player);
+        running = false;
+        saves++;
+        game.ui.playing();
+        message = "Save reloaded";
+        rebuild();
+      });
+      reset();
+      setInterval(() => {
+        if (running) tick();
+      }, 50);
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        renderer.update(game.player, dt, scenario === "Bed", perspective);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

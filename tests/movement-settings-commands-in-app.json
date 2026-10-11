@@ -1,0 +1,784 @@
+{
+  "scope": "Native UI and command checks in the actual game on isolated 127.0.0.1, with Auto-Jump page reload persistence, saved daylight rule, three inventory exits and three capture-toast cleanup cycles. Captured movement and free-look are not covered.",
+  "settings": [
+    {
+      "label": "Auto-Jump ON",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n0 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t1 image game\n\t2 container\n\t\t3 text Controls\n\t\t4 button Auto-Jump: ON\n\t\t5 button Mouse Settings...\n\t\t6 button Key Binds...\n\t\t7 button Sneak: Hold\n\t\t8 button Sprint: Hold\n\t\t9 button Done\n\nThe focused UI element is 0 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/"
+    },
+    {
+      "label": "Open Controls",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container\n\t\t4 text Controls\n\t\t5 button Auto-Jump: ON\n\t\t6 button Mouse Settings...\n\t\t7 button Key Binds...\n\t\t8 button Sneak: Hold\n\t\t9 button Sprint: Hold\n\t\t10 button Done\n\nThe focused UI element is 1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/"
+    },
+    {
+      "label": "Auto-Jump OFF",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container\n\t\t4 text Controls\n\t\t5 button Auto-Jump: OFF\n\t\t6 button Mouse Settings...\n\t\t7 button Key Binds...\n\t\t8 button Sneak: Hold\n\t\t9 button Sprint: Hold\n\t\t10 button Done\n\nThe focused UI element is 1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/"
+    },
+    {
+      "label": "Open Controls",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container\n\t\t4 text Controls\n\t\t5 button Auto-Jump: OFF\n\t\t6 button Mouse Settings...\n\t\t7 button Key Binds...\n\t\t8 button Sneak: Hold\n\t\t9 button Sprint: Hold\n\t\t10 button Done\n\nThe focused UI element is 1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/"
+    },
+    {
+      "label": "Auto-Jump ON",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container\n\t\t4 text Controls\n\t\t5 button Auto-Jump: ON\n\t\t6 button Mouse Settings...\n\t\t7 button Key Binds...\n\t\t8 button Sneak: Hold\n\t\t9 button Sprint: Hold\n\t\t10 button Done\n\nThe focused UI element is 1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/"
+    },
+    {
+      "label": "Open Controls",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container\n\t\t4 text Controls\n\t\t5 button Auto-Jump: ON\n\t\t6 button Mouse Settings...\n\t\t7 button Key Binds...\n\t\t8 button Sneak: Hold\n\t\t9 button Sprint: Hold\n\t\t10 button Done\n\nThe focused UI element is 1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/"
+    },
+    {
+      "label": "Restore Auto-Jump OFF",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container\n\t\t4 text Controls\n\t\t5 button Auto-Jump: OFF\n\t\t6 button Mouse Settings...\n\t\t7 button Key Binds...\n\t\t8 button Sneak: Hold\n\t\t9 button Sprint: Hold\n\t\t10 button Done\n\nThe focused UI element is 1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/"
+    },
+    {
+      "label": "Inventory open 1",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container hud\n\t\t4 container\n\t\t\t5 image Iron Pickaxe\n\t\t\t6 image Oak Planks\n\t\t\t7 text 64\n\t\t8 container\n\t\t\t9 text doDaylightCycle = false Set doDaylightCycle to true\n\t11 container\n\t\t12 button Slot 1\n\t\t\t13 image Iron Pickaxe\n\t\t14 button Slot 2\n\t\t\t15 image Oak Planks\n\t\t\t16 text 64\n\t\t17 button Slot 3\n\t\t18 button Slot 4\n\t\t19 button Slot 5\n\t\t20 button Slot 6\n\t\t21 button Slot 7\n\t\t22 button Slot 8\n\t\t23 button Slot 9\n\t\t24 checkbox Description: Building Blocks, Value: 1\n\t\t25 checkbox Description: Colored Blocks, Value: 0\n\t\t26 checkbox Description: Natural Blocks, Value: 0\n\t\t27 checkbox Description: Functional Blocks, Value: 0\n\t\t28 checkbox Description: Redstone Blocks, Value: 0\n\t\t29 checkbox Description: Saved Hotbars, Value: 0\n\t\t30 checkbox Description: Search Items, Value: 0\n\t\t31 checkbox Description: Tools & Utilities, Value: 0\n\t\t32 checkbox Description: Combat, Value: 0\n\t\t33 checkbox Description: Food & Drinks, Value: 0\n\t\t34 checkbox Description: Ingredients, Value: 0\n\t\t35 checkbox Description: Spawn Eggs, Value: 0\n\t\t36 checkbox Description: Survival Inventory, Value: 0\n\t\t37 text Building Blocks\n\t\t38 container\n\t\t\t39 button Slot 1\n\t\t\t\t40 image Oak Log\n\t\t\t41 button Slot 2\n\t\t\t\t42 image Oak Planks\n\t\t\t43 button Slot 3\n\t\t\t\t44 image Oak Stairs\n\t\t\t45 button Slot 4\n\t\t\t\t46 image Oak Slab\n\t\t\t47 button Slot 5\n\t\t\t\t48 image Oak Fence\n\t\t\t49 button Slot 6\n\t\t\t\t50 image Oak Door\n\t\t\t51 button Slot 7\n\t\t\t\t52 image Oak Trapdoor\n\t\t\t53 button Slot 8\n\t\t\t\t54 image Spruce Log\n\t\t\t55 button Slot 9\n\t\t\t\t56 image Spruce Planks\n\t\t\t57 button Slot 10\n\t\t\t\t58 image Birch Log\n\t\t\t59 button Slot 11\n\t\t\t\t60 image Birch Planks\n\t\t\t61 button Slot 12\n\t\t\t\t62 image Acacia Log\n\t\t\t63 button Slot 13\n\t\t\t\t64 image Acacia Planks\n\t\t\t65 button Slot 14\n\t\t\t\t66 image Cherry Log\n\t\t\t67 button Slot 15\n\t\t\t\t68 image Cherry Planks\n\t\t\t69 button Slot 16\n\t\t\t\t70 image Stone\n\t\t\t71 button Slot 17\n\t\t\t\t72 image Stone Slab\n\t\t\t73 button Slot 18\n\t\t\t\t74 image Cobblestone\n\t\t\t75 button Slot 19\n\t\t\t\t76 image Cobblestone Stairs\n\t\t\t77 button Slot 20\n\t\t\t\t78 image Stone Bricks\n\t\t\t79 button Slot 21\n\t\t\t\t80 image Deepslate\n\t\t\t81 button Slot 22\n\t\t\t\t82 image Sandstone\n\t\t\t83 button Slot 23\n\t\t\t\t84 image Bricks\n\t\t\t85 button Slot 24\n\t\t\t\t86 image Prismarine\n\t\t\t87 button Slot 25\n\t\t\t\t88 image Netherrack\n\t\t\t89 button Slot 26\n\t\t\t\t90 image End Stone\n\t\t\t91 button Slot 27\n\t\t\t\t92 image Block of Coal\n\t\t\t93 button Slot 28\n\t\t\t\t94 image Block of Iron\n\t\t\t95 button Slot 29\n\t\t\t\t96 image Block of Gold\n\t\t\t97 button Slot 30\n\t\t\t\t98 image Block of Diamond\n\t\t\t99 button Slot 31\n\t\t\t\t100 image Block of Emerald\n\t\t\t101 button Slot 32\n\t\t\t102 button Slot 33\n\t\t\t103 button Slot 34\n\t\t\t104 button Slot 35\n\t\t\t105 button Slot 36\n\t\t\t106 button Slot 37\n\t\t\t107 button Slot 38\n\t\t\t108 button Slot 39\n\t\t\t109 button Slot 40\n\t\t\t110 button Slot 41\n\t\t\t111 button Slot 42\n\t\t\t112 button Slot 43\n\t\t\t113 button Slot 44\n\t\t\t114 button Slot 45\n\t\t115 scroll bar (disabled) Description: Creative inventory scroll, Value: 0\n\t10 text Click the game window to capture the mouse.\n\nThe focused UI element is 2 image game"
+    },
+    {
+      "label": "Inventory exit 1",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container hud\n\t\t4 container\n\t\t\t5 image Iron Pickaxe\n\t\t\t6 image Oak Planks\n\t\t\t7 text 64\n\t\t8 container\n\t\t\t9 text doDaylightCycle = false Set doDaylightCycle to true\n\t10 text Click the game window to capture the mouse.\n\nThe focused UI element is 2 image game"
+    },
+    {
+      "label": "Inventory open 2",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container hud\n\t\t4 container\n\t\t\t5 image Iron Pickaxe\n\t\t\t6 image Oak Planks\n\t\t\t7 text 64\n\t\t8 container\n\t\t\t9 text doDaylightCycle = false Set doDaylightCycle to true\n\t11 container\n\t\t12 button Slot 1\n\t\t\t13 image Iron Pickaxe\n\t\t14 button Slot 2\n\t\t\t15 image Oak Planks\n\t\t\t16 text 64\n\t\t17 button Slot 3\n\t\t18 button Slot 4\n\t\t19 button Slot 5\n\t\t20 button Slot 6\n\t\t21 button Slot 7\n\t\t22 button Slot 8\n\t\t23 button Slot 9\n\t\t24 checkbox Description: Building Blocks, Value: 1\n\t\t25 checkbox Description: Colored Blocks, Value: 0\n\t\t26 checkbox Description: Natural Blocks, Value: 0\n\t\t27 checkbox Description: Functional Blocks, Value: 0\n\t\t28 checkbox Description: Redstone Blocks, Value: 0\n\t\t29 checkbox Description: Saved Hotbars, Value: 0\n\t\t30 checkbox Description: Search Items, Value: 0\n\t\t31 checkbox Description: Tools & Utilities, Value: 0\n\t\t32 checkbox Description: Combat, Value: 0\n\t\t33 checkbox Description: Food & Drinks, Value: 0\n\t\t34 checkbox Description: Ingredients, Value: 0\n\t\t35 checkbox Description: Spawn Eggs, Value: 0\n\t\t36 checkbox Description: Survival Inventory, Value: 0\n\t\t37 text Building Blocks\n\t\t38 container\n\t\t\t39 button Slot 1\n\t\t\t\t40 image Oak Log\n\t\t\t41 button Slot 2\n\t\t\t\t42 image Oak Planks\n\t\t\t43 button Slot 3\n\t\t\t\t44 image Oak Stairs\n\t\t\t45 button Slot 4\n\t\t\t\t46 image Oak Slab\n\t\t\t47 button Slot 5\n\t\t\t\t48 image Oak Fence\n\t\t\t49 button Slot 6\n\t\t\t\t50 image Oak Door\n\t\t\t51 button Slot 7\n\t\t\t\t52 image Oak Trapdoor\n\t\t\t53 button Slot 8\n\t\t\t\t54 image Spruce Log\n\t\t\t55 button Slot 9\n\t\t\t\t56 image Spruce Planks\n\t\t\t57 button Slot 10\n\t\t\t\t58 image Birch Log\n\t\t\t59 button Slot 11\n\t\t\t\t60 image Birch Planks\n\t\t\t61 button Slot 12\n\t\t\t\t62 image Acacia Log\n\t\t\t63 button Slot 13\n\t\t\t\t64 image Acacia Planks\n\t\t\t65 button Slot 14\n\t\t\t\t66 image Cherry Log\n\t\t\t67 button Slot 15\n\t\t\t\t68 image Cherry Planks\n\t\t\t69 button Slot 16\n\t\t\t\t70 image Stone\n\t\t\t71 button Slot 17\n\t\t\t\t72 image Stone Slab\n\t\t\t73 button Slot 18\n\t\t\t\t74 image Cobblestone\n\t\t\t75 button Slot 19\n\t\t\t\t76 image Cobblestone Stairs\n\t\t\t77 button Slot 20\n\t\t\t\t78 image Stone Bricks\n\t\t\t79 button Slot 21\n\t\t\t\t80 image Deepslate\n\t\t\t81 button Slot 22\n\t\t\t\t82 image Sandstone\n\t\t\t83 button Slot 23\n\t\t\t\t84 image Bricks\n\t\t\t85 button Slot 24\n\t\t\t\t86 image Prismarine\n\t\t\t87 button Slot 25\n\t\t\t\t88 image Netherrack\n\t\t\t89 button Slot 26\n\t\t\t\t90 image End Stone\n\t\t\t91 button Slot 27\n\t\t\t\t92 image Block of Coal\n\t\t\t93 button Slot 28\n\t\t\t\t94 image Block of Iron\n\t\t\t95 button Slot 29\n\t\t\t\t96 image Block of Gold\n\t\t\t97 button Slot 30\n\t\t\t\t98 image Block of Diamond\n\t\t\t99 button Slot 31\n\t\t\t\t100 image Block of Emerald\n\t\t\t101 button Slot 32\n\t\t\t102 button Slot 33\n\t\t\t103 button Slot 34\n\t\t\t104 button Slot 35\n\t\t\t105 button Slot 36\n\t\t\t106 button Slot 37\n\t\t\t107 button Slot 38\n\t\t\t108 button Slot 39\n\t\t\t109 button Slot 40\n\t\t\t110 button Slot 41\n\t\t\t111 button Slot 42\n\t\t\t112 button Slot 43\n\t\t\t113 button Slot 44\n\t\t\t114 button Slot 45\n\t\t115 scroll bar (disabled) Description: Creative inventory scroll, Value: 0\n\t10 text Click the game window to capture the mouse.\n\nThe focused UI element is 2 image game"
+    },
+    {
+      "label": "Inventory exit 2",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container hud\n\t\t4 container\n\t\t\t5 image Iron Pickaxe\n\t\t\t6 image Oak Planks\n\t\t\t7 text 64\n\t\t8 container\n\t\t\t9 text doDaylightCycle = false Set doDaylightCycle to true\n\t10 text Click the game window to capture the mouse.\n\nThe focused UI element is 2 image game"
+    },
+    {
+      "label": "Inventory open 3",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container hud\n\t\t4 container\n\t\t\t5 image Iron Pickaxe\n\t\t\t6 image Oak Planks\n\t\t\t7 text 64\n\t\t8 container\n\t\t\t9 text doDaylightCycle = false Set doDaylightCycle to true\n\t11 container\n\t\t12 button Slot 1\n\t\t\t13 image Iron Pickaxe\n\t\t14 button Slot 2\n\t\t\t15 image Oak Planks\n\t\t\t16 text 64\n\t\t17 button Slot 3\n\t\t18 button Slot 4\n\t\t19 button Slot 5\n\t\t20 button Slot 6\n\t\t21 button Slot 7\n\t\t22 button Slot 8\n\t\t23 button Slot 9\n\t\t24 checkbox Description: Building Blocks, Value: 1\n\t\t25 checkbox Description: Colored Blocks, Value: 0\n\t\t26 checkbox Description: Natural Blocks, Value: 0\n\t\t27 checkbox Description: Functional Blocks, Value: 0\n\t\t28 checkbox Description: Redstone Blocks, Value: 0\n\t\t29 checkbox Description: Saved Hotbars, Value: 0\n\t\t30 checkbox Description: Search Items, Value: 0\n\t\t31 checkbox Description: Tools & Utilities, Value: 0\n\t\t32 checkbox Description: Combat, Value: 0\n\t\t33 checkbox Description: Food & Drinks, Value: 0\n\t\t34 checkbox Description: Ingredients, Value: 0\n\t\t35 checkbox Description: Spawn Eggs, Value: 0\n\t\t36 checkbox Description: Survival Inventory, Value: 0\n\t\t37 text Building Blocks\n\t\t38 container\n\t\t\t39 button Slot 1\n\t\t\t\t40 image Oak Log\n\t\t\t41 button Slot 2\n\t\t\t\t42 image Oak Planks\n\t\t\t43 button Slot 3\n\t\t\t\t44 image Oak Stairs\n\t\t\t45 button Slot 4\n\t\t\t\t46 image Oak Slab\n\t\t\t47 button Slot 5\n\t\t\t\t48 image Oak Fence\n\t\t\t49 button Slot 6\n\t\t\t\t50 image Oak Door\n\t\t\t51 button Slot 7\n\t\t\t\t52 image Oak Trapdoor\n\t\t\t53 button Slot 8\n\t\t\t\t54 image Spruce Log\n\t\t\t55 button Slot 9\n\t\t\t\t56 image Spruce Planks\n\t\t\t57 button Slot 10\n\t\t\t\t58 image Birch Log\n\t\t\t59 button Slot 11\n\t\t\t\t60 image Birch Planks\n\t\t\t61 button Slot 12\n\t\t\t\t62 image Acacia Log\n\t\t\t63 button Slot 13\n\t\t\t\t64 image Acacia Planks\n\t\t\t65 button Slot 14\n\t\t\t\t66 image Cherry Log\n\t\t\t67 button Slot 15\n\t\t\t\t68 image Cherry Planks\n\t\t\t69 button Slot 16\n\t\t\t\t70 image Stone\n\t\t\t71 button Slot 17\n\t\t\t\t72 image Stone Slab\n\t\t\t73 button Slot 18\n\t\t\t\t74 image Cobblestone\n\t\t\t75 button Slot 19\n\t\t\t\t76 image Cobblestone Stairs\n\t\t\t77 button Slot 20\n\t\t\t\t78 image Stone Bricks\n\t\t\t79 button Slot 21\n\t\t\t\t80 image Deepslate\n\t\t\t81 button Slot 22\n\t\t\t\t82 image Sandstone\n\t\t\t83 button Slot 23\n\t\t\t\t84 image Bricks\n\t\t\t85 button Slot 24\n\t\t\t\t86 image Prismarine\n\t\t\t87 button Slot 25\n\t\t\t\t88 image Netherrack\n\t\t\t89 button Slot 26\n\t\t\t\t90 image End Stone\n\t\t\t91 button Slot 27\n\t\t\t\t92 image Block of Coal\n\t\t\t93 button Slot 28\n\t\t\t\t94 image Block of Iron\n\t\t\t95 button Slot 29\n\t\t\t\t96 image Block of Gold\n\t\t\t97 button Slot 30\n\t\t\t\t98 image Block of Diamond\n\t\t\t99 button Slot 31\n\t\t\t\t100 image Block of Emerald\n\t\t\t101 button Slot 32\n\t\t\t102 button Slot 33\n\t\t\t103 button Slot 34\n\t\t\t104 button Slot 35\n\t\t\t105 button Slot 36\n\t\t\t106 button Slot 37\n\t\t\t107 button Slot 38\n\t\t\t108 button Slot 39\n\t\t\t109 button Slot 40\n\t\t\t110 button Slot 41\n\t\t\t111 button Slot 42\n\t\t\t112 button Slot 43\n\t\t\t113 button Slot 44\n\t\t\t114 button Slot 45\n\t\t115 scroll bar (disabled) Description: Creative inventory scroll, Value: 0\n\t10 text Click the game window to capture the mouse.\n\nThe focused UI element is 2 image game"
+    },
+    {
+      "label": "Inventory exit 3",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container hud\n\t\t4 container\n\t\t\t5 image Iron Pickaxe\n\t\t\t6 image Oak Planks\n\t\t\t7 text 64\n\t\t8 container\n\t\t\t9 text doDaylightCycle = false Set doDaylightCycle to true\n\t10 text Click the game window to capture the mouse.\n\nThe focused UI element is 2 image game"
+    },
+    {
+      "label": "Capture prompt cleared on menu 1",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container hud\n\t\t4 container\n\t\t\t5 image Iron Pickaxe\n\t\t\t6 image Oak Planks\n\t\t\t7 text 64\n\t\t8 text Iron Pickaxe\n\t\t9 text doDaylightCycle = true\n\t10 container\n\t\t11 text Game Menu\n\t\t12 button Back to Game\n\t\t13 button Advancements\n\t\t14 button Statistics\n\t\t15 button Options...\n\t\t16 button Open to LAN\n\t\t17 button Save and Quit to Title\n\nThe focused UI element is 2 image game"
+    },
+    {
+      "label": "Capture prompt cleared on menu 2",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container hud\n\t\t4 container\n\t\t\t5 image Iron Pickaxe\n\t\t\t6 image Oak Planks\n\t\t\t7 text 64\n\t\t8 text Iron Pickaxe\n\t\t9 text doDaylightCycle = true\n\t10 container\n\t\t11 text Game Menu\n\t\t12 button Back to Game\n\t\t13 button Advancements\n\t\t14 button Statistics\n\t\t15 button Options...\n\t\t16 button Open to LAN\n\t\t17 button Save and Quit to Title\n\nThe focused UI element is 2 image game"
+    },
+    {
+      "label": "Capture prompt cleared on menu 3",
+      "state": "Browser tab: 3, Title: \"Minecraft Rebuilt\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea Minecraft Rebuilt, URL: 127.0.0.1:4173/\n\t2 image game\n\t3 container hud\n\t\t4 container\n\t\t\t5 image Iron Pickaxe\n\t\t\t6 image Oak Planks\n\t\t\t7 text 64\n\t\t8 text Iron Pickaxe\n\t\t9 text doDaylightCycle = true\n\t10 container\n\t\t11 text Game Menu\n\t\t12 button Back to Game\n\t\t13 button Advancements\n\t\t14 button Statistics\n\t\t15 button Options...\n\t\t16 button Open to LAN\n\t\t17 button Save and Quit to Title\n\nThe focused UI element is 2 image game"
+    }
+  ],
+  "commands": [
+    {
+      "command": "/gamerule doDaylightCycle",
+      "result": "doDaylightCycle = true"
+    },
+    {
+      "command": "/gamerule doDaylightCycle false",
+      "result": "Set doDaylightCycle to false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle",
+      "result": "doDaylightCycle = false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle invalid",
+      "result": "Expected true or false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle",
+      "result": "doDaylightCycle = false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle true",
+      "result": "Set doDaylightCycle to true"
+    },
+    {
+      "command": "/gamerule doDaylightCycle false",
+      "result": "Set doDaylightCycle to false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle",
+      "result": "doDaylightCycle = false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle invalid",
+      "result": "Expected true or false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle",
+      "result": "doDaylightCycle = false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle true",
+      "result": "Set doDaylightCycle to true"
+    },
+    {
+      "command": "/gamerule doDaylightCycle false",
+      "result": "Set doDaylightCycle to false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle",
+      "result": "doDaylightCycle = false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle invalid",
+      "result": "Expected true or false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle",
+      "result": "doDaylightCycle = false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle true",
+      "result": "Set doDaylightCycle to true"
+    },
+    {
+      "command": "/gamerule doDaylightCycle false",
+      "result": "Set doDaylightCycle to false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle",
+      "result": "doDaylightCycle = false"
+    },
+    {
+      "command": "/gamerule doDaylightCycle true",
+      "result": "Set doDaylightCycle to true"
+    },
+    {
+      "command": "/gamerule doDaylightCycle",
+      "result": "doDaylightCycle = true"
+    },
+    {
+      "command": "/gamerule doDaylightCycle",
+      "result": "doDaylightCycle = true"
+    },
+    {
+      "command": "/gamerule doDaylightCycle",
+      "result": "doDaylightCycle = true"
+    }
+  ],
+  "assertions": [
+    {
+      "label": "Auto-Jump ON full-page persistence",
+      "passed": true
+    },
+    {
+      "label": "Auto-Jump OFF full-page persistence",
+      "passed": true
+    },
+    {
+      "label": "Auto-Jump ON full-page persistence",
+      "passed": true
+    },
+    {
+      "label": "daylight false command 1",
+      "passed": true
+    },
+    {
+      "label": "daylight false query 1",
+      "passed": true
+    },
+    {
+      "label": "bad daylight command 1",
+      "passed": true
+    },
+    {
+      "label": "bad daylight command preserves 1",
+      "passed": true
+    },
+    {
+      "label": "daylight true command 1",
+      "passed": true
+    },
+    {
+      "label": "daylight false command 2",
+      "passed": true
+    },
+    {
+      "label": "daylight false query 2",
+      "passed": true
+    },
+    {
+      "label": "bad daylight command 2",
+      "passed": true
+    },
+    {
+      "label": "bad daylight command preserves 2",
+      "passed": true
+    },
+    {
+      "label": "daylight true command 2",
+      "passed": true
+    },
+    {
+      "label": "daylight false command 3",
+      "passed": true
+    },
+    {
+      "label": "daylight false query 3",
+      "passed": true
+    },
+    {
+      "label": "bad daylight command 3",
+      "passed": true
+    },
+    {
+      "label": "bad daylight command preserves 3",
+      "passed": true
+    },
+    {
+      "label": "daylight true command 3",
+      "passed": true
+    },
+    {
+      "label": "daylight rule saved world persistence",
+      "passed": true
+    },
+    {
+      "label": "inventory exits remain in playing 1",
+      "passed": true
+    },
+    {
+      "label": "inventory exits remain in playing 2",
+      "passed": true
+    },
+    {
+      "label": "inventory exits remain in playing 3",
+      "passed": true
+    },
+    {
+      "label": "capture prompt cleared on menu 1",
+      "passed": true
+    },
+    {
+      "label": "title has no gameplay capture prompt 1",
+      "passed": true
+    },
+    {
+      "label": "capture prompt cleared on menu 2",
+      "passed": true
+    },
+    {
+      "label": "title has no gameplay capture prompt 2",
+      "passed": true
+    },
+    {
+      "label": "capture prompt cleared on menu 3",
+      "passed": true
+    },
+    {
+      "label": "title has no gameplay capture prompt 3",
+      "passed": true
+    }
+  ],
+  "combinedAssertions": [
+    {
+      "label": "round 1 Full block collision",
+      "passed": true
+    },
+    {
+      "label": "round 1 Full block jump count",
+      "passed": true
+    },
+    {
+      "label": "normal jump peak",
+      "passed": true
+    },
+    {
+      "label": "round 1 Half slab collision",
+      "passed": true
+    },
+    {
+      "label": "round 1 Half slab jump count",
+      "passed": true
+    },
+    {
+      "label": "round 1 Fence collision",
+      "passed": true
+    },
+    {
+      "label": "round 1 Fence jump count",
+      "passed": true
+    },
+    {
+      "label": "round 1 Low ceiling collision",
+      "passed": true
+    },
+    {
+      "label": "round 1 Low ceiling jump count",
+      "passed": true
+    },
+    {
+      "label": "round 1 Eight snow layers collision",
+      "passed": true
+    },
+    {
+      "label": "round 1 Eight snow layers jump count",
+      "passed": true
+    },
+    {
+      "label": "round 1 Crouched slab collision",
+      "passed": true
+    },
+    {
+      "label": "round 1 Crouched slab jump count",
+      "passed": true
+    },
+    {
+      "label": "crouched low ceiling step",
+      "passed": true
+    },
+    {
+      "label": "round 1 Sneak corner collision",
+      "passed": true
+    },
+    {
+      "label": "round 1 Sneak corner jump count",
+      "passed": true
+    },
+    {
+      "label": "sneak remains supported",
+      "passed": true
+    },
+    {
+      "label": "disabled auto-jump blocks passage",
+      "passed": true
+    },
+    {
+      "label": "movement after reload 1",
+      "passed": true
+    },
+    {
+      "label": "round 2 Full block collision",
+      "passed": true
+    },
+    {
+      "label": "round 2 Full block jump count",
+      "passed": true
+    },
+    {
+      "label": "normal jump peak",
+      "passed": true
+    },
+    {
+      "label": "round 2 Half slab collision",
+      "passed": true
+    },
+    {
+      "label": "round 2 Half slab jump count",
+      "passed": true
+    },
+    {
+      "label": "round 2 Fence collision",
+      "passed": true
+    },
+    {
+      "label": "round 2 Fence jump count",
+      "passed": true
+    },
+    {
+      "label": "round 2 Low ceiling collision",
+      "passed": true
+    },
+    {
+      "label": "round 2 Low ceiling jump count",
+      "passed": true
+    },
+    {
+      "label": "round 2 Eight snow layers collision",
+      "passed": true
+    },
+    {
+      "label": "round 2 Eight snow layers jump count",
+      "passed": true
+    },
+    {
+      "label": "round 2 Crouched slab collision",
+      "passed": true
+    },
+    {
+      "label": "round 2 Crouched slab jump count",
+      "passed": true
+    },
+    {
+      "label": "crouched low ceiling step",
+      "passed": true
+    },
+    {
+      "label": "round 2 Sneak corner collision",
+      "passed": true
+    },
+    {
+      "label": "round 2 Sneak corner jump count",
+      "passed": true
+    },
+    {
+      "label": "sneak remains supported",
+      "passed": true
+    },
+    {
+      "label": "disabled auto-jump blocks passage",
+      "passed": true
+    },
+    {
+      "label": "movement after reload 2",
+      "passed": true
+    },
+    {
+      "label": "round 3 Full block collision",
+      "passed": true
+    },
+    {
+      "label": "round 3 Full block jump count",
+      "passed": true
+    },
+    {
+      "label": "normal jump peak",
+      "passed": true
+    },
+    {
+      "label": "round 3 Half slab collision",
+      "passed": true
+    },
+    {
+      "label": "round 3 Half slab jump count",
+      "passed": true
+    },
+    {
+      "label": "round 3 Fence collision",
+      "passed": true
+    },
+    {
+      "label": "round 3 Fence jump count",
+      "passed": true
+    },
+    {
+      "label": "round 3 Low ceiling collision",
+      "passed": true
+    },
+    {
+      "label": "round 3 Low ceiling jump count",
+      "passed": true
+    },
+    {
+      "label": "round 3 Eight snow layers collision",
+      "passed": true
+    },
+    {
+      "label": "round 3 Eight snow layers jump count",
+      "passed": true
+    },
+    {
+      "label": "round 3 Crouched slab collision",
+      "passed": true
+    },
+    {
+      "label": "round 3 Crouched slab jump count",
+      "passed": true
+    },
+    {
+      "label": "crouched low ceiling step",
+      "passed": true
+    },
+    {
+      "label": "round 3 Sneak corner collision",
+      "passed": true
+    },
+    {
+      "label": "round 3 Sneak corner jump count",
+      "passed": true
+    },
+    {
+      "label": "sneak remains supported",
+      "passed": true
+    },
+    {
+      "label": "disabled auto-jump blocks passage",
+      "passed": true
+    },
+    {
+      "label": "movement after reload 3",
+      "passed": true
+    },
+    {
+      "label": "sleep retains 100 ticks 1",
+      "passed": true
+    },
+    {
+      "label": "sunrise after 101 ticks 1",
+      "passed": true
+    },
+    {
+      "label": "bed respawn 1",
+      "passed": true
+    },
+    {
+      "label": "chat stays in bed 1",
+      "passed": true
+    },
+    {
+      "label": "Leave Bed cancels 1",
+      "passed": true
+    },
+    {
+      "label": "Escape leaves bed 1",
+      "passed": true
+    },
+    {
+      "label": "sleep save safely reloads 1",
+      "passed": true
+    },
+    {
+      "label": "destroyed bed cancels 1",
+      "passed": true
+    },
+    {
+      "label": "missing bed resets spawn 1",
+      "passed": true
+    },
+    {
+      "label": "daylight rule preserves time 1",
+      "passed": true
+    },
+    {
+      "label": "sleep retains 100 ticks 2",
+      "passed": true
+    },
+    {
+      "label": "sunrise after 101 ticks 2",
+      "passed": true
+    },
+    {
+      "label": "bed respawn 2",
+      "passed": true
+    },
+    {
+      "label": "chat stays in bed 2",
+      "passed": true
+    },
+    {
+      "label": "Leave Bed cancels 2",
+      "passed": true
+    },
+    {
+      "label": "Escape leaves bed 2",
+      "passed": true
+    },
+    {
+      "label": "sleep save safely reloads 2",
+      "passed": true
+    },
+    {
+      "label": "destroyed bed cancels 2",
+      "passed": true
+    },
+    {
+      "label": "missing bed resets spawn 2",
+      "passed": true
+    },
+    {
+      "label": "daylight rule preserves time 2",
+      "passed": true
+    },
+    {
+      "label": "sleep retains 100 ticks 3",
+      "passed": true
+    },
+    {
+      "label": "sunrise after 101 ticks 3",
+      "passed": true
+    },
+    {
+      "label": "bed respawn 3",
+      "passed": true
+    },
+    {
+      "label": "chat stays in bed 3",
+      "passed": true
+    },
+    {
+      "label": "Leave Bed cancels 3",
+      "passed": true
+    },
+    {
+      "label": "Escape leaves bed 3",
+      "passed": true
+    },
+    {
+      "label": "sleep save safely reloads 3",
+      "passed": true
+    },
+    {
+      "label": "destroyed bed cancels 3",
+      "passed": true
+    },
+    {
+      "label": "missing bed resets spawn 3",
+      "passed": true
+    },
+    {
+      "label": "daylight rule preserves time 3",
+      "passed": true
+    },
+    {
+      "label": "real-time sleep 1",
+      "passed": true
+    },
+    {
+      "label": "real-time sleep 2",
+      "passed": true
+    },
+    {
+      "label": "real-time sleep 3",
+      "passed": true
+    },
+    {
+      "label": "Auto-Jump ON full-page persistence",
+      "passed": true
+    },
+    {
+      "label": "Auto-Jump OFF full-page persistence",
+      "passed": true
+    },
+    {
+      "label": "Auto-Jump ON full-page persistence",
+      "passed": true
+    },
+    {
+      "label": "daylight false command 1",
+      "passed": true
+    },
+    {
+      "label": "daylight false query 1",
+      "passed": true
+    },
+    {
+      "label": "bad daylight command 1",
+      "passed": true
+    },
+    {
+      "label": "bad daylight command preserves 1",
+      "passed": true
+    },
+    {
+      "label": "daylight true command 1",
+      "passed": true
+    },
+    {
+      "label": "daylight false command 2",
+      "passed": true
+    },
+    {
+      "label": "daylight false query 2",
+      "passed": true
+    },
+    {
+      "label": "bad daylight command 2",
+      "passed": true
+    },
+    {
+      "label": "bad daylight command preserves 2",
+      "passed": true
+    },
+    {
+      "label": "daylight true command 2",
+      "passed": true
+    },
+    {
+      "label": "daylight false command 3",
+      "passed": true
+    },
+    {
+      "label": "daylight false query 3",
+      "passed": true
+    },
+    {
+      "label": "bad daylight command 3",
+      "passed": true
+    },
+    {
+      "label": "bad daylight command preserves 3",
+      "passed": true
+    },
+    {
+      "label": "daylight true command 3",
+      "passed": true
+    },
+    {
+      "label": "daylight rule saved world persistence",
+      "passed": true
+    },
+    {
+      "label": "inventory exits remain in playing 1",
+      "passed": true
+    },
+    {
+      "label": "inventory exits remain in playing 2",
+      "passed": true
+    },
+    {
+      "label": "inventory exits remain in playing 3",
+      "passed": true
+    },
+    {
+      "label": "final source sleep round 1",
+      "passed": true
+    },
+    {
+      "label": "final source sleeping reload round 1",
+      "passed": true
+    },
+    {
+      "label": "final source sleep round 2",
+      "passed": true
+    },
+    {
+      "label": "final source sleeping reload round 2",
+      "passed": true
+    },
+    {
+      "label": "final source sleep round 3",
+      "passed": true
+    },
+    {
+      "label": "final source sleeping reload round 3",
+      "passed": true
+    },
+    {
+      "label": "capture prompt cleared on menu 1",
+      "passed": true
+    },
+    {
+      "label": "title has no gameplay capture prompt 1",
+      "passed": true
+    },
+    {
+      "label": "capture prompt cleared on menu 2",
+      "passed": true
+    },
+    {
+      "label": "title has no gameplay capture prompt 2",
+      "passed": true
+    },
+    {
+      "label": "capture prompt cleared on menu 3",
+      "passed": true
+    },
+    {
+      "label": "title has no gameplay capture prompt 3",
+      "passed": true
+    },
+    {
+      "label": "sleep reload faces bed 1",
+      "passed": true
+    },
+    {
+      "label": "sleep reload faces bed 2",
+      "passed": true
+    },
+    {
+      "label": "sleep reload faces bed 3",
+      "passed": true
+    }
+  ],
+  "logs": []
+}

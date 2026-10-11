@@ -1,0 +1,16 @@
+✔ generation yields without publishing partial terrain, preserving all dimensions and seeds (215.766584ms)
+✔ collision or editing can finish a pending chunk safely and interrupted work resumes (101.565292ms)
+✔ lighting reuses valid results and rebuilds after adjacent emission edits (67.622417ms)
+✔ lava contact hurts immediately, repeats every half second, ignites and survives reload (45.83475ms)
+✔ lava has greater drag and slower rising than water; Creative cannot burn (12.685959ms)
+✔ a fall entering lava applies contact damage immediately and dissipates falling distance (7.371541ms)
+✔ holding jump against a one-block lava shoreline lets the player climb out (8.798125ms)
+✔ entering water extinguishes a burning player without a delayed extra fire tick (3.852167ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 519.817875

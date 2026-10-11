@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#171717" />
+    <title>Minecraft Rebuilt</title>
+    <link rel="icon" type="image/png" href="assets/icons/1.png" />
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hud"></div>
+    <div id="screens"></div>
+    <div id="tooltip"></div>
+    <div id="toast"></div>
+    <div id="fatal" hidden></div>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

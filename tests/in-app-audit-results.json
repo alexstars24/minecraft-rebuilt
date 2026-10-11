@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-11",
+  "timezone": "Asia/Shanghai",
+  "browser": "Codex in-app browser",
+  "origin": "http://127.0.0.1:4173",
+  "world": "In-app bug audit",
+  "controls": "Native in-app keyboard and mouse; DOM observations only",
+  "engineTests": {
+    "passed": 106,
+    "failed": 0
+  },
+  "verified": [
+    "Title, Singleplayer and creation menus; Survival Superflat world with commands",
+    "Save and quit to title, reload and select saved world",
+    "Loading enters gameplay directly without World Ready or Play World",
+    "E opens and closes inventory; Escape exits inventory and opens pause from gameplay",
+    "Right-click outside with three logs leaves two carried logs",
+    "Middle-click empty Survival slot does not move the carried stack",
+    "Right-click a cobblestone slot while carrying two logs swaps both stacks; repeating restores cobblestone to the slot",
+    "Carried stack can be returned to a slot and survives an inventory close/open",
+    "Natural Survival death and Respawn reach a usable pause menu",
+    "After capture-wait fix, world time stays at 13900 across subsequent E/Escape interactions instead of advancing without controls",
+    "External-browser guard blocks the retained regression runner without launching it or changing the incomplete audit report",
+    "Repeated native left-drag distribution, double-click collection, closing and final save/reload preserve 64 planks in the isolated audit world"
+  ],
+  "captureFailure": {
+    "message": "If you see this error we have a bug. Please report this bug to chromium.",
+    "observedOn": [
+      "world loading",
+      "actual canvas click",
+      "keyboard capture retry"
+    ],
+    "heldWBeforeFix": "Position stayed at 0.500 / 4.000 / 0.500; mouse remained free",
+    "response": "Freeze simulation while gameplay has no capture; retain E, chat and menu access",
+    "isolatedReproduction": "tests/input-compatibility-results.json",
+    "isolatedFinding": "A minimal page without game code fails ordinary and raw capture with focused=true, visible=visible and activation=true; fullscreen also fails."
+  },
+  "notVerifiedInApp": [
+    "Captured free-look and movement",
+    "Mining, combat and tree-hit playback",
+    "Primed TNT gameplay, pause, save and reload",
+    "Successful-capture inventory/chat simulation after the capture-wait change"
+  ],
+  "externalAudit": {
+    "status": "Stopped at the user's request; incomplete",
+    "completedFirstPassScripts": 7,
+    "report": "tests/bug-audit-results.json",
+    "lastCompleteBaseline": "tests/bug-audit-before-combat-fixes.json"
+  },
+  "evidenceScreenshot": "tests/in-app-direct-entry.jpg",
+  "inventoryFollowup": "tests/inventory-in-app-results.json",
+  "creativeFollowup": "tests/creative-in-app-results.json"
+}

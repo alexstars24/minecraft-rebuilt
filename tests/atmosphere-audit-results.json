@@ -1,0 +1,47 @@
+{
+  "started": "2026-10-10T18:34:48.776Z",
+  "view": {
+    "distance": 8,
+    "chunks": 233,
+    "fogNear": 96,
+    "fogFar": 128
+  },
+  "cloudOverlap": 1520,
+  "night": {
+    "starOpacity": 0.65,
+    "vertices": 6000,
+    "zenith": "05070d",
+    "moon": "http://127.0.0.1:4173/textures/environment/celestial/moon/full_moon.png"
+  },
+  "creativeMusic": {
+    "name": "music.creative.aria_math",
+    "time": 11.191543,
+    "ready": 4
+  },
+  "survivalMusic": {
+    "name": "music.game.key",
+    "time": 0.111127,
+    "ready": 4
+  },
+  "cowSound": {
+    "name": "mob.cow.hurt",
+    "key": "mob.cow.hurt.3",
+    "volume": 1,
+    "pitch": 1,
+    "time": 18.362666666666666,
+    "position": {
+      "x": 3,
+      "y": 98,
+      "z": 16.5
+    }
+  },
+  "transitions": 4,
+  "menuMusic": {
+    "name": "music.menu.floating_trees",
+    "time": 0.111205,
+    "ready": 4
+  },
+  "audioFailures": [],
+  "errors": [],
+  "finished": "2026-10-10T18:35:13.627Z"
+}

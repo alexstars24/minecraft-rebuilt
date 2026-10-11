@@ -1,0 +1,96 @@
+{
+  "classification": "progress",
+  "engine": {
+    "passed": 252,
+    "total": 252,
+    "newRegressions": 23,
+    "log": "tests/last-test-run.txt"
+  },
+  "implemented": [
+    "Save-format migration and independent visited dimension records",
+    "Nether portal frame activation, collapse, coordinate scaling, linking and guarded travel",
+    "Five independently authored Nether biomes, original materials, no-sky lighting, fog and dimension rules",
+    "Original portal/block media and Nether/End music pools",
+    "Initial End island terrain and sky for lifecycle tests only",
+    "Failed-travel camera/physics/sleep recovery, failed respawn retries and saved loot-flag recovery",
+    "Full visual Soul Sand cube with lowered collision and click-through informational notifications"
+  ],
+  "media": {
+    "entries": 376,
+    "musicEntries": 36,
+    "failures": [],
+    "source": "Official Mojang Java 1.21.5 asset inventory and resource CDN"
+  },
+  "browser": {
+    "status": "completed scoped audit",
+    "scope": "Native in-app input drives a fixture using production Game, renderer and controllers with scripted placement/ticks. It is not captured manual gameplay.",
+    "earlierCircuits": {
+      "file": "tests/dimensions-native-three-circuits.json",
+      "circuits": 3,
+      "crossings": 9,
+      "assertions": 205,
+      "failures": 0
+    },
+    "environment": {
+      "file": "tests/dimensions-native-environments.json",
+      "assertions": 28,
+      "failures": 0,
+      "biomes": [
+        "Crimson Forest",
+        "Warped Forest",
+        "Nether Wastes",
+        "Basalt Deltas",
+        "Soul Sand Valley"
+      ],
+      "decodedEffectBuffers": 340
+    },
+    "endLifecycle": {
+      "file": "tests/dimensions-native-end-lifecycle.json",
+      "assertions": 22,
+      "failures": 0
+    },
+    "final": {
+      "file": "tests/dimensions-native-final-observations.json",
+      "observations": 270,
+      "assertions": 246,
+      "failures": 0,
+      "circuits": 3,
+      "portalCrossings": 10,
+      "respawns": 4,
+      "ownedRecordRemoved": true,
+      "console": []
+    },
+    "currentScopedAssertions": 274,
+    "note": "The final report includes the 22-assertion End lifecycle; do not add that report again. Earlier 205-assertion circuits are separate historical coverage. The environment report precedes the notification CSS fix; its renderer/audio source is unchanged. Rejected-capture notification clicks originally never reached their button callbacks, so those attempts are not successful assertions."
+  },
+  "observedFixes": [
+    "Initial new block/item catalog integration failure corrected",
+    "Destination failure left camera/fall and bed controller bound to the destination",
+    "Failed cross-dimension respawn removed the retry UI and cleared the death loot flag",
+    "Successful respawn destination saved the old death loot flag",
+    "Soul Sand rendering used its lowered collision box and exposed gaps",
+    "Capture notification consumed underlying control clicks"
+  ],
+  "fixtureCorrections": [
+    "Bed fixture used the wrong facing",
+    "Explosion fixture needed a loot renderer or explicit drop stub",
+    "Serialized dead state is derived from health rather than stored as a dead property",
+    "Diagnostic preview camera raised and pointed into open caverns"
+  ],
+  "limitations": [
+    "Normal Survival has no fortress/blaze/pearl/eye/stronghold/End-entry/crystal/dragon/ending route",
+    "No Nether mobs yet",
+    "Inactive dimensions pause; portal tickets and mob/item transport are missing",
+    "Exact Nether density, features, fog, biome music gating and portal distortion require refinement",
+    "World seed parity, full original settings, redstone, enchanting, brewing and multiplayer remain incomplete",
+    "In-app pointer lock is unavailable; captured movement, mining/combat, portal recovery and performance are not verified in this pass",
+    "Hidden narrow in-app snapshots showed roughly 4–15 FPS after diagnostic teleports; investigate controlled native performance and chunk/geometry costs before claiming comfortable Nether gameplay"
+  ],
+  "sourceHashes": "tests/dimensions-source-hashes.json",
+  "humanWorldsTouched": false,
+  "chromeOpened": false,
+  "resetsUsed": 0,
+  "completedAt": "2026-10-11T06:42:21.474Z",
+  "mainTab": "http://127.0.0.1:4173/ at title; one owned in-app game tab retained",
+  "goalStatus": "active"
+}

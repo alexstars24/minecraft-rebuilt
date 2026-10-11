@@ -1,0 +1,51 @@
+✔ old saves migrate without losing terrain, states, inventory, containers or pending motion (6.399709ms)
+✔ dimension saves isolate matching coordinates, fluids, falling entities, containers and local populations (83.366334ms)
+✔ shared time and rules follow travel while each dimension retains its own simulation clock (0.192167ms)
+✔ Nether and End build bounds and portal scaling include negative coordinates and border clamping (55.284583ms)
+✔ Nether generation is repeatable across chunk order, has roof/floor bedrock, lava and five biome regions (524.926666ms)
+✔ End terrain has a central end-stone island, intervening void and independent outer islands (11.555584ms)
+✔ both portal axes and 23 by 23 outer frames activate with optional corners across chunk boundaries (13.460875ms)
+✔ invalid dimensions, missing sides, filled interiors and horizontal obsidian do not activate (12.935708ms)
+✔ breaking a shared portal side or filling an interior collapses its entire connected sheet (5.902042ms)
+✔ portal searches use destination radius and three dimensional distance, ignoring incomplete sheets (34.350625ms)
+✔ destination portal generation finds grounded air or provides a forced obsidian platform (379.536416ms)
+✔ portal arrival preserves relative offset and rotates yaw and motion between perpendicular frames (0.172208ms)
+✔ survival portal requires eighty ticks, aborts gradually and cooldown waits for leaving the sheet (2.583875ms)
+✔ Creative portal delay and configured rules control travel; spectators are not pulled through (0.984709ms)
+✔ portal meshes have a thin sheet, independent translucency and emitted light without sky in the Nether (206.849042ms)
+✖ beds in the Nether and End cannot change the Overworld respawn point (49.047209ms)
+✔ Game travel freezes simulation, saves the source before changing dimension and persists the destination after preparation (0.535125ms)
+✔ failed source saves cancel travel before changing player or terrain (0.095208ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1487.543708
+
+✖ failing tests:
+
+test at tests/dimensions.test.mjs:191:1
+✖ beds in the Nether and End cannot change the Overworld respawn point (49.047209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///Users/alexchen/Desktop/minecraft-rebuilt/tests/dimensions.test.mjs:197:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

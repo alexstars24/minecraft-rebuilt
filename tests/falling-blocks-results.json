@@ -1,0 +1,93 @@
+{
+  "createdAt": "2026-10-11T02:16:01.145838+00:00",
+  "changes": [
+    "Continuous saved sand/gravel entities, original textures and interpolated rendering",
+    "Two-tick gravity updates, stale-queue ownership and persisted scheduled updates",
+    "Torch/slab/fence/snow landing, exact item conservation and stable stacks",
+    "Fluid crossing without slowed falls or deletion of crossed water/lava",
+    "Legacy disturbed natural/edited sand repair, preserving untouched generated floating blocks",
+    "Suffocation and escape from existing overlaps, without passing new obstacles",
+    "Mob/item fence collision and environmental mob damage without player credit"
+  ],
+  "sourceSHA256": {
+    "src/falling-blocks.js": "cec234301afc01cef14e6d5f2b85259cc341b6ada4d330ca277deb167905226d",
+    "src/body-collision.js": "6b17d802d13d571f0430fba927fe0bac0c0c97210651ffdf24dcfe13098be931",
+    "src/falling-render.js": "3daf9df6f4729848483442e92883f4eeaa0aa9bf4a53fced8afad714e281dd45",
+    "src/world.js": "d1772d728a5c0bdf070625d62172934a93c931c68a927a3d4d7b156b14381aa5",
+    "src/render.js": "d3d284386238c0c50b619ad1fee335a690cba54706f5e629b432944569d76dfb",
+    "src/entities.js": "cc51770dbda6c949b8052218408f33bfe4c77d3f6654ca039ccbe54a59f8925e",
+    "src/player.js": "ed94eef4c6dc2965d6fe879b606cc78fd40800e1a37d216d0006169093260b86",
+    "src/main.js": "c0ef517d77f59d00b7bc07d39e5aa46d202223e4ca5f058921a898b3cc114407",
+    "src/storage.js": "5bdadac790873d74045aeda6ef2d74521058bc2a876b535281e259694c1cb2df",
+    "tests/falling-blocks-fixture.html": "18c0e820933224ff9bd25319ba1b2ae0fe1ee3fe5d1ec338f2cbb356c75217e0",
+    "tests/falling-blocks.test.mjs": "acf211d505a445e4af7768090ad404e741f238035a45998c13c15ca23d7919d4",
+    "tests/entities.test.mjs": "08b6312d66c60b1879461f28ec050656c33a9b0857896d6bd8bba82cf089fc26"
+  },
+  "engine": {
+    "tests": 206,
+    "passed": 206,
+    "failed": 0,
+    "newRegressions": 21,
+    "output": "tests/last-test-run.txt"
+  },
+  "browser": {
+    "observations": 249,
+    "assertions": 188,
+    "failed": 0,
+    "scenarioCircuits": 3,
+    "scenariosPerCircuit": 10,
+    "physicalItemCircuits": 3,
+    "physicalItemScenarios": 4,
+    "indexedDBChecks": 9,
+    "fallMilliseconds": [
+      1083,
+      1072,
+      1067
+    ],
+    "logs": [],
+    "observationsFile": "tests/falling-blocks-in-app-observations.json",
+    "mainGameChecks": [
+      "Isolated audit world loaded with new source",
+      "Save and Quit to Title",
+      "Full page reload and saved world re-entry",
+      "E inventory opens after reload",
+      "Escape inventory exit and pause/save/title"
+    ]
+  },
+  "preservedFailures": [
+    "tests/falling-blocks-before-fix.json",
+    "tests/falling-second-test-run.txt",
+    "tests/falling-third-test-run.txt"
+  ],
+  "testCorrections": [
+    "Fast falling test initially expected the starting column despite deliberate horizontal velocity; corrected to the swept landing column",
+    "Initial suffocation test allowed the wandering mob to escape; added enclosing walls to test sustained suffocation separately from escape"
+  ],
+  "screenshots": [
+    "tests/falling-block-airborne-in-app.jpg",
+    "tests/falling-items-in-app.jpg",
+    "tests/falling-torch-landing-in-app.jpg"
+  ],
+  "references": [
+    "https://www.minecraft.net/en-us/article/block-week-sand",
+    "https://www.minecraft.net/en-us/article/block-week-gravel",
+    "https://wiki.ronlab.site/content/minecraftwiki_en_all_maxi_2025-11/Falling_Block"
+  ],
+  "limitations": [
+    "Scripted production-module fixture; not captured manual gameplay",
+    "Main in-app simulation remains frozen without pointer lock",
+    "No current Chrome rotation or live captured survival validation",
+    "No TNT launch integration, falling-block arrow ricochet, concrete powder, anvils or dimension variants yet",
+    "Flow slope selection, corner surfaces, waterlogging, plant washing drops and source-water renewal remain",
+    "Suffocation camera overlay and recent-player-attack mob credit need further fidelity work",
+    "Complete settings and full Minecraft parity remain unfinished"
+  ],
+  "cleanup": {
+    "chromeOpened": false,
+    "temporaryFixtureClosed": true,
+    "ownedMainGame": "127.0.0.1:4173 title screen",
+    "humanLocalhostWorldsTouched": false,
+    "temporaryDatabaseRecordsRemoved": true,
+    "goal": "active"
+  }
+}

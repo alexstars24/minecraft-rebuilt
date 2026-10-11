@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inventory input audit</title>
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+    </script>
+    <style>
+      body {
+        background: #344b38;
+      }
+      #fixture-toolbar,
+      #fixture-report {
+        position: fixed;
+        z-index: 100;
+        font:
+          12px Helvetica,
+          sans-serif;
+        color: white;
+      }
+      #fixture-toolbar {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+      }
+      #fixture-toolbar button {
+        font: inherit;
+        margin: 0 4px 4px 0;
+        padding: 6px;
+      }
+      #fixture-report {
+        bottom: 8px;
+        left: 8px;
+        max-width: 100%;
+        background: #202020;
+        padding: 8px;
+        white-space: pre-wrap;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hud"></div>
+    <div id="screens"></div>
+    <div id="tooltip"></div>
+    <div id="toast"></div>
+    <div id="fixture-toolbar">
+      <button data-scenario="carried">Carried 64</button>
+      <button data-scenario="pickup">Pickup 64</button>
+      <button data-scenario="collect">Matching stacks</button>
+      <button data-scenario="furnace">Furnace output</button>
+      <button data-scenario="crafting">Crafting output</button>
+      <button data-scenario="crafting-tool">Crafting tool</button>
+      <button data-scenario="furnace-drag">Furnace redraw</button>
+      <button data-scenario="creative">Creative catalog</button>
+      <button id="fixture-close">Close inventory</button>
+      <button id="fixture-open">Reopen inventory</button>
+    </div>
+    <pre id="fixture-report" aria-live="polite"></pre>
+    <script type="module">
+      import { UI } from "../src/ui.js";
+      import { Player } from "../src/player.js";
+      import { Inventory } from "../src/inventory.js";
+      import { B } from "../src/blocks.js";
+      const events = [],
+        drops = [],
+        report = document.querySelector("#fixture-report");
+      const game = {
+        active: true,
+        settings: { guiScale: 2 },
+        player: new Player({}, { x: 0, y: 4, z: 0 }),
+        audio: { click() {} },
+        hotbarStorage: (() => {
+          const data = new Map();
+          return {
+            getItem: (key) => data.get(key),
+            setItem: (key, value) => data.set(key, value),
+          };
+        })(),
+        // This fixture exercises the production inventory controller. Avatar
+        // rendering and world simulation are outside its verification scope.
+        renderer: {
+          createPreviewRenderer: () => ({}),
+          renderAvatarPreview() {},
+        },
+        unlock() {},
+        drop: (stack) => drops.push({ ...stack }),
+      };
+      const ui = new UI(game);
+      game.closeInventory = () => game.player.inventory.close();
+      let scenario = "carried",
+        redrawTimer,
+        redrawsWhileDragging = 0;
+      const describe = (s) =>
+        s
+          ? `${s.id}x${s.count}${s.durability === undefined ? "" : ` (durability ${s.durability})`}`
+          : "empty";
+      const entries = (arr) =>
+        arr.flatMap((s, i) => (s ? [`${i}:${describe(s)}`] : []));
+      const update = () => {
+        const inv = game.player.inventory;
+        report.textContent = [
+          `Scenario: ${scenario}; screen: ${ui.state}; cursor: ${describe(inv.cursor)}`,
+          `Inventory: ${entries(inv.slots).join(", ") || "empty"}`,
+          `Offhand: ${describe(inv.offhand)}; armor: ${entries(inv.armor).join(", ") || "empty"}`,
+          `Grid: ${entries(inv.grid).join(", ") || "empty"}; container: ${entries(ui.container?.slots || []).join(", ") || "empty"}`,
+          `Drag: ${ui.inventoryDrag ? `${ui.inventoryDrag.button}/${ui.inventoryDrag.references.map((r) => r.key).join(",")}` : "none"}; redraws while dragging: ${redrawsWhileDragging}; drops: ${drops.map(describe).join(", ") || "none"}`,
+          ...events.slice(-9),
+        ].join("\n");
+      };
+      const reset = (name) => {
+        clearInterval(redrawTimer);
+        scenario = name;
+        events.length = drops.length = 0;
+        redrawsWhileDragging = 0;
+        game.player.inventory = new Inventory();
+        game.player.mode = name === "creative" ? "Creative" : "Survival";
+        const inv = game.player.inventory;
+        if (name === "pickup") inv.slots[0] = { id: B.OAK_PLANKS, count: 64 };
+        else if (name === "collect") {
+          inv.cursor = { id: B.OAK_PLANKS, count: 10 };
+          for (const [i, count] of [
+            [9, 12],
+            [10, 20],
+            [11, 32],
+          ])
+            inv.slots[i] = { id: B.OAK_PLANKS, count };
+          inv.slots[12] = { id: B.STONE, count: 5 };
+        } else if (name === "carried" || name === "furnace-drag")
+          inv.cursor = { id: B.OAK_PLANKS, count: 64 };
+        else if (name === "crafting") {
+          inv.grid[0] = { id: B.OAK_LOG, count: 20 };
+          inv.slots[0] = { id: B.STONE, count: 5 };
+        } else if (name === "crafting-tool") {
+          for (const i of [0, 1, 2])
+            inv.grid[i] = { id: "iron_ingot", count: 2 };
+          for (const i of [4, 7]) inv.grid[i] = { id: "stick", count: 2 };
+          inv.cursor = { id: B.DIRT, count: 3 };
+        }
+        if (name.startsWith("furnace")) {
+          ui.inventory("furnace", {
+            slots: [
+              null,
+              null,
+              name === "furnace" ? { id: "iron_ingot", count: 7 } : null,
+            ],
+            fuel: 0,
+            progress: 0,
+          });
+          if (name === "furnace-drag")
+            redrawTimer = setInterval(() => {
+              if (ui.state !== "inventory" || ui.inventoryType !== "furnace")
+                return;
+              if (ui.inventoryDrag) redrawsWhileDragging++;
+              ui.inventory("furnace", ui.container, true);
+              update();
+            }, 100);
+        } else
+          ui.inventory(name === "crafting-tool" ? "crafting" : "inventory");
+        update();
+      };
+      document
+        .querySelectorAll("[data-scenario]")
+        .forEach((b) => (b.onclick = () => reset(b.dataset.scenario)));
+      document.querySelector("#fixture-close").onclick = () => {
+        game.closeInventory();
+        ui.playing();
+        update();
+      };
+      document.querySelector("#fixture-open").onclick = () => {
+        ui.inventory();
+        update();
+      };
+      for (const type of ["mousedown", "mouseup", "mousemove"])
+        window.addEventListener(
+          type,
+          (event) => {
+            if (type === "mousemove" && !ui.inventoryDrag && !event.buttons)
+              return;
+            const slot = event.target.closest?.(".slot"),
+              label = slot
+                ? `${slot.dataset.area}:${slot.dataset.index}`
+                : event.target.id || event.target.tagName;
+            events.push(
+              `${type} ${label}: button=${event.button}, buttons=${event.buttons}, at=${event.clientX},${event.clientY}`,
+            );
+            setTimeout(update, 0);
+          },
+          { capture: true },
+        );
+      const keys = new Set();
+      window.addEventListener("keyup", (event) => keys.delete(event.code));
+      window.addEventListener("keydown", (event) => {
+        events.push(
+          `keydown ${event.code}: ctrl=${event.ctrlKey}, meta=${event.metaKey}, shift=${event.shiftKey}`,
+        );
+        if (event.target.tagName === "INPUT" && event.code !== "Escape") return;
+        keys.add(event.code);
+        if (ui.creativeHotbarKey(event, keys)) {
+          update();
+          return;
+        }
+        if (event.code === "Escape" || event.code === "KeyE") {
+          event.preventDefault();
+          if (ui.state === "inventory") {
+            game.closeInventory();
+            ui.playing();
+          } else ui.inventory();
+        } else if (ui.state === "inventory") ui.inventoryKey(event);
+        update();
+      });
+      document.addEventListener("contextmenu", (e) => e.preventDefault());
+      reset("carried");
+    </script>
+  </body>
+</html>

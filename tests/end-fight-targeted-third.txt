@@ -1,0 +1,23 @@
+✔ End arena has ten seeded pillar heights, two cages and an initially sealed fountain across chunk order (287.315666ms)
+✔ crystal arrows use swept collision and cages occlude shots; destroyed crystals stay destroyed on reload (15.545375ms)
+✔ dragon healing, connected crystal damage, head damage and perched arrow immunity survive a mid-fight reload (18.122333ms)
+✔ flight eventually lands at a reachable head height, launches breath and takes off again (105.504875ms)
+✔ breath clouds harm Survival players, bypass armor and expire; dragon contact respects armor (0.653625ms)
+✔ death unlocks the exit once, saves physical XP and egg, and reload never duplicates rewards or the dragon (191.772666ms)
+✔ the exit is gated by dragon victory and first exit enters the ending controller (1.854875ms)
+✔ completion runs the original ending once and passes a safe home arrival to dimension travel (0.307166ms)
+✔ XP curves match level boundaries, including the first dragon reward (0.234667ms)
+✔ dragon meshes are articulated, use original media, and clearing releases scene models (5.253667ms)
+✔ arrival platform lies outside the island and is unobstructed across seeds and reloads (9.586583ms)
+✔ library webs provide three naturally mineable strings and the Survival bow recipe (19.330542ms)
+✔ dragon egg teleports on use, survives reload and can be collected by falling onto a torch (15.914125ms)
+✔ the End sky is finely tiled, original ending media verifies and dragon sound aliases exist (13.847209ms)
+✔ rendered head position and melee hit box agree through flight turns and perching (3.328583ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1049.2405

@@ -1,0 +1,40 @@
+✔ unsupported gravity blocks start after two ticks and accelerate continuously instead of teleporting (8.974417ms)
+✔ torch landing repeatedly yields gravel, never flint, and leaves the torch intact (71.166458ms)
+✔ falling blocks become items on bottom slabs, farmland, beds and extending fences (31.201083ms)
+✔ top and double slabs support a landed block without creating an item (6.028667ms)
+✔ one snow layer is replaced at landing; deeper snow remains and yields the falling item (30.867584ms)
+✔ nonreplaceable noncolliding blocks support directly placed sand but reject already falling sand (31.102625ms)
+✔ water and lava do not slow falls, and their crossed cells are preserved (151.842833ms)
+✔ stacked falling blocks cascade once and land as a stable column in both placement orders (13.211ms)
+✔ torch breaks each member of a falling column without duplicating or swallowing items (5.613583ms)
+✔ pending updates and airborne velocity survive three save/reload rounds exactly (95.159333ms)
+✔ legacy saves resume edited unsupported blocks and source-fluid updates (83.417125ms)
+✔ stale water schedules do not delay a newly placed gravity block or double-spawn it (1.752125ms)
+✔ fast and horizontal falling bodies sweep through positive and negative chunk edges without tunnelling (27.103084ms)
+✔ item-drop gamerule and falling-entity timeout prevent persistent or duplicate entities (2.909834ms)
+✔ entity collision sees the upper half of fences from cells below the body (5.148042ms)
+✔ placed sand covering the head suffocates; a moving sand entity causes no impact damage (41.174542ms)
+✔ escaping an existing overlap still stops at newly encountered walls (9.423625ms)
+✔ falling render interpolation, original full-size block art and disposal follow world state (26.683833ms)
+✔ legacy support removal resumes natural sand affected by the saved edit (204.740167ms)
+✔ restoring an old world does not disturb untouched naturally floating sand (43.847625ms)
+✔ generation yields without publishing partial terrain, preserving all dimensions and seeds (644.956667ms)
+✔ collision or editing can finish a pending chunk safely and interrupted work resumes (413.752083ms)
+✔ lighting reuses valid results and rebuilds after adjacent emission edits (329.138959ms)
+✔ rendered snow retains all eight heights and does not hide taller faces beside thinner snow (137.355917ms)
+✔ incremental chunk meshes publish atomically and discard intervening block or state changes (1025.302792ms)
+✔ streaming preserves a partially built chunk until completion without displaying partial geometry (158.204083ms)
+✔ new distant terrain is loaded before recurring distant foliage edits, then those edits are rebuilt (1.275833ms)
+✔ damage and selection follow the half slab instead of enclosing an empty half cube (1.790958ms)
+✔ stair boundary has no internal box faces or seam across a coplanar front (1.157791ms)
+✔ sloped fluid meshes share identical edge heights, omit internal walls and use rotated original flow UVs (140.658125ms)
+✔ suspended fluid has a visible underside and source pools keep still texture UVs (52.88475ms)
+✔ lava uses opaque depth-writing geometry while water retains translucent geometry (89.232042ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1854.513416

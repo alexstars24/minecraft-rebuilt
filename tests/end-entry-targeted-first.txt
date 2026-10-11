@@ -1,0 +1,59 @@
+✔ strongholds have 128 deterministic ring positions, a connected portal leaf and varied room roles (1.791792ms)
+✔ generated strongholds match across chunk order and preserve looted chests, eyes and broken spawners (724.850208ms)
+✖ generated room floors can be walked and jumped from the entrance to every chest and portal stairs (207.252708ms)
+✔ twelve inward-facing filled frames activate a 3x3 portal across a negative chunk boundary (8.493792ms)
+✖ frame interactions do not consume a second eye or throw it; frames have the original raised base and eye shape (0.966208ms)
+✔ eyes point twelve blocks toward the staircase, descend nearby, preserve flight across saves and drop or shatter after four seconds (1.381458ms)
+✔ pearl sweeps into walls, teleports with five damage and no stale falling velocity, and retains cooldown and motion through saves (1.321625ms)
+✔ arrival regenerates a safe 5x5 platform and clears three layers while dimension records retain inventory-independent edits (4.764292ms)
+✔ End portal contact uses the 0.75-height trigger and starts travel instantly without Nether delay (1.385958ms)
+✔ silverfish spawners activate in Overworld and miniature models do not count toward mob caps (5.083291ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 8
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1036.529792
+
+✖ failing tests:
+
+test at tests/end-entry.test.mjs:53:1
+✖ generated room floors can be walked and jumped from the entrance to every chest and portal stairs (207.252708ms)
+  AssertionError [ERR_ASSERTION]: unreachable chest end-entry-audit -1061,-3,955
+      at TestContext.<anonymous> (file:///Users/alexchen/Desktop/minecraft-rebuilt/tests/end-entry.test.mjs:67:41)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/end-entry.test.mjs:83:1
+✖ frame interactions do not consume a second eye or throw it; frames have the original raised base and eye shape (0.966208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0.05 !== Infinity
+  
+      at TestContext.<anonymous> (file:///Users/alexchen/Desktop/minecraft-rebuilt/tests/end-entry.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0.05,
+    expected: Infinity,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

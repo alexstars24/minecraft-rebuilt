@@ -1,0 +1,105 @@
+{
+  "id": "e33a03a9-df60-41c9-ae25-9333ba239735",
+  "ownedName": "Disposable dragon completion audit",
+  "busy": false,
+  "assertions": 14,
+  "failures": [],
+  "observations": [
+    {
+      "label": "ready",
+      "dimension": "overworld"
+    },
+    {
+      "label": "start reenter",
+      "dimension": "overworld"
+    },
+    {
+      "label": "owned save identified",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "completed home save identified",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "saved victory retained visit 1",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "repeat exit touched 1",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "repeat exit returns directly home 1",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "repeat home persisted 1",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "saved victory retained visit 2",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "repeat exit touched 2",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "repeat exit returns directly home 2",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "repeat home persisted 2",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "saved victory retained visit 3",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "repeat exit touched 3",
+      "dimension": "end",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "repeat exit returns directly home 3",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "repeat home persisted 3",
+      "dimension": "overworld",
+      "assertion": true,
+      "pass": true
+    },
+    {
+      "label": "finished reenter",
+      "dimension": "overworld"
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>End fight gameplay audit</title>
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+    </script>
+    <style>
+      #audit-controls {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        z-index: 100;
+        background: #222e;
+        padding: 8px;
+        max-width: 600px;
+        font: 12px Helvetica;
+        color: #fff;
+      }
+      #audit-controls button {
+        padding: 6px;
+        margin: 2px;
+      }
+      #audit-report {
+        white-space: pre-wrap;
+        max-height: 13vh;
+        overflow: auto;
+      }
+      #audit-controls.hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hud"></div>
+    <div id="screens"></div>
+    <div id="tooltip"></div>
+    <div id="toast"></div>
+    <div id="audit-controls">
+      <button id="create">Create disposable dragon audit</button
+      ><button id="restore">Restore disposable dragon audit</button
+      ><button id="arena">Inspect End arena</button
+      ><button id="crystal">Inspect crystal cage</button
+      ><button id="dragon">Inspect perched dragon</button
+      ><button id="cycle">Check fight, saves and ending</button
+      ><button id="skip">Skip ending and check home arrival</button
+      ><button id="exit">Check earned exit after reload</button
+      ><button id="reenter">Repeat completed End visits</button
+      ><button id="audio">Check original dragon audio</button
+      ><button id="hide">Hide audit controls</button
+      ><button id="cleanup">Remove disposable dragon audit</button>
+      <pre id="audit-report">Initializing…</pre>
+    </div>
+    <script type="module">
+      import { Game } from "./src/main.js";
+      import { B } from "./src/blocks.js";
+      import { endSpikes, FOUNTAIN } from "./src/end-arena.js";
+      import { tickEndPortal } from "./src/end-portals.js";
+      import { loadWorld, deleteWorld } from "./src/storage.js";
+      import * as THREE from "three";
+      const game = new Game(),
+        ownedName = "Disposable dragon completion audit",
+        report = document.querySelector("#audit-report");
+      let id =
+          new URL(location.href).searchParams.get("owned") ||
+          sessionStorage.getItem("dragon-audit-owned-id"),
+        busy = false,
+        observations = [],
+        cycle = 0;
+      const frame = () => new Promise((r) => requestAnimationFrame(r));
+      function emit(label, extra = {}) {
+        observations.push({
+          label,
+          dimension: game.world?.dimension,
+          ...extra,
+        });
+        report.textContent = JSON.stringify(
+          {
+            id,
+            ownedName,
+            busy,
+            assertions: observations.filter((o) => o.assertion).length,
+            failures: observations.filter((o) => o.assertion && !o.pass),
+            observations,
+          },
+          null,
+          2,
+        );
+        report.scrollTop = report.scrollHeight;
+        if (id)
+          localStorage.setItem("dragon-audit-report:" + id, report.textContent);
+      }
+      function check(label, pass, extra = {}) {
+        emit(label, { assertion: true, pass: !!pass, ...extra });
+        if (!pass) throw new Error(label);
+      }
+      function view(pos, yaw = 0, pitch = 0) {
+        game.unlock();
+        game.keys.clear();
+        game.mouseLeft = game.mouseRight = false;
+        Object.assign(game.player, {
+          pos: { ...pos },
+          prev: { ...pos },
+          renderPos: { ...pos },
+          vel: { x: 0, y: 0, z: 0 },
+          yaw,
+          pitch,
+        });
+        game.ui.playing();
+      }
+      async function near(pos) {
+        for (let z = -2; z <= 2; z++)
+          for (let x = -2; x <= 2; x++) {
+            game.renderer.build(
+              game.world.generate(
+                Math.floor(pos.x / 16) + x,
+                Math.floor(pos.z / 16) + z,
+              ),
+            );
+            await frame();
+          }
+      }
+      async function owned() {
+        const data = await loadWorld(id);
+        check("owned save identified", data?.meta.name === ownedName);
+        return data;
+      }
+      async function restore() {
+        await owned();
+        await game.load(id);
+        view(game.player.pos, game.player.yaw, game.player.pitch);
+      }
+      async function advance(n) {
+        for (let i = 0; i < n; i++) {
+          game.world.tickCount++;
+          game.entities.endFight.tick();
+          if (i % 20 === 0) await frame();
+        }
+      }
+      const actions = {
+        create: async () => {
+          if (id && (await loadWorld(id)))
+            throw new Error("Restore the existing owned save instead");
+          await game.create({
+            name: ownedName,
+            seed: "dragon-native-audit",
+            type: "Superflat",
+            mode: "Survival",
+            difficulty: "Normal",
+            structures: true,
+            cheats: false,
+          });
+          id = game.id;
+          sessionStorage.setItem("dragon-audit-owned-id", id);
+          emit("created own disposable world", { origin: location.origin });
+          view(game.player.pos);
+        },
+        restore,
+        arena: async () => {
+          await owned();
+          if (game.world.dimension !== "end")
+            await game.travel("end", { endPortal: true });
+          await near({ x: 0.5, y: 77, z: 28.5 });
+          view({ x: 0.5, y: 77, z: 28.5 }, 0, -0.25);
+          check(
+            "ten crystals and live dragon present",
+            game.entities.endFight.state.crystals.filter((c) => c.alive)
+              .length === 10 &&
+              game.entities.endFight.state.dragon.health === 200,
+          );
+          game.entities.endFight.render(1);
+          game.ui.refreshHUD();
+        },
+        crystal: async () => {
+          await owned();
+          const s = endSpikes(game.world).find((s) => s.caged);
+          await near(s);
+          view({ x: s.x + 0.5, y: s.y + 2, z: s.z + 10.5 }, 0, 0);
+          game.entities.endFight.render(1);
+          check(
+            "cage and original crystal visible",
+            game.entities.endFight.models.has(s.id) &&
+              game.world.get(s.x + 2, s.y + 1, s.z) === B.IRON_BARS,
+          );
+        },
+        dragon: async () => {
+          await owned();
+          const d = game.entities.endFight.state.dragon;
+          d.phase = "perched";
+          d.pos = { x: 0.5, y: 69, z: 0.5 };
+          d.prev = { ...d.pos };
+          d.yaw = d.prevYaw = 0;
+          d.phaseTicks = 0;
+          await near({ x: 8.5, y: 68, z: -17.5 });
+          view({ x: 8.5, y: 68, z: -17.5 }, 2.442, -0.13);
+          game.entities.endFight.render(1);
+          check(
+            "articulated perched dragon rendered",
+            game.entities.endFight.dragon?.wings.length === 2 &&
+              game.entities.endFight.dragon?.neck.length === 5,
+          );
+        },
+        cycle: async () => {
+          await owned();
+          if (game.world.dimension !== "end")
+            await game.travel("end", { endPortal: true });
+          const fight = game.entities.endFight;
+          cycle++;
+          game.player.mode = "Survival";
+          game.player.health = 20;
+          game.player.dead = false;
+          game.player.inventory.slots[0] = {
+            id: "diamond_sword",
+            count: 1,
+            durability: 1561,
+          };
+          game.player.inventory.selected = 0;
+          view({ x: 100.5, y: 49, z: 0.5 }, Math.PI / 2, 0);
+          // Scripted setup and aim exercise production collision, attack, saving and
+          // travel. This is not a claimed manual resource-to-ending Survival run.
+          for (const c of fight.state.crystals) {
+            if (!c.alive) continue;
+            const s = endSpikes(game.world).find((s) => s.id === c.id);
+            if (s?.caged) game.world.set(s.x, s.y + 2, s.z + 2, B.AIR);
+            const pos = new THREE.Vector3(c.pos.x, c.pos.y + 1, c.pos.z + 7);
+            game.projectiles.arrow(pos, new THREE.Vector3(0, 0, -8), {
+              pickup: false,
+            });
+            game.projectiles.tick();
+            check("crystal shot consumed " + c.id, !c.alive);
+          }
+          const d = fight.state.dragon;
+          d.phase = "perched";
+          d.phaseTicks = 0;
+          d.pos = { x: 0.5, y: 69, z: 0.5 };
+          d.prev = { ...d.pos };
+          d.yaw = d.prevYaw = 0;
+          while (d.health > 0) {
+            d.hurt = 0;
+            game.player.attackCooldown = 1;
+            const origin = new THREE.Vector3(0.5, 68, -12),
+              dir = new THREE.Vector3(0, 0, 1);
+            const target = fight.trace(origin, dir, 3)?.target;
+            check("head reachable by melee", target?.part === "head");
+            game.entities.hit(target);
+            if (d.health === 172) {
+              await game.save(true);
+              const health = d.health;
+              await game.load(id);
+              view({ x: 100.5, y: 49, z: 0.5 }, Math.PI / 2, 0);
+              check(
+                "mid-fight save retained damage",
+                game.entities.endFight.state.dragon.health === health,
+              );
+              return actions.cycleResume();
+            }
+            await frame();
+          }
+          return actions.cycleResume();
+        },
+        cycleResume: async () => {
+          const fight = game.entities.endFight,
+            d = fight.state.dragon;
+          while (d.health > 0) {
+            d.hurt = 0;
+            game.player.attackCooldown = 1;
+            game.entities.hit({
+              endFight: fight,
+              type: "ender_dragon",
+              part: "head",
+            });
+            await frame();
+          }
+          await advance(150);
+          await game.save(true);
+          await game.load(id);
+          view({ x: 100.5, y: 49, z: 0.5 }, Math.PI / 2, 0);
+          check(
+            "death sequence restored before reward",
+            !game.entities.endFight.state.defeated &&
+              game.entities.endFight.state.dragon.deathTicks === 150,
+          );
+          await advance(50);
+          const f = game.entities.endFight.state;
+          check(
+            "dragon defeated and exit earned",
+            f.defeated && game.world.get(1, 64, 0) === B.END_PORTAL,
+          );
+          check(
+            "first reward remains physical and saved",
+            f.orbs.reduce((n, o) => n + o.value, 0) === 12000 &&
+              game.player.xp === 0,
+          );
+          check(
+            "dragon egg generated",
+            game.world.get(0, 68, 0) === B.DRAGON_EGG,
+          );
+          await game.save(true);
+          await game.load(id);
+          view({ x: 1.5, y: 64, z: 0.5 }, 0, 0);
+          check(
+            "victory persisted without a second dragon",
+            game.entities.endFight.state.defeated &&
+              game.entities.endFight.state.deaths === 1,
+          );
+          await near(game.player.pos);
+          check("earned exit touched", tickEndPortal(game));
+          for (let i = 0; i < 120 && !game.ui.endingFinish; i++) await frame();
+          check(
+            "original poem and credits displayed",
+            game.ui.state === "credits" &&
+              !!game.ui.endingFinish &&
+              game.ui.root.textContent.includes("Wake up."),
+          );
+          emit("ending visible", {
+            source: "original Mojang media; independent UI",
+            cycle,
+          });
+        },
+        skip: async () => {
+          await owned();
+          check(
+            "ending ready to skip",
+            game.ui.state === "credits" && !!game.ui.escapeAction,
+          );
+          game.ui.escapeAction();
+          for (
+            let i = 0;
+            i < 240 && (game.changing || game.world.dimension !== "overworld");
+            i++
+          )
+            await frame();
+          check(
+            "returned home alive",
+            game.world.dimension === "overworld" &&
+              !game.player.dead &&
+              game.player.seenCredits,
+          );
+          await game.save(true);
+          await game.load(id);
+          view(game.player.pos, game.player.yaw, game.player.pitch);
+          check(
+            "home and completion flag survive reload",
+            game.world.dimension === "overworld" && game.player.seenCredits,
+          );
+          emit("completion circuit finished", { cycle });
+        },
+        exit: async () => {
+          await restore();
+          check(
+            "saved End victory identified",
+            game.world.dimension === "end" &&
+              game.entities.endFight.state.defeated,
+          );
+          view({ x: 1.5, y: 64, z: 0.5 }, 0, 0);
+          await near(game.player.pos);
+          check("earned exit touched", tickEndPortal(game));
+          for (let i = 0; i < 240 && !game.ui.endingFinish; i++) await frame();
+          check(
+            "original poem and credits displayed",
+            game.ui.state === "credits" &&
+              !!game.ui.endingFinish &&
+              game.ui.root.textContent.includes("Wake up."),
+          );
+        },
+        reenter: async () => {
+          await restore();
+          check(
+            "completed home save identified",
+            game.world.dimension === "overworld" && game.player.seenCredits,
+          );
+          for (let n = 1; n <= 3; n++) {
+            await game.travel("end", { endPortal: true });
+            view({ x: 1.5, y: 64, z: 0.5 }, 0, 0);
+            await near(game.player.pos);
+            check(
+              "saved victory retained visit " + n,
+              game.entities.endFight.state.defeated &&
+                game.entities.endFight.state.deaths === 1,
+            );
+            check("repeat exit touched " + n, tickEndPortal(game));
+            for (let i = 0; i < 300 && game.changing; i++) await frame();
+            check(
+              "repeat exit returns directly home " + n,
+              game.world.dimension === "overworld" &&
+                game.ui.state !== "credits" &&
+                game.player.seenCredits,
+            );
+            await game.save(true);
+            await game.load(id);
+            view(game.player.pos, game.player.yaw, game.player.pitch);
+            check(
+              "repeat home persisted " + n,
+              game.world.dimension === "overworld" && game.player.seenCredits,
+            );
+          }
+        },
+        audio: async () => {
+          game.audio.init();
+          await game.audio.ready;
+          for (const [event, alias] of [
+            ["mob.enderdragon.hurt", "mob.enderdragon.hit"],
+            ["mob.enderdragon.death", "mob.enderdragon.end"],
+            ["mob.enderdragon.flap", "mob.enderdragon.wings"],
+            ["mob.enderdragon.growl", "mob.enderdragon.growl"],
+            ["xp.pickup", "xp.pickup"],
+          ]) {
+            check(
+              "original media decoded " + event,
+              [...game.audio.buffers.keys()].some(
+                (n) => n === alias || n.startsWith(alias + "."),
+              ),
+            );
+            game.audio.play(event, 1, 1, game.player.pos);
+          }
+          check(
+            "original credits music exists",
+            game.audio.musicFiles.has("music.credits.alpha"),
+          );
+        },
+        hide: async () => {
+          document.querySelector("#audit-controls").classList.add("hidden");
+        },
+        cleanup: async () => {
+          await owned();
+          await deleteWorld(id);
+          check("owned test save removed", !(await loadWorld(id)));
+          sessionStorage.removeItem("dragon-audit-owned-id");
+          game.id = null;
+          id = null;
+          game.active = false;
+          game.unlock();
+          game.entities.clear();
+          game.projectiles.clear();
+          game.ui.title();
+        },
+      };
+      for (const [name, action] of Object.entries(actions)) {
+        const button = document.querySelector("#" + name);
+        if (!button) continue;
+        button.onclick = async () => {
+          if (busy) return;
+          busy = true;
+          emit("start " + name);
+          try {
+            await action();
+          } catch (e) {
+            emit("action error", {
+              assertion: true,
+              pass: false,
+              error: e.stack,
+            });
+          } finally {
+            busy = false;
+            emit("finished " + name);
+          }
+        };
+      }
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "F8")
+          document.querySelector("#audit-controls").classList.toggle("hidden");
+      });
+      await game.init();
+      emit("ready");
+    </script>
+  </body>
+</html>

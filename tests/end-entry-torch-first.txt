@@ -1,0 +1,62 @@
+✔ strongholds have 128 deterministic ring positions, a connected portal leaf and varied room roles (2.083542ms)
+✔ generated strongholds match across chunk order and preserve looted chests, eyes and broken spawners (770.4265ms)
+✔ generated room floors can be walked and jumped from the entrance to every chest and portal stairs (909.665875ms)
+✔ twelve inward-facing filled frames activate a 3x3 portal across a negative chunk boundary (9.276333ms)
+✔ frame interactions do not consume a second eye or throw it; frames have the original raised base and eye shape (1.205042ms)
+✔ eyes point twelve blocks toward the staircase, descend nearby, preserve flight across saves and drop or shatter after four seconds (1.636584ms)
+✔ pearl sweeps into walls, teleports with five damage and no stale falling velocity, and retains cooldown and motion through saves (1.391625ms)
+✔ arrival regenerates a safe 5x5 platform and clears three layers while dimension records retain inventory-independent edits (5.074958ms)
+✔ End portal contact uses the 0.75-height trigger and starts travel instantly without Nether delay (1.445208ms)
+✔ silverfish spawners activate in Overworld and miniature models do not count toward mob caps (5.677542ms)
+✔ portal-frame side UVs remain nondegenerate in all four directions and End portal geometry is a horizontal fullbright sheet (32.379041ms)
+✖ wall torches place on four sides, survive reload and unrelated floor removal, and drop immediately with their support (2.494875ms)
+✖ generated stronghold torches retain solid wall supports, illuminate library shelves and survive reverse chunk generation (246.525542ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2089.174542
+
+✖ failing tests:
+
+test at tests/end-entry.test.mjs:436:1
+✖ wall torches place on four sides, survive reload and unrelated floor removal, and drop immediately with their support (2.494875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 39
+  
+      at TestContext.<anonymous> (file:///Users/alexchen/Desktop/minecraft-rebuilt/tests/end-entry.test.mjs:461:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 39,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/end-entry.test.mjs:498:1
+✖ generated stronghold torches retain solid wall supports, illuminate library shelves and survive reverse chunk generation (246.525542ms)
+  AssertionError [ERR_ASSERTION]: unsupported -960,-4,967
+      at TestContext.<anonymous> (file:///Users/alexchen/Desktop/minecraft-rebuilt/tests/end-entry.test.mjs:511:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

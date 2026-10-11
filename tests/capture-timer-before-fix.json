@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-11",
+  "screen": "- generic: Preparing for world creation...\n- generic: 0%",
+  "errors": [
+    {
+      "level": "error",
+      "message": "TypeError: Illegal invocation\n    at MouseCapture.request (http://127.0.0.1:4173/src/mouse-capture.js:64:10)\n    at Game.lock (http://127.0.0.1:4173/src/main.js:468:23)\n    at Game.load (http://127.0.0.1:4173/src/main.js:393:10)\n    at http://127.0.0.1:4173/src/ui.js:247:27\n    at HTMLButtonElement.<anonymous> (http://127.0.0.1:4173/src/ui.js:123:7)",
+      "timestamp": "2026-10-10T21:40:25.427Z",
+      "url": "http://127.0.0.1:4173/src/mouse-capture.js"
+    }
+  ],
+  "correction": "Wrap default browser timer functions so their receiver is not the MouseCapture instance."
+}

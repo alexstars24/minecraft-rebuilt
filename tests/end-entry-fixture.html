@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>Stronghold and End entry audit</title>
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+    </script>
+    <style>
+      #audit-controls {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        z-index: 100;
+        background: #222e;
+        color: white;
+        padding: 8px;
+        max-width: 650px;
+        font: 12px Helvetica;
+      }
+      #audit-controls button {
+        padding: 5px;
+        margin: 2px;
+      }
+      #audit-report {
+        white-space: pre-wrap;
+        max-height: 10vh;
+        overflow: auto;
+      }
+      #audit-controls.hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hud"></div>
+    <div id="screens"></div>
+    <div id="tooltip"></div>
+    <div id="toast"></div>
+    <div id="audit-controls">
+      <button id="create">Create disposable End entry world</button
+      ><button id="load">Restore disposable End entry save</button>
+      <button id="room">Inspect natural stronghold portal room</button
+      ><button id="library">Inspect natural stronghold library</button>
+      <button id="eye">Check Eye flight and reload</button
+      ><button id="repeat">Repeat End entry and saves three times</button>
+      <button id="end">Inspect End island</button
+      ><button id="audio">Check original End audio</button
+      ><button id="clean">Remove disposable End entry save</button>
+      <button id="recover">Recover interrupted audit report</button>
+      <pre id="audit-report">Initializing…</pre>
+    </div>
+    <script type="module">
+      import * as THREE from "three";
+      import { Game } from "../src/main.js";
+      import { B } from "../src/blocks.js";
+      import { nearestStronghold } from "../src/strongholds.js";
+      import { torchSupported } from "../src/torches.js";
+      import {
+        endFrames,
+        touchingEndPortal,
+        completeEndFrame,
+      } from "../src/end-portals.js";
+      import { loadWorld, listWorlds, deleteWorld } from "../src/storage.js";
+      const game = new Game(),
+        report = document.querySelector("#audit-report"),
+        ownedName = "Disposable stronghold and End entry audit",
+        observations = [];
+      let id =
+          sessionStorage.getItem("end-entry-owned-id") ||
+          new URL(location.href).searchParams.get("owned"),
+        busy = false,
+        stronghold;
+      function emit(label, extra = {}) {
+        observations.push({
+          label,
+          dimension: game.world?.dimension,
+          ...extra,
+        });
+        report.textContent = JSON.stringify(
+          {
+            busy,
+            id,
+            assertions: observations.filter((o) => o.assertion).length,
+            failures: observations.filter((o) => o.assertion && !o.pass),
+            observations,
+          },
+          null,
+          2,
+        );
+        report.scrollTop = report.scrollHeight;
+        if (id && label !== "ready" && label !== "start recover")
+          localStorage.setItem(
+            "end-entry-owned-report:" + id,
+            JSON.stringify({
+              ownedName,
+              id,
+              observations,
+              busy,
+              updated: new Date().toISOString(),
+            }),
+          );
+      }
+      const check = (label, pass, extra = {}) => {
+        emit(label, { assertion: true, pass: !!pass, ...extra });
+        if (!pass) throw new Error(label);
+      };
+      const yieldFrame = () =>
+        new Promise((resolve) => requestAnimationFrame(resolve));
+      function view(pos, yaw = 0, pitch = 0) {
+        game.unlock();
+        game.keys.clear();
+        game.mouseLeft = game.mouseRight = false;
+        game.active = true;
+        game.ui.root.innerHTML = "";
+        game.ui.state = "playing";
+        Object.assign(game.player, {
+          pos: { ...pos },
+          prev: { ...pos },
+          renderPos: { ...pos },
+          vel: { x: 0, y: 0, z: 0 },
+          yaw,
+          pitch,
+          health: 20,
+          dead: false,
+          fireTicks: 0,
+          onGround: false,
+          lastGroundY: pos.y,
+          fallStart: pos.y,
+        });
+        game.settings.debug = true;
+        game.ui.refreshHUD();
+      }
+      async function buildNear(pos) {
+        for (let z = -2; z <= 2; z++)
+          for (let x = -2; x <= 2; x++) {
+            game.world.generate(
+              Math.floor(pos.x / 16) + x,
+              Math.floor(pos.z / 16) + z,
+            );
+            await yieldFrame();
+          }
+        for (let z = -1; z <= 1; z++)
+          for (let x = -1; x <= 1; x++) {
+            game.renderer.build(
+              game.world.generate(
+                Math.floor(pos.x / 16) + x,
+                Math.floor(pos.z / 16) + z,
+              ),
+            );
+            await yieldFrame();
+          }
+      }
+      async function restore() {
+        const data = await loadWorld(id);
+        check("owned record exists", data?.meta.name === ownedName);
+        await game.load(id);
+        stronghold = nearestStronghold(
+          game.dimensions.destination("overworld"),
+          { x: 0, z: 0 },
+        );
+        view(game.player.pos, game.player.yaw, game.player.pitch);
+      }
+      async function room() {
+        if (game.world.dimension !== "overworld")
+          await game.travel("overworld", {
+            position: {
+              x: stronghold.x + 0.5,
+              y: stronghold.y + 1,
+              z: stronghold.z + 0.5,
+            },
+          });
+        stronghold = nearestStronghold(game.world, { x: 0, z: 0 });
+        const p = stronghold.pieces.find((p) => p.type === "portal"),
+          dir = p.turn;
+        const local = (x, z) => {
+          for (let n = 0; n < dir; n++) [x, z] = [z, -x];
+          return { x: p.x + x + 0.5, y: p.y + 1, z: p.z + z + 0.5 };
+        };
+        const activated =
+          game.world.get(
+            stronghold.portal.x,
+            stronghold.portal.y,
+            stronghold.portal.z,
+          ) === B.END_PORTAL;
+        const pos = local(0, activated ? 1 : -5);
+        if (activated) pos.y = stronghold.portal.y + 1;
+        await buildNear(pos);
+        view(pos, (dir * Math.PI) / 2 + Math.PI, activated ? -0.7 : -0.05);
+        check(
+          "natural room has twelve portal frames",
+          endFrames(stronghold.portal).every(
+            (f) => game.world.get(f.x, f.y, f.z) === B.END_PORTAL_FRAME,
+          ),
+          { center: stronghold.portal },
+        );
+        check(
+          "natural room has a silverfish spawner",
+          [...game.world.states].some(
+            ([k, s]) =>
+              s.mob === "silverfish" &&
+              game.world.get(...k.split(",").map(Number)) === B.SPAWNER,
+          ),
+        );
+        emit("portal room view", { room: p.i, turn: dir, position: pos });
+      }
+      async function repeat() {
+        for (let n = 1; n <= 3; n++) {
+          await room();
+          game.player.mode = "Survival";
+          game.player.inventory.slots[0] = { id: "ender_eye", count: 16 };
+          game.player.inventory.selected = 0;
+          for (const f of endFrames(stronghold.portal)) {
+            game.world.setState(f.x, f.y, f.z, { eye: false });
+          }
+          for (let x = -1; x <= 1; x++)
+            for (let z = -1; z <= 1; z++)
+              game.world.set(
+                stronghold.portal.x + x,
+                stronghold.portal.y,
+                stronghold.portal.z + z,
+                B.AIR,
+              );
+          for (const f of endFrames(stronghold.portal)) {
+            game.target = {
+              ...f,
+              id: B.END_PORTAL_FRAME,
+              normal: { x: 0, y: 1, z: 0 },
+            };
+            game.useCooldown = 0;
+            game.use();
+          }
+          check(
+            "cycle " + n + " twelve eyes consumed and ring activated",
+            game.player.inventory.held?.count === 4 &&
+              completeEndFrame(game.world, stronghold.portal),
+          );
+          const pos = {
+            x: stronghold.portal.x + 0.5,
+            y: stronghold.portal.y + 0.7,
+            z: stronghold.portal.z + 0.5,
+          };
+          view(pos);
+          game.player.mode = "Survival";
+          check(
+            "cycle " + n + " real portal trigger intersects player",
+            touchingEndPortal(game.world, game.player),
+          );
+          let travel;
+          const original = game.travel.bind(game);
+          game.travel = (...args) => (travel = original(...args));
+          game.portals.tick();
+          await travel;
+          game.travel = original;
+          check(
+            "cycle " + n + " controller entered the End",
+            game.world.dimension === "end",
+          );
+          view(game.player.pos, game.player.yaw, game.player.pitch);
+          check(
+            "cycle " + n + " safe arrival and original west view",
+            game.player.pos.y === 49 &&
+              !game.player.collides(
+                game.player.pos.x,
+                game.player.pos.y,
+                game.player.pos.z,
+              ) &&
+              game.player.supported(
+                game.player.pos.x,
+                game.player.pos.y,
+                game.player.pos.z,
+              ) &&
+              Math.abs(game.player.yaw - Math.PI / 2) < 1e-6,
+          );
+          check(
+            "cycle " + n + " inventory retained",
+            game.player.inventory.held?.count === 4,
+          );
+          game.world.set(102, 49, 2, B.DIAMOND_BLOCK);
+          await game.save(true);
+          await game.load(id);
+          view(game.player.pos, game.player.yaw, game.player.pitch);
+          check(
+            "cycle " + n + " End edits and dimension persisted",
+            game.world.dimension === "end" &&
+              game.world.get(102, 49, 2) === B.DIAMOND_BLOCK &&
+              game.player.inventory.held?.count === 4,
+          );
+          await game.travel("overworld", {
+            position: {
+              x: stronghold.x + 0.5,
+              y: stronghold.y + 1,
+              z: stronghold.z + 0.5,
+            },
+          });
+          view(game.player.pos);
+          check(
+            "cycle " + n + " filled frame persists after return",
+            completeEndFrame(game.world, stronghold.portal),
+          );
+          if (n < 3) {
+            await game.travel("end", { endPortal: true });
+            view(game.player.pos);
+            check(
+              "cycle " + n + " arrival clears old obstruction",
+              game.world.get(102, 49, 2) === B.AIR,
+            );
+            await game.travel("overworld", {
+              position: {
+                x: stronghold.x + 0.5,
+                y: stronghold.y + 1,
+                z: stronghold.z + 0.5,
+              },
+            });
+            view(game.player.pos);
+          }
+        }
+        await room();
+        emit("three End entry circuits complete");
+      }
+      const actions = {
+        recover: async () => {
+          const data = await loadWorld(id);
+          if (data?.meta.name !== ownedName)
+            throw new Error(
+              "Report recovery requires the owned disposable world",
+            );
+          const saved = JSON.parse(
+            localStorage.getItem("end-entry-owned-report:" + id) || "null",
+          );
+          if (!saved || saved.ownedName !== ownedName || saved.id !== id)
+            throw new Error("No owned interrupted report");
+          observations.splice(0, observations.length, ...saved.observations);
+          emit("recovered interrupted native report", {
+            previousBusy: saved.busy,
+          });
+        },
+        create: async () => {
+          check(
+            "test origin isolated",
+            location.origin === "http://127.0.0.1:4173",
+          );
+          await game.create({
+            name: ownedName,
+            seed: "end-entry-audit",
+            mode: "Creative",
+            type: "Default",
+            difficulty: "Normal",
+            structures: true,
+            cheats: true,
+            randomTickSpeed: 0,
+          });
+          id = game.id;
+          sessionStorage.setItem("end-entry-owned-id", id);
+          stronghold = nearestStronghold(game.world, { x: 0, z: 0 });
+          view(game.player.pos);
+          check("owned disposable record created", !!id);
+          emit("created", { ownedName });
+        },
+        load: restore,
+        room,
+        library: async () => {
+          await room();
+          const p = stronghold.pieces.find((p) => p.type === "library");
+          const pos = { x: p.x - 4.5, y: p.y + 1, z: p.z - 1.5 };
+          await buildNear(pos);
+          view(pos, 0.12, 0.3);
+          check(
+            "library uses original bookshelves",
+            game.world.get(p.x - 6, p.y + 2, p.z - 3) === B.BOOKSHELF,
+          );
+          for (const x of [-p.halfX + 2, p.halfX - 2])
+            for (const z of [-4, 4])
+              check(
+                "library wall torch is supported and lit",
+                game.world.get(p.x + x, p.y + 3, p.z + z) === B.TORCH &&
+                  torchSupported(game.world, p.x + x, p.y + 3, p.z + z) &&
+                  game.world.lightAt(p.x + x, p.y + 3, p.z + z) >= 14,
+              );
+          emit("library view", { room: p.i });
+        },
+        eye: async () => {
+          if (game.world.dimension !== "overworld") await room();
+          const pos = {
+            x: stronghold.x - 50 + 0.5,
+            y: game.world.column(stronghold.x - 50, stronghold.z).height + 1,
+            z: stronghold.z + 0.5,
+          };
+          await buildNear(pos);
+          view(pos, -Math.PI / 2, 0.2);
+          game.player.mode = "Survival";
+          game.player.inventory.slots[0] = { id: "ender_eye", count: 4 };
+          game.player.inventory.selected = 0;
+          game.target = null;
+          game.useCooldown = 0;
+          const existingEyes = game.projectiles.end.eyes.length;
+          game.use();
+          check(
+            "Eye launched with production use action",
+            game.projectiles.end.eyes.length === existingEyes + 1 &&
+              game.player.inventory.held.count === 3,
+            { existingEyes, afterThrow: game.projectiles.end.eyes.length },
+          );
+          for (let n = 0; n < 20; n++) game.projectiles.tick();
+          const saved = game.projectiles.serialize();
+          await game.save(true);
+          await game.load(id);
+          view(game.player.pos, game.player.yaw, game.player.pitch);
+          check(
+            "Eye flight restored after reload",
+            JSON.stringify(game.projectiles.serialize()) ===
+              JSON.stringify(saved),
+          );
+          emit("Eye flight view", { projectiles: saved });
+        },
+        repeat,
+        end: async () => {
+          await game.travel("end", { endPortal: true });
+          const pos = { x: 100.5, y: 82, z: 0.5 };
+          await buildNear(pos);
+          view(pos, Math.PI / 2, -0.22);
+          check(
+            "End island renders original End Stone",
+            game.world.get(0, 64, 0) === B.END_STONE,
+          );
+          emit("End preview is a diagnostic camera move, not arrival position");
+        },
+        audio: async () => {
+          await game.audio.init();
+          for (const event of [
+            "end_portal.fill",
+            "end_portal.open",
+            "ender_eye.launch",
+            "ender_eye.death",
+            "ender_pearl.throw",
+            "mob.silverfish.hit",
+            "mob.silverfish.kill",
+          ]) {
+            const variants = [...game.audio.buffers.keys()].filter(
+              (k) => k === event || k.startsWith(event + "."),
+            );
+            check("original decoded audio " + event, variants.length > 0);
+            game.audio.play(event, 0.2);
+          }
+          emit("audio events checked");
+        },
+        clean: async () => {
+          const data = await loadWorld(id);
+          check(
+            "cleanup owns only named disposable record",
+            data?.meta.name === ownedName,
+          );
+          await deleteWorld(id);
+          check(
+            "disposable save removed",
+            !(await listWorlds()).some((w) => w.id === id),
+          );
+          localStorage.removeItem("end-entry-owned-report:" + id);
+          sessionStorage.removeItem("end-entry-owned-id");
+          id = null;
+          game.active = false;
+          game.unlock();
+          game.entities.clear();
+          game.projectiles.clear();
+          game.ui.title();
+        },
+      };
+      for (const [name, action] of Object.entries(actions))
+        document.querySelector("#" + name).onclick = async () => {
+          if (busy) return;
+          busy = true;
+          emit("start " + name);
+          try {
+            await action();
+          } catch (error) {
+            emit("action error", {
+              assertion: true,
+              pass: false,
+              error: error.stack,
+            });
+          } finally {
+            busy = false;
+            emit("finished " + name);
+          }
+        };
+      await game.init();
+      emit("ready", { ownedName });
+    </script>
+  </body>
+</html>

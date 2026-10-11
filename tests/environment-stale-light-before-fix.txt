@@ -1,0 +1,220 @@
+
+> minecraft-rebuilt@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ every registered block sound has original hit, break and step media, including glass (15.2735ms)
+✔ Creative search finds every supported item exactly once while excluding fluid and crop internals (2.9385ms)
+✔ saved hotbars persist across worlds, preserve damaged tools and counts, and never share mutable stacks (0.702458ms)
+✔ a failed hotbar save retains its previous row, and malformed storage cannot fabricate unknown items (0.4615ms)
+✔ Creative destroy clears carried items alone or all equipment and storage, without touching saved hotbars (0.237208ms)
+✔ hotbar save and load chords require closed Creative inventory and retain the selected hotbar slot (0.630875ms)
+✔ empty catalog cells and saved-hotbar instruction papers never accept number-key or offhand swaps (0.666542ms)
+✔ bow charge caps after one second, and arrows trace the full tick instead of tunnelling (11.217583ms)
+✔ arrows use the same adult and baby mob hitboxes as movement (9.386958ms)
+✔ lit furnaces emit light and double slabs stop skylight (52.709ms)
+✔ texture animation preserves frame durations, ordered repeats and interpolation (0.213125ms)
+✔ sprite item model has pixel thickness and no walls across transparent holes (0.594125ms)
+✔ generation is deterministic, including chunks generated in different orders (51.308542ms)
+✔ world edits survive negative chunk boundaries and serialization (103.331291ms)
+✔ ray traversal supports cardinal rays and returns placement normals (8.317ms)
+✔ Survival jump clears a full block and lands without damage (16.08ms)
+✔ walking speed settles near 4.317 blocks/second (7.186625ms)
+✔ double-tap sprint stays active until forward movement stops (2.597375ms)
+✔ releasing crouch underneath a slab does not clip the player's head (4.585333ms)
+✔ player cannot tunnel through a wall during fast motion (1.788167ms)
+✔ fall damage begins beyond three blocks (1.12675ms)
+✔ crafting patterns trim empty offsets and consume exact quantities (0.405917ms)
+✔ tool tiers enforce ore drops and mining durations (0.076125ms)
+✔ empty-hand mining is defined for every block, including leaves, glass and plants (0.08575ms)
+✔ right click splits a stack and distributes one item (0.077084ms)
+✔ shift crafting fills inventory stacks while preserving the cursor (0.10475ms)
+✔ quick transfer preserves overflow, and pick block never fabricates Survival items (0.104042ms)
+✔ gravel produces flint instead of duplicating the gravel drop (0.031333ms)
+✔ right click swaps a different carried stack and damaged tools retain their own durability (0.0425ms)
+✔ skylight is blocked by an enclosed roof while a torch illuminates the room (5.220667ms)
+✔ held blocks never masquerade as harvesting tools (0.069ms)
+✔ ocean-origin seeds find a dry safe spawn (7.169375ms)
+✔ placed water spreads over a floor with decreasing levels and drains after source removal (101.949375ms)
+✔ water creates a falling column and flows after reaching solid ground (14.007875ms)
+✔ water touching source lava produces obsidian (5.839917ms)
+✔ closing a full inventory returns overflow instead of deleting items (0.279ms)
+✔ tool durability is preserved by inventory transfers (0.168709ms)
+✔ emptying a dead player's inventory includes equipment, crafting and cursor exactly once (0.12525ms)
+✔ an autosave keeps crafting and cursor stacks, including damaged tools (0.115833ms)
+✔ slab collision lands at half height, without using a full cube (1.637375ms)
+✔ walking automatically steps onto a half slab (1.207833ms)
+✔ door opening rotates its collision shape and is saved (1.278333ms)
+✔ raycasting skips the empty half of a slab (1.204292ms)
+✔ replacing a container clears its block inventory and spills contents (1.995292ms)
+✔ breaking either half of a door removes the whole door (2.474542ms)
+✔ entity selection uses the occupied hitbox, three-block Survival reach and blocking distance (9.049958ms)
+✔ armor mitigates explosion and lava damage while falls and drowning bypass it (0.582416ms)
+✔ zombies cannot attack through a solid wall, and do attack through an unobstructed gap (4.731ms)
+✔ creepers stop to arm, defuse when sight is blocked or player changes mode, and disappear on Peaceful (1.523042ms)
+✔ mob knockback travels through collision checks rather than teleporting through a wall (3.377708ms)
+✔ mob death lasts twenty ticks and saving mid-death never reissues loot or experience (5.273208ms)
+✔ death bodies cannot be fed or hurt again and are excluded from courtship (3.401041ms)
+✔ walking poses follow travelled distance, interpolate, and settle at rest without phase jumps (0.333791ms)
+✔ shadows follow slab and stair surfaces and do not generate unseen chunks (1.38725ms)
+✔ entity lighting samples enclosed skylight and a torch separately (55.7ms)
+✔ dropped items collide with walls, roofs and half slabs along the complete motion path (2.994792ms)
+✔ drop saves preserve velocity, pickup delay and tool damage; disposal frees each owned resource (1.094792ms)
+✔ primed TNT uses eighty simulation ticks and preserves its remaining fuse and motion across saving (10.483167ms)
+✔ TNT blast primes a nearby TNT block once with a shorter fuse instead of dropping or retaining it (2.762708ms)
+✔ snow layers lose support immediately at positive and negative chunk edges, without drops; full snow blocks remain (15.7065ms)
+✔ snow placement checks full upper surfaces and responds to slab state changes and leaf removal (10.14825ms)
+✔ old saves with natural snow hovering above an edited support recover on chunk generation and stay fixed on reload (65.617167ms)
+✔ underwater skylight agrees at chunk faces in either build order, including unmeshed neighbors and reload (324.524625ms)
+✔ torch light crosses diagonal chunk edges, disappears after removal and dirty neighbors rebuild (29.092208ms)
+✔ glass transmits direct skylight, water attenuates one level and stale lighting cannot hide an edited roof (22.428791ms)
+✔ lighting work yields before publication so streaming can spread large light updates across frames (15.666ms)
+✖ a light job invalidated by an edit keeps the last complete light map and never labels stale output as current (42.806042ms)
+✔ farmland hydrates at four blocks including diagonals, but not five blocks away or below soil (5.332792ms)
+✔ dry farmland retains a crop, dries one moisture stage per random tick, and reverts without a crop (2.709083ms)
+✔ crop growth uses hydration, neighbouring farmland, crowding, raw skylight, and the species age limit (3.815458ms)
+✔ bone meal advances crop stages, mature harvest returns replanting material, and losing soil drops the harvest (1.249084ms)
+✔ farmland collision is fifteen pixels tall and crop targeting grows without becoming solid (1.793625ms)
+✔ random tick speed samples three blocks per active section, can be disabled, and persists its sequence (1.442291ms)
+✔ sugar cane requires adjacent water and grows one block after sixteen random ticks up to height three (1.401209ms)
+✔ farm products connect to bone meal, bread, hay, paper, soup and baking recipes (0.237583ms)
+✔ animal and hostile faces point in their direction of travel, and zombie feet stay above the floor (16.188375ms)
+✔ mob legs stay attached at their hips through a stride and face accessories turn with the head (7.065666ms)
+✔ feeding two cows consumes wheat, produces one baby after courtship and enforces adult cooldown (9.096916ms)
+✔ animals follow their food, remain saved outside the active radius, and chickens lay eggs (3.0975ms)
+✔ crafting result shortcuts consume one recipe into empty hotbar/offhand slots without disturbing carried items (1.459084ms)
+✔ occupied result destinations including matching partial stacks cannot swap back or consume ingredients (0.273375ms)
+✔ Q crafts a complete output batch and Ctrl+Q exhausts only the matching recipe even with a full inventory (0.208792ms)
+✔ freshly crafted tools transfer with full durability and cannot duplicate after recipe exhaustion (0.166084ms)
+✔ furnace keyboard transfers and drops conserve stored results and preserve the cursor (0.379125ms)
+✔ left-drag divides equally, preserves its remainder and previews without altering saved storage (0.629917ms)
+✔ dragging adds to matching partial stacks, caps each slot and leaves unused capacity on the cursor (0.184625ms)
+✔ right-drag places once per slot, skips restricted/results slots and never multiplies a visited slot (0.193083ms)
+✔ Creative middle-drag fills slots but Survival cannot clone them; gear retains durability and slot limits (0.187542ms)
+✔ Creative catalog selects one item, increments/decrements matching stacks, caps shift selections and clears different carried items (0.247375ms)
+✔ Creative catalog keyboard shortcuts clone full stacks and tool durability without changing the catalog or cursor (0.548375ms)
+✔ double-click collection gathers partial stacks before full stacks and excludes recipe previews (0.286417ms)
+✔ furnace results split with an empty right-click and combine only into matching available cursor space (0.158125ms)
+✔ Shift double-click transfers only the original inventory section and leaves the carried item untouched (0.387ms)
+✔ closing a screen or changing the cursor during a held drag cannot commit stale items (0.245459ms)
+✔ double-click gathers a full stack both with an empty cursor and after the first click places carried items (1.645167ms)
+✔ incremental chunk meshes publish atomically and discard intervening block or state changes (246.225208ms)
+✔ streaming preserves a partially built chunk until completion without displaying partial geometry (26.037166ms)
+✔ new distant terrain is loaded before recurring distant foliage edits, then those edits are rebuilt (1.264583ms)
+✔ damage and selection follow the half slab instead of enclosing an empty half cube (1.229666ms)
+✔ stair boundary has no internal box faces or seam across a coplanar front (0.680417ms)
+✔ remapped controls drive movement with the old key released, restore defaults, and retain event modifiers (10.275458ms)
+✔ hold and toggle modes use normal player crouch and sprint physics without modifying physical keys (6.789292ms)
+✔ new options and bindings persist while new defaults merge with old saves and each load owns its bindings (0.789208ms)
+✔ sound category sliders alter their own channels and subtitles remain available with master volume muted (0.984333ms)
+✔ malformed saved settings cannot create invalid viewports, frame limits or shared bindings (0.277083ms)
+✔ volume updates silence and restore already playing effects without waiting for another sound event (0.326375ms)
+(node:51138) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ clear daytime hides stars, midnight reveals them, rain obscures them, and midnight wraps continuously (0.475292ms)
+✔ original cloud cells join without internal walls and occupy a four-block layer (0.586917ms)
+✔ stars are deterministic varied quads distributed around the full sky (13.026458ms)
+✔ moon cycle advances at dawn and survives world serialization (0.245959ms)
+✔ footsteps follow real distance with unchanged original playback pitch (0.17225ms)
+✔ positional sound faces the same direction and up vector as the game camera (0.273375ms)
+✔ classic menu, survival and creative music pools use distinct original media and all assets match Mojang hashes (97.806958ms)
+✔ old six-chunk defaults increase to eight while deliberate other view distances survive (1.097959ms)
+✔ natural trunks begin on dirt without a forest-wide grass decay burst after spawning (967.696417ms)
+✔ original colormaps supply distinct grass and foliage colors, with fixed birch and spruce leaves (0.742083ms)
+✔ biome colors blend across borders over a five by five neighborhood (0.167875ms)
+✔ logs show end grain on their axis and bark UVs run along horizontal pillars (0.136708ms)
+✔ leaves require a face-connected path within six edges; persistent leaves survive and serialize (6.671917ms)
+✔ leaf drops use each species sapling, independent sticks, and oak-only apples (0.1985ms)
+✔ legacy saves preserve player-built foliage while natural leaves remain eligible for decay (2.930583ms)
+✔ decaying leaves drop through the world, while removing a supporting log updates the distance (4.021875ms)
+✔ discovering natural leaf distances does not schedule a whole connected forest (19.440084ms)
+✔ leaves on unloaded natural chunk edges wait without generating terrain or dropping (13.572833ms)
+✔ all saplings retain their species through bone meal and natural growth without overwriting buildings (32.552833ms)
+ℹ tests 125
+ℹ suites 0
+ℹ pass 124
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1304.604125
+
+✖ failing tests:
+
+test at tests/environment.test.mjs:144:1
+✖ a light job invalidated by an edit keeps the last complete light map and never labels stale output as current (42.806042ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be reference-equal to "expected":
+  + actual - expected
+  ... Skipped lines
+  
+    Uint8Array(98304) [
+      0,
+      0,
+      0,
+      0,
+  ...
+      0,
+  +   14,
+      15,
+      15,
+      15,
+      15,
+      15,
+  ...
+      15,
+  +   14,
+      15,
+      15,
+      15,
+      15,
+      15,
+  ...
+      15,
+  +   0,
+      15,
+      15,
+      15,
+      15,
+      15,
+  ...
+      15,
+  -   15,
+  -   15,
+  -   15
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/alexchen/Desktop/minecraft-rebuilt/tests/environment.test.mjs:154:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Uint8Array(98304) [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0,
+      ... 98204 more items
+    ],
+    expected: Uint8Array(98304) [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0,
+      ... 98204 more items
+    ],
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

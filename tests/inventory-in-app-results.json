@@ -1,0 +1,218 @@
+{
+  "date": "2026-10-11",
+  "timezone": "Asia/Shanghai",
+  "browser": "Codex in-app browser",
+  "controls": "Native mouse and keyboard; read-only DOM observations",
+  "engineTests": {
+    "passed": 99,
+    "failed": 0
+  },
+  "scope": "Production inventory controller in a test-only fixture, followed by inventory and save/reload checks in the isolated In-app bug audit world",
+  "findings": [
+    {
+      "check": "left drag across three slots",
+      "report": "Scenario: carried; screen: inventory; cursor: 7x1\nInventory: 9:7x21, 10:7x21, 11:7x21\nGrid: empty; container: empty\nDrag: none; drops: none\nmousemove inventory:9: button=0, buttons=1, at=297,368\nmousemove DIV: button=0, buttons=1, at=306,368\nmousemove inventory:10: button=0, buttons=1, at=315,368\nmousemove inventory:10: button=0, buttons=1, at=323,368\nmousemove inventory:10: button=0, buttons=1, at=333,368\nmousemove DIV: button=0, buttons=1, at=342,368\nmousemove inventory:11: button=0, buttons=1, at=351,368\nmousemove inventory:11: button=0, buttons=1, at=360,368\nmouseup inventory:11: button=0, buttons=0, at=360,368",
+      "passed": true
+    },
+    {
+      "check": "left drag across four slots",
+      "report": "Scenario: carried; screen: inventory; cursor: empty\nInventory: 9:7x16, 10:7x16, 11:7x16, 12:7x16\nGrid: empty; container: empty\nDrag: none; drops: none\nmousemove inventory:9: button=0, buttons=1, at=302,368\nmousemove inventory:10: button=0, buttons=1, at=315,368\nmousemove inventory:10: button=0, buttons=1, at=328,368\nmousemove DIV: button=0, buttons=1, at=342,368\nmousemove inventory:11: button=0, buttons=1, at=356,368\nmousemove inventory:11: button=0, buttons=1, at=368,368\nmousemove inventory:12: button=0, buttons=1, at=383,368\nmousemove inventory:12: button=0, buttons=1, at=396,368\nmouseup inventory:12: button=0, buttons=0, at=396,368",
+      "passed": true
+    },
+    {
+      "check": "double-click carried stack before correction",
+      "passed": false,
+      "report": "Scenario: collect; screen: inventory; cursor: 7x22\nInventory: 10:7x20, 11:7x32, 12:3x5\nGrid: empty; container: empty\nDrag: none; drops: none\nmousedown inventory:9: button=0, buttons=1, at=288,368\nmouseup inventory:9: button=0, buttons=0, at=288,368\nmousedown inventory:9: button=0, buttons=1, at=288,368\nmouseup inventory:9: button=0, buttons=0, at=288,368"
+    },
+    {
+      "check": "double-click carried stack corrected",
+      "passed": true,
+      "report": "Scenario: collect; screen: inventory; cursor: 7x64\nInventory: 11:7x10, 12:3x5\nGrid: empty; container: empty\nDrag: none; drops: none\nmousedown inventory:9: button=0, buttons=1, at=288,368\nmouseup inventory:9: button=0, buttons=0, at=288,368\nmousedown inventory:9: button=0, buttons=1, at=288,368\nmouseup inventory:9: button=0, buttons=0, at=288,368"
+    },
+    {
+      "check": "Shift double-click section transfer",
+      "passed": true,
+      "report": "Scenario: collect; screen: inventory; cursor: 7x10\nInventory: 0:7x64, 12:3x5\nGrid: empty; container: empty\nDrag: none; drops: none\nmousedown inventory:9: button=0, buttons=1, at=288,368\nmouseup inventory:9: button=0, buttons=0, at=288,368\nmousedown inventory:9: button=0, buttons=1, at=288,368\nmouseup inventory:9: button=0, buttons=0, at=288,368"
+    },
+    {
+      "check": "right-click places one",
+      "passed": true,
+      "report": "Scenario: carried; screen: inventory; cursor: 7x63\nInventory: 9:7x1\nGrid: empty; container: empty\nDrag: none; drops: none\nmousedown inventory:9: button=2, buttons=2, at=288,368\nmouseup inventory:9: button=2, buttons=0, at=288,368"
+    },
+    {
+      "check": "left drag with timed furnace redraws",
+      "passed": true,
+      "report": "Scenario: furnace-drag; screen: inventory; cursor: 7x1\nInventory: 9:7x21, 10:7x21, 11:7x21\nGrid: empty; container: empty\nDrag: none; drops: none\nmousemove inventory:9: button=0, buttons=1, at=297,368\nmousemove DIV: button=0, buttons=1, at=306,368\nmousemove inventory:10: button=0, buttons=1, at=315,368\nmousemove inventory:10: button=0, buttons=1, at=323,368\nmousemove inventory:10: button=0, buttons=1, at=333,368\nmousemove DIV: button=0, buttons=1, at=342,368\nmousemove inventory:11: button=0, buttons=1, at=351,368\nmousemove inventory:11: button=0, buttons=1, at=360,368\nmouseup inventory:11: button=0, buttons=0, at=360,368",
+      "limitation": "Redraw timer runs at 100 ms; the number of redraws during the held drag has not yet been counted."
+    },
+    {
+      "check": "right-click half furnace output",
+      "passed": true,
+      "report": "Scenario: furnace; screen: inventory; cursor: iron_ingotx4\nInventory: empty\nGrid: empty; container: 2:iron_ingotx3\nDrag: none; drops: none\nmousedown output:2: button=2, buttons=2, at=504,270\nmouseup output:2: button=2, buttons=0, at=504,270"
+    },
+    {
+      "check": "left-click combines remaining furnace output",
+      "passed": true,
+      "report": "Scenario: furnace; screen: inventory; cursor: iron_ingotx7\nInventory: empty\nGrid: empty; container: empty\nDrag: none; drops: none\nmousedown output:2: button=2, buttons=2, at=504,270\nmouseup output:2: button=2, buttons=0, at=504,270\nmousedown output:2: button=0, buttons=1, at=504,270\nmouseup output:2: button=0, buttons=0, at=504,270"
+    },
+    {
+      "check": "Creative catalog left-click selects one",
+      "passed": true,
+      "report": "Scenario: creative; screen: inventory; cursor: 7x1\nInventory: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nmousedown catalog:0: button=0, buttons=1, at=269,266\nmouseup catalog:0: button=0, buttons=0, at=269,266"
+    },
+    {
+      "check": "Creative catalog increments matching cursor",
+      "passed": true,
+      "report": "Scenario: creative; screen: inventory; cursor: 7x2\nInventory: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nmousedown catalog:0: button=0, buttons=1, at=269,266\nmouseup catalog:0: button=0, buttons=0, at=269,266\nmousedown catalog:0: button=0, buttons=1, at=269,266\nmouseup catalog:0: button=0, buttons=0, at=269,266"
+    },
+    {
+      "check": "Creative catalog right-click decrements cursor",
+      "passed": true,
+      "report": "Scenario: creative; screen: inventory; cursor: 7x1\nInventory: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nmousedown catalog:0: button=0, buttons=1, at=269,266\nmouseup catalog:0: button=0, buttons=0, at=269,266\nmousedown catalog:0: button=0, buttons=1, at=269,266\nmouseup catalog:0: button=0, buttons=0, at=269,266\nmousedown catalog:0: button=2, buttons=2, at=269,266\nmouseup catalog:0: button=2, buttons=0, at=269,266"
+    },
+    {
+      "check": "Creative Shift-click selects maximum",
+      "passed": true,
+      "report": "Scenario: creative; screen: inventory; cursor: 7x64\nInventory: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nmousedown catalog:0: button=0, buttons=1, at=269,266\nmouseup catalog:0: button=0, buttons=0, at=269,266\nmousedown catalog:0: button=0, buttons=1, at=269,266\nmouseup catalog:0: button=0, buttons=0, at=269,266\nmousedown catalog:0: button=2, buttons=2, at=269,266\nmouseup catalog:0: button=2, buttons=0, at=269,266\nmousedown catalog:0: button=0, buttons=1, at=269,266\nmouseup catalog:0: button=0, buttons=0, at=269,266"
+    },
+    {
+      "check": "left drag survives one redraw during the held gesture",
+      "passed": true,
+      "report": "Scenario: furnace-drag; screen: inventory; cursor: 7x1\nInventory: 9:7x21, 10:7x21, 11:7x21\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 1; drops: none\nmousemove inventory:9: button=0, buttons=1, at=297,368\nmousemove DIV: button=0, buttons=1, at=306,368\nmousemove inventory:10: button=0, buttons=1, at=315,368\nmousemove inventory:10: button=0, buttons=1, at=323,368\nmousemove inventory:10: button=0, buttons=1, at=333,368\nmousemove DIV: button=0, buttons=1, at=342,368\nmousemove inventory:11: button=0, buttons=1, at=351,368\nmousemove inventory:11: button=0, buttons=1, at=360,368\nmouseup inventory:11: button=0, buttons=0, at=360,368"
+    },
+    {
+      "check": "closing preserves drag remainder and total",
+      "passed": true,
+      "report": "Scenario: furnace-drag; screen: playing; cursor: empty\nInventory: 9:7x22, 10:7x21, 11:7x21\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 1; drops: none\nmousemove inventory:10: button=0, buttons=1, at=315,368\nmousemove inventory:10: button=0, buttons=1, at=323,368\nmousemove inventory:10: button=0, buttons=1, at=333,368\nmousemove DIV: button=0, buttons=1, at=342,368\nmousemove inventory:11: button=0, buttons=1, at=351,368\nmousemove inventory:11: button=0, buttons=1, at=360,368\nmouseup inventory:11: button=0, buttons=0, at=360,368\nmousedown fixture-close: button=0, buttons=1, at=641,23\nmouseup fixture-close: button=0, buttons=0, at=641,23"
+    },
+    {
+      "check": "right-click swaps different stack",
+      "passed": true,
+      "report": "Scenario: collect; screen: inventory; cursor: 3x5\nInventory: 9:7x12, 10:7x20, 11:7x32, 12:7x10\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nmousedown inventory:12: button=2, buttons=2, at=396,368\nmouseup inventory:12: button=2, buttons=0, at=396,368"
+    },
+    {
+      "check": "right swap restored and Survival middle-click leaves storage unchanged",
+      "passed": true,
+      "report": "Scenario: collect; screen: inventory; cursor: 7x10\nInventory: 9:7x12, 10:7x20, 11:7x32, 12:3x5\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nmousedown inventory:12: button=2, buttons=2, at=396,368\nmouseup inventory:12: button=2, buttons=0, at=396,368\nmousedown inventory:12: button=2, buttons=2, at=396,368\nmouseup inventory:12: button=2, buttons=0, at=396,368\nmousedown inventory:1: button=1, buttons=4, at=323,482\nmouseup inventory:1: button=1, buttons=0, at=323,482"
+    },
+    {
+      "check": "actual audit world three-slot drag",
+      "passed": true,
+      "slots": [
+        {
+          "count": "21",
+          "index": "9",
+          "item": "Oak Planks"
+        },
+        {
+          "count": "21",
+          "index": "10",
+          "item": "Oak Planks"
+        },
+        {
+          "count": "21",
+          "index": "11",
+          "item": "Oak Planks"
+        }
+      ]
+    },
+    {
+      "check": "actual audit world close and reopen preserves total 64",
+      "passed": true,
+      "slots": [
+        {
+          "count": "22",
+          "index": "9",
+          "item": "Oak Planks"
+        },
+        {
+          "count": "21",
+          "index": "10",
+          "item": "Oak Planks"
+        },
+        {
+          "count": "21",
+          "index": "11",
+          "item": "Oak Planks"
+        }
+      ]
+    },
+    {
+      "check": "actual audit world double-click fills cursor to 64",
+      "passed": true,
+      "cursor": "64"
+    },
+    {
+      "check": "actual audit world second drag gives four stacks of 16",
+      "passed": true,
+      "slots": [
+        {
+          "count": "16",
+          "index": "9",
+          "item": "Oak Planks"
+        },
+        {
+          "count": "16",
+          "index": "10",
+          "item": "Oak Planks"
+        },
+        {
+          "count": "16",
+          "index": "11",
+          "item": "Oak Planks"
+        },
+        {
+          "count": "16",
+          "index": "12",
+          "item": "Oak Planks"
+        }
+      ]
+    },
+    {
+      "check": "actual audit world save/title/reload preserves four stacks of 16",
+      "passed": true,
+      "slots": [
+        {
+          "count": "16",
+          "index": "9",
+          "item": "Oak Planks"
+        },
+        {
+          "count": "16",
+          "index": "10",
+          "item": "Oak Planks"
+        },
+        {
+          "count": "16",
+          "index": "11",
+          "item": "Oak Planks"
+        },
+        {
+          "count": "16",
+          "index": "12",
+          "item": "Oak Planks"
+        }
+      ]
+    }
+  ],
+  "notVerified": [
+    "Native right-button drag and Creative middle-button drag",
+    "Captured mouse look, movement, mining and combat: native pointer lock still fails in this in-app browser"
+  ],
+  "evidenceScreenshots": [
+    "tests/inventory-in-app.jpg",
+    "tests/inventory-left-drag.jpg"
+  ],
+  "sourceSHA256": {
+    "src/inventory.js": "1b0bee4ca2363e6c9b7728d460ee35d494959de7d537d44f8cb958fddbf5a95c",
+    "src/ui.js": "2e43474b68ca3ab35a0c7ef4994aeab04bdada876b7bff80d946c4e43e0d7f90",
+    "src/main.js": "fd38cf415e819acfe8be33d2974aef75d992234235db588c062d007eab0080ab",
+    "src/style.css": "ceab2218c5bd05df8de30cfadcadcb169c5d52f5028b36bb826414f7a826b88e",
+    "tests/inventory-fixture.html": "fcfbec6df9291c8f5d0927d24124c37ea9c55b1b934a2644310450f2d00870ef"
+  },
+  "researchReferences": [
+    "https://minecraft.fandom.com/wiki/Inventory",
+    "https://wiki.sasgaming.net/wiki/Minecraft%3ACreative_inventory",
+    "https://bugs.mojang.com/browse/MC/issues/MC-5233"
+  ]
+}

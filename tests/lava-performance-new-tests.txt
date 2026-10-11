@@ -1,0 +1,76 @@
+✔ generation yields without publishing partial terrain, preserving all dimensions and seeds (419.263209ms)
+✔ collision or editing can finish a pending chunk safely and interrupted work resumes (242.509875ms)
+✔ lighting reuses valid results and rebuilds after adjacent emission edits (214.053625ms)
+✖ lava contact hurts immediately, repeats every half second, ignites and survives reload (36.4405ms)
+✖ lava has greater drag and slower rising than water; Creative cannot burn (49.093875ms)
+✔ a fall entering lava applies contact damage immediately and dissipates falling distance (9.092209ms)
+✖ holding jump against a one-block lava shoreline lets the player climb out (25.836334ms)
+✔ entering water extinguishes a burning player without a delayed extra fire tick (33.26525ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1132.605208
+
+✖ failing tests:
+
+test at tests/lava-movement.test.mjs:25:1
+✖ lava contact hurts immediately, repeats every half second, ignites and survives reload (36.4405ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  17 !== 16
+  
+      at TestContext.<anonymous> (file:///Users/alexchen/Desktop/minecraft-rebuilt/tests/lava-movement.test.mjs:32:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 17,
+    expected: 16,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/lava-movement.test.mjs:48:1
+✖ lava has greater drag and slower rising than water; Creative cannot burn (49.093875ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(values[1].rise < values[0].rise * 0.5)
+  
+      at TestContext.<anonymous> (file:///Users/alexchen/Desktop/minecraft-rebuilt/tests/lava-movement.test.mjs:58:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/lava-movement.test.mjs:75:1
+✖ holding jump against a one-block lava shoreline lets the player climb out (25.836334ms)
+  AssertionError [ERR_ASSERTION]: {"x":15.5,"y":4.596952995786479,"z":-3.2312850138880402}
+      at TestContext.<anonymous> (file:///Users/alexchen/Desktop/minecraft-rebuilt/tests/lava-movement.test.mjs:84:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

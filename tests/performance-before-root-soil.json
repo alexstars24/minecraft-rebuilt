@@ -1,0 +1,73 @@
+{
+  "finished": "2026-10-10T18:05:01.717Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "settling": false,
+  "normal": {
+    "fps": 26.188424053570255,
+    "p95": 50,
+    "chunks": 233,
+    "dirty": 245,
+    "visibleDirty": 173,
+    "pending": 7,
+    "editCounts": {
+      "1->2": 50
+    },
+    "states": 44499,
+    "animatedItems": 0,
+    "shaderAnimations": true,
+    "textureVersion": 2,
+    "animationCPU": 0.0716049384187769
+  },
+  "noTicks": {
+    "fps": 60.00132599615464,
+    "p95": 16.700000000004366,
+    "chunks": 233,
+    "dirty": 72,
+    "visibleDirty": 0,
+    "pending": 0,
+    "editCounts": {
+      "1->2": 51
+    },
+    "states": 44540,
+    "animatedItems": 0,
+    "shaderAnimations": true,
+    "textureVersion": 2,
+    "animationCPU": 0.04553775533658689
+  },
+  "noAnimations": {
+    "fps": 60.00200006666886,
+    "p95": 16.700000000004366,
+    "chunks": 233,
+    "dirty": 72,
+    "visibleDirty": 0,
+    "pending": 0,
+    "editCounts": {
+      "1->2": 51
+    },
+    "states": 44540,
+    "animatedItems": 0,
+    "shaderAnimations": true,
+    "textureVersion": 2,
+    "animationCPU": 0.04553775533658689
+  },
+  "noTint": {
+    "fps": 59.671805072103574,
+    "p95": 16.80000000000291,
+    "chunks": 233,
+    "dirty": 72,
+    "visibleDirty": 0,
+    "pending": 0,
+    "editCounts": {
+      "1->2": 51
+    },
+    "states": 44540,
+    "animatedItems": 0,
+    "shaderAnimations": true,
+    "textureVersion": 2,
+    "animationCPU": 0.04553775533658689
+  },
+  "errors": []
+}

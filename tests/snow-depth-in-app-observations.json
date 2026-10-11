@@ -1,0 +1,866 @@
+{
+  "date": "2026-10-11",
+  "records": [
+    {
+      "action": "Initial rendered profile",
+      "label": "Initial eight depths",
+      "layers": 1,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 0
+    },
+    {
+      "action": "Restore cycle 1",
+      "label": "Snow restored",
+      "layers": 1,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 0
+    },
+    {
+      "action": "Layer 2 cycle 1",
+      "label": "Layer placed",
+      "layers": 2,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 0
+    },
+    {
+      "action": "Layer 3 cycle 1",
+      "label": "Layer placed",
+      "layers": 3,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 0
+    },
+    {
+      "action": "Layer 4 cycle 1",
+      "label": "Layer placed",
+      "layers": 4,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 0
+    },
+    {
+      "action": "Layer 5 cycle 1",
+      "label": "Layer placed",
+      "layers": 5,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 0
+    },
+    {
+      "action": "Layer 6 cycle 1",
+      "label": "Layer placed",
+      "layers": 6,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 0
+    },
+    {
+      "action": "Layer 7 cycle 1",
+      "label": "Layer placed",
+      "layers": 7,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 0
+    },
+    {
+      "action": "Layer 8 cycle 1",
+      "label": "Layer placed",
+      "layers": 8,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 0
+    },
+    {
+      "action": "Collision landing cycle 1",
+      "label": "Player landed",
+      "layers": 8,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": 4.875009118611176,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 0
+    },
+    {
+      "action": "Save reload cycle 1",
+      "label": "Save reloaded",
+      "layers": 8,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": 4.875009118611176,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 1
+    },
+    {
+      "action": "Snow removal cycle 1",
+      "label": "Snow melt tick",
+      "layers": 0,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": 4.875009118611176,
+      "beforeMeltLight": 12,
+      "support": 1,
+      "saves": 1
+    },
+    {
+      "action": "Restore cycle 2",
+      "label": "Snow restored",
+      "layers": 1,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 1
+    },
+    {
+      "action": "Layer 2 cycle 2",
+      "label": "Layer placed",
+      "layers": 2,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 1
+    },
+    {
+      "action": "Layer 3 cycle 2",
+      "label": "Layer placed",
+      "layers": 3,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 1
+    },
+    {
+      "action": "Layer 4 cycle 2",
+      "label": "Layer placed",
+      "layers": 4,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 1
+    },
+    {
+      "action": "Layer 5 cycle 2",
+      "label": "Layer placed",
+      "layers": 5,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 1
+    },
+    {
+      "action": "Layer 6 cycle 2",
+      "label": "Layer placed",
+      "layers": 6,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 1
+    },
+    {
+      "action": "Layer 7 cycle 2",
+      "label": "Layer placed",
+      "layers": 7,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 1
+    },
+    {
+      "action": "Layer 8 cycle 2",
+      "label": "Layer placed",
+      "layers": 8,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 1
+    },
+    {
+      "action": "Collision landing cycle 2",
+      "label": "Player landed",
+      "layers": 8,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": 4.875009118611176,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 1
+    },
+    {
+      "action": "Save reload cycle 2",
+      "label": "Save reloaded",
+      "layers": 8,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": 4.875009118611176,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 2
+    },
+    {
+      "action": "Snow removal cycle 2",
+      "label": "Support removed",
+      "layers": 0,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 0,
+      "saves": 2
+    },
+    {
+      "action": "Restore cycle 3",
+      "label": "Snow restored",
+      "layers": 1,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 2
+    },
+    {
+      "action": "Layer 2 cycle 3",
+      "label": "Layer placed",
+      "layers": 2,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 2
+    },
+    {
+      "action": "Layer 3 cycle 3",
+      "label": "Layer placed",
+      "layers": 3,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 2
+    },
+    {
+      "action": "Layer 4 cycle 3",
+      "label": "Layer placed",
+      "layers": 4,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 2
+    },
+    {
+      "action": "Layer 5 cycle 3",
+      "label": "Layer placed",
+      "layers": 5,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 2
+    },
+    {
+      "action": "Layer 6 cycle 3",
+      "label": "Layer placed",
+      "layers": 6,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 2
+    },
+    {
+      "action": "Layer 7 cycle 3",
+      "label": "Layer placed",
+      "layers": 7,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 2
+    },
+    {
+      "action": "Layer 8 cycle 3",
+      "label": "Layer placed",
+      "layers": 8,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 2
+    },
+    {
+      "action": "Ninth layer starts above full snow",
+      "label": "Layer placed",
+      "layers": 8,
+      "layersAbove": 1,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 2
+    },
+    {
+      "action": "Collision landing cycle 3",
+      "label": "Player landed",
+      "layers": 8,
+      "layersAbove": 1,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": 4.875009118611176,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 2
+    },
+    {
+      "action": "Save reload cycle 3",
+      "label": "Save reloaded",
+      "layers": 8,
+      "layersAbove": 1,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": 4.875009118611176,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 3
+    },
+    {
+      "action": "Snow removal cycle 3",
+      "label": "Snow melt tick",
+      "layers": 0,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": 4.875009118611176,
+      "beforeMeltLight": 12,
+      "support": 1,
+      "saves": 3
+    },
+    {
+      "action": "Restore for final depth screenshot",
+      "label": "Snow restored",
+      "layers": 1,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 3
+    },
+    {
+      "action": "Final screenshot layer 2",
+      "label": "Layer placed",
+      "layers": 2,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 3
+    },
+    {
+      "action": "Final screenshot layer 3",
+      "label": "Layer placed",
+      "layers": 3,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 3
+    },
+    {
+      "action": "Final screenshot layer 4",
+      "label": "Layer placed",
+      "layers": 4,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 3
+    },
+    {
+      "action": "Final screenshot layer 5",
+      "label": "Layer placed",
+      "layers": 5,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 3
+    },
+    {
+      "action": "Final screenshot layer 6",
+      "label": "Layer placed",
+      "layers": 6,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 3
+    },
+    {
+      "action": "Final screenshot layer 7",
+      "label": "Layer placed",
+      "layers": 7,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 3
+    },
+    {
+      "action": "Final screenshot layer 8",
+      "label": "Layer placed",
+      "layers": 8,
+      "layersAbove": 0,
+      "profile": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "landedY": null,
+      "beforeMeltLight": null,
+      "support": 1,
+      "saves": 3
+    }
+  ],
+  "errors": []
+}

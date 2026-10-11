@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Snow depth and collision audit</title>
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+    </script>
+    <style>
+      #toolbar,
+      #report {
+        position: fixed;
+        z-index: 100;
+        padding: 8px;
+        background: #202020;
+        color: white;
+        font:
+          13px Helvetica,
+          sans-serif;
+      }
+      #toolbar {
+        top: 8px;
+        left: 8px;
+      }
+      #toolbar button {
+        padding: 5px;
+        margin-right: 5px;
+      }
+      #report {
+        bottom: 8px;
+        left: 8px;
+        white-space: pre-wrap;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hud"></div>
+    <div id="screens"></div>
+    <div id="tooltip"></div>
+    <div id="toast"></div>
+    <div id="toolbar">
+      <button id="add">Add snow layer</button
+      ><button id="land">Drop test player</button>
+      <button id="support">Break support</button
+      ><button id="restore">Restore snow</button>
+      <button id="heat">Torch melt</button
+      ><button id="reload">Save and reload</button>
+    </div>
+    <pre id="report">Loading original textures...</pre>
+    <script type="module">
+      import { World } from "../src/world.js";
+      import { B } from "../src/blocks.js";
+      import { Player } from "../src/player.js";
+      import { VoxelRenderer } from "../src/render.js";
+      import { defaults } from "../src/storage.js";
+      import { stateAt } from "../src/shapes.js";
+      import { snowLayers } from "../src/snow-state.js";
+      import { placeSnowLayer } from "../src/snow.js";
+      import { randomTickBlock } from "../src/agriculture.js";
+      let world = new World({
+        type: "Superflat",
+        randomTickSpeed: 0,
+        time: 6000,
+      });
+      for (let x = -4; x < 4; x++)
+        for (let z = 0; z < 2; z++) {
+          world.set(x, 4, z, B.SNOW);
+          world.setState(x, 4, z, { layers: x + 5 });
+        }
+      world.set(0, 4, 4, B.SNOW);
+      const renderer = new VoxelRenderer(document.querySelector("#game"), {
+        ...defaults,
+      });
+      await renderer.init();
+      const viewer = new Player(world, { x: 5.5, y: 7, z: 9 }, "Creative");
+      viewer.yaw = 0.55;
+      viewer.pitch = -0.52;
+      viewer.renderEye = viewer.eye;
+      let landedY = null,
+        saves = 0,
+        beforeMeltLight = null;
+      const rebuild = (label) => {
+        renderer.bind(world);
+        for (const x of [-1, 0]) renderer.build(world.generate(x, 0));
+        report(label);
+      };
+      const depth = (x, y, z) =>
+        world.get(x, y, z) === B.SNOW ? snowLayers(stateAt(world, x, y, z)) : 0;
+      function report(label) {
+        document.querySelector("#report").textContent = JSON.stringify(
+          {
+            label,
+            layers: depth(0, 4, 4),
+            layersAbove: depth(0, 5, 4),
+            profile: Array.from({ length: 8 }, (_, i) => depth(i - 4, 4, 0)),
+            landedY,
+            beforeMeltLight,
+            support: world.get(0, 3, 4),
+            saves,
+          },
+          null,
+          2,
+        );
+      }
+      document.querySelector("#add").onclick = () => {
+        const y = depth(0, 5, 4) ? 5 : depth(0, 4, 4) ? 4 : 3;
+        const success = placeSnowLayer(world, {
+          x: 0,
+          y,
+          z: 4,
+          id: world.get(0, y, 4),
+          normal: { x: 0, y: 1, z: 0 },
+        });
+        landedY = null;
+        rebuild(success ? "Layer placed" : "Placement rejected");
+      };
+      document.querySelector("#land").onclick = () => {
+        const player = new Player(world, { x: 0.5, y: 9, z: 4.5 }, "Creative");
+        for (let i = 0; i < 150; i++) player.tick(new Set());
+        landedY = player.pos.y;
+        report("Player landed");
+      };
+      document.querySelector("#support").onclick = () => {
+        world.set(0, 3, 4, 0);
+        landedY = null;
+        rebuild("Support removed");
+      };
+      document.querySelector("#restore").onclick = () => {
+        world.set(2, 4, 4, 0);
+        world.set(0, 3, 4, B.GRASS);
+        world.set(0, 4, 4, B.SNOW);
+        landedY = beforeMeltLight = null;
+        rebuild("Snow restored");
+      };
+      document.querySelector("#heat").onclick = () => {
+        world.set(2, 4, 4, B.TORCH);
+        rebuild("Torch placed");
+        beforeMeltLight = world.blockLightAt(0, 4, 4);
+        if (world.get(0, 4, 4) === B.SNOW)
+          randomTickBlock(world, 0, 4, 4, B.SNOW);
+        rebuild("Snow melt tick");
+      };
+      document.querySelector("#reload").onclick = () => {
+        const save = JSON.parse(JSON.stringify(world.serialize()));
+        world = new World(save.meta);
+        world.restore(save);
+        viewer.world = world;
+        saves++;
+        rebuild("Save reloaded");
+      };
+      rebuild("Initial eight depths");
+      let previous = performance.now();
+      function frame(now) {
+        renderer.update(
+          viewer,
+          Math.min(0.1, (now - previous) / 1000),
+          false,
+          0,
+        );
+        previous = now;
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

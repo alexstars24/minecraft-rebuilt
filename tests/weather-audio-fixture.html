@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>Original rain audio audit</title>
+  </head>
+  <body>
+    <button id="play">Play original rain and footsteps</button>
+    <label
+      >Weather volume
+      <input
+        id="weather"
+        aria-label="Weather volume"
+        type="range"
+        min="0"
+        max="1"
+        step="0.05"
+        value="1"
+    /></label>
+    <pre id="report">Ready for a user gesture.</pre>
+    <script type="module">
+      import { AudioEngine } from "../src/audio.js";
+      import { defaults } from "../src/storage.js";
+      const settings = { ...defaults, music: 0 },
+        audio = new AudioEngine(settings);
+      let plays = 0;
+      function report(label) {
+        document.querySelector("#report").textContent = JSON.stringify(
+          {
+            label,
+            plays,
+            context: audio.ctx?.state,
+            weatherVolume: settings.weatherVolume,
+            decodedRainVariants: [...audio.buffers.keys()].filter((k) =>
+              k.startsWith("weather.rain."),
+            ),
+            failures: audio.failures,
+            recent: audio.recentSounds?.slice(-2),
+            activeEffects: [...audio.effects].map((e) => ({
+              name: e.name,
+              gain: Number(e.gain.gain.value.toFixed(4)),
+            })),
+          },
+          null,
+          2,
+        );
+      }
+      document.querySelector("#play").onclick = async () => {
+        audio.init();
+        await audio.ready;
+        audio.play("weather.rain", 0.2, 1);
+        audio.play("step.grass", 0.15, 1);
+        plays++;
+        report("Original audio played");
+      };
+      document.querySelector("#weather").oninput = (event) => {
+        settings.weatherVolume = Number(event.target.value);
+        audio.update(false);
+        report("Active channel gains updated");
+      };
+    </script>
+  </body>
+</html>

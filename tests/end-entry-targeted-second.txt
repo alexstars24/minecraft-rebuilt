@@ -1,0 +1,38 @@
+✔ strongholds have 128 deterministic ring positions, a connected portal leaf and varied room roles (1.95125ms)
+✔ generated strongholds match across chunk order and preserve looted chests, eyes and broken spawners (741.333042ms)
+✖ generated room floors can be walked and jumped from the entrance to every chest and portal stairs (276.712417ms)
+✔ twelve inward-facing filled frames activate a 3x3 portal across a negative chunk boundary (8.924708ms)
+✔ frame interactions do not consume a second eye or throw it; frames have the original raised base and eye shape (0.868125ms)
+✔ eyes point twelve blocks toward the staircase, descend nearby, preserve flight across saves and drop or shatter after four seconds (1.426875ms)
+✔ pearl sweeps into walls, teleports with five damage and no stale falling velocity, and retains cooldown and motion through saves (1.338958ms)
+✔ arrival regenerates a safe 5x5 platform and clears three layers while dimension records retain inventory-independent edits (4.726916ms)
+✔ End portal contact uses the 0.75-height trigger and starts travel instantly without Nether delay (1.55175ms)
+✔ silverfish spawners activate in Overworld and miniature models do not count toward mob caps (4.003917ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1132.166084
+
+✖ failing tests:
+
+test at tests/end-entry.test.mjs:53:1
+✖ generated room floors can be walked and jumped from the entrance to every chest and portal stairs (276.712417ms)
+  AssertionError [ERR_ASSERTION]: unreachable chest end-entry-audit -1061,-3,955
+      at TestContext.<anonymous> (file:///Users/alexchen/Desktop/minecraft-rebuilt/tests/end-entry.test.mjs:67:41)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

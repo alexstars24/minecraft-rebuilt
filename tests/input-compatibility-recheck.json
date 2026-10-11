@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-10-10T20:42:51.418Z",
+  "browser": "Codex in-app browser",
+  "gameCodePresent": false,
+  "report": "Ready: pointer lock API=function, fullscreen API=function\nrequest: focused=true, visible=visible, activation=true, fullscreen=false, raw=false\nUnknownError: If you see this error we have a bug. Please report this bug to chromium.\npointerlockerror\nrequest: focused=true, visible=visible, activation=true, fullscreen=false, raw=true\nUnknownError: If you see this error we have a bug. Please report this bug to chromium.\npointerlockerror\nrequest: focused=true, visible=visible, activation=false, fullscreen=true, raw=false\nUnknownError: If you see this error we have a bug. Please report this bug to chromium.\npointerlockerror\nrequest: focused=true, visible=visible, activation=false, fullscreen=true, raw=false\nUnknownError: If you see this error we have a bug. Please report this bug to chromium.\npointerlockerror\nmousedown: button=0, buttons=1, movement=0,0\nmouseup: button=0, buttons=0, movement=0,0\nrequest: focused=true, visible=visible, activation=true, fullscreen=true, raw=false\nUnknownError: If you see this error we have a bug. Please report this bug to chromium.\npointerlockerror",
+  "mouseCaptureWorking": false,
+  "scope": "This installation and current native test session; ordinary, raw, and a fresh canvas click while fullscreen."
+}

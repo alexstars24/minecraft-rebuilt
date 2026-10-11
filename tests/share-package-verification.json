@@ -1,0 +1,10 @@
+{
+  "archive_bytes": 123596279,
+  "files": 4336,
+  "zip_integrity": true,
+  "manifest_hashes": true,
+  "original_assets_preserved": true,
+  "current_source_matches": true,
+  "mac_launcher_executable": true,
+  "development_tests_excluded": true
+}

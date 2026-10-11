@@ -1,0 +1,400 @@
+{
+  "date": "2026-10-11",
+  "browser": "Codex in-app browser",
+  "origin": "http://127.0.0.1:4173",
+  "world": "In-app bug audit",
+  "method": "Native keyboard/mouse input and DOM observations. The fixture imports the production UI and uses ephemeral hotbar storage. Actual-game persistence uses the isolated audit profile.",
+  "engineTests": {
+    "passed": 106,
+    "failed": 0
+  },
+  "preCorrectionSearchFailure": "Opening the retained Search tab with E inserted an extra e as the browser default key action; preventDefault now stops it while E typed inside the focused field remains text.",
+  "findings": [
+    {
+      "check": "Catalog F clones full stack and preserves cursor",
+      "report": "Scenario: creative; screen: inventory; cursor: 7x1\nInventory: empty\nOffhand: 7x64; armor: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nmousedown catalog:0: button=0, buttons=1, at=270,266\nmouseup catalog:0: button=0, buttons=0, at=270,266",
+      "id": 0,
+      "status": "verified"
+    },
+    {
+      "check": "The ctrl+q spelling delivered an unmodified Q; Control_L+q later delivered ctrl=true and dropped 64",
+      "report": "Scenario: creative; screen: inventory; cursor: 7x1\nInventory: empty\nOffhand: 7x64; armor: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: 7x1, 7x1\nmousedown catalog:0: button=0, buttons=1, at=270,266\nmouseup catalog:0: button=0, buttons=0, at=270,266",
+      "id": 1,
+      "status": "input-delivery-diagnostic"
+    },
+    {
+      "check": "F and number keys preserve tool durability while a different item remains carried",
+      "report": "Scenario: creative; screen: inventory; cursor: 7x1\nInventory: 4:iron_pickaxex1 (durability 250)\nOffhand: iron_pickaxex1 (durability 250); armor: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: 7x1, 7x1\nmousedown catalog:0: button=0, buttons=1, at=270,266\nmouseup catalog:0: button=0, buttons=0, at=270,266\nmousedown catalog:0: button=1, buttons=4, at=270,266\nmouseup catalog:0: button=1, buttons=0, at=270,266",
+      "id": 2,
+      "status": "verified"
+    },
+    {
+      "check": "Native Control_L Q event and count",
+      "report": "Scenario: creative; screen: inventory; cursor: 7x1\nInventory: empty\nOffhand: empty; armor: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: 7x64\nmousedown catalog:0: button=0, buttons=1, at=270,266\nmouseup catalog:0: button=0, buttons=0, at=270,266\nkeydown ControlLeft: ctrl=true, meta=false, shift=false\nkeydown KeyQ: ctrl=true, meta=false, shift=false",
+      "id": 3,
+      "status": "verified"
+    },
+    {
+      "check": "Initial 13 tab buttons render; labels and category contents are verified by the final tab audit",
+      "titles": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "id": 4,
+      "status": "verified"
+    },
+    {
+      "check": "Native scrollbar drag reaches final row",
+      "scroll": "16",
+      "max": "16",
+      "items": [
+        "Apple",
+        "Melon Slice",
+        "Carrot",
+        "Potato",
+        "Baked Potato",
+        "Poisonous Potato",
+        "Beetroot",
+        "Raw Beef",
+        "Steak",
+        "Raw Porkchop",
+        "Cooked Porkchop",
+        "Raw Mutton",
+        "Cooked Mutton",
+        "Raw Chicken",
+        "Cooked Chicken",
+        "Rotten Flesh",
+        "Bread",
+        "Beetroot Soup",
+        "Coal",
+        "Charcoal",
+        "Raw Iron",
+        "Raw Copper",
+        "Raw Gold",
+        "Emerald",
+        "Lapis Lazuli",
+        "Diamond",
+        "Iron Ingot",
+        "Copper Ingot",
+        "Gold Ingot",
+        "Stick",
+        "Flint",
+        "Wheat",
+        "Bone",
+        "String",
+        "Feather",
+        "Gunpowder",
+        "Leather",
+        "Clay Ball",
+        "Brick",
+        "Paper",
+        "Sugar",
+        "Bowl"
+      ],
+      "id": 5,
+      "status": "verified"
+    },
+    {
+      "check": "Native mouse wheel scrolls integral rows",
+      "row": "15",
+      "id": 6,
+      "status": "verified"
+    },
+    {
+      "check": "Fresh native middle clone and F/5 tool shortcuts",
+      "report": "Scenario: creative; screen: inventory; cursor: iron_pickaxex1 (durability 250)\nInventory: 4:iron_pickaxex1 (durability 250)\nOffhand: iron_pickaxex1 (durability 250); armor: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nmousedown IMG: button=0, buttons=1, at=602,190\nmouseup IMG: button=0, buttons=0, at=602,190\nmousedown catalog:0: button=1, buttons=4, at=272,266\nmouseup catalog:0: button=1, buttons=0, at=272,266\nkeydown KeyF: ctrl=false, meta=false, shift=false\nkeydown Digit5: ctrl=false, meta=false, shift=false",
+      "id": 7,
+      "status": "verified"
+    },
+    {
+      "check": "Changing tabs preserves cursor, tool and offhand",
+      "report": "Scenario: creative; screen: inventory; cursor: iron_pickaxex1 (durability 250)\nInventory: 4:iron_pickaxex1 (durability 250)\nOffhand: iron_pickaxex1 (durability 250); armor: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nmousedown IMG: button=0, buttons=1, at=602,190\nmouseup IMG: button=0, buttons=0, at=602,190\nmousedown catalog:0: button=1, buttons=4, at=272,266\nmouseup catalog:0: button=1, buttons=0, at=272,266\nkeydown KeyF: ctrl=false, meta=false, shift=false\nkeydown Digit5: ctrl=false, meta=false, shift=false\nmousedown IMG: button=0, buttons=1, at=602,508\nmouseup IMG: button=0, buttons=0, at=602,508",
+      "id": 8,
+      "status": "verified"
+    },
+    {
+      "check": "Native C+1 hotbar save after inventory closes",
+      "report": "Scenario: creative; screen: playing; cursor: empty\nInventory: 4:iron_pickaxex1 (durability 250)\nOffhand: iron_pickaxex1 (durability 250); armor: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nkeydown KeyF: ctrl=false, meta=false, shift=false\nkeydown Digit5: ctrl=false, meta=false, shift=false\nmousedown IMG: button=0, buttons=1, at=602,508\nmouseup IMG: button=0, buttons=0, at=602,508\nmousedown BUTTON: button=0, buttons=1, at=600,452\nmouseup BUTTON: button=0, buttons=0, at=600,452\nkeydown KeyE: ctrl=false, meta=false, shift=false\nkeydown KeyC: ctrl=false, meta=false, shift=false\nkeydown Digit1: ctrl=false, meta=false, shift=false",
+      "id": 9,
+      "status": "verified"
+    },
+    {
+      "check": "Saved hotbar grid retains cloned tool and instruction papers",
+      "items": [
+        "Iron Pickaxe",
+        "Paper",
+        "Paper",
+        "Paper",
+        "Paper"
+      ],
+      "id": 10,
+      "status": "verified"
+    },
+    {
+      "check": "Instruction paper cannot be cloned or swapped",
+      "report": "Scenario: creative; screen: inventory; cursor: empty\nInventory: 4:iron_pickaxex1 (durability 250)\nOffhand: iron_pickaxex1 (durability 250); armor: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nkeydown KeyC: ctrl=false, meta=false, shift=false\nkeydown Digit1: ctrl=false, meta=false, shift=false\nkeydown KeyE: ctrl=false, meta=false, shift=false\nmousedown IMG: button=0, buttons=1, at=544,190\nmouseup IMG: button=0, buttons=0, at=544,190\nmousedown catalog:10: button=0, buttons=1, at=308,302\nmouseup catalog:10: button=0, buttons=0, at=308,302\nkeydown KeyF: ctrl=false, meta=false, shift=false\nkeydown Digit5: ctrl=false, meta=false, shift=false",
+      "id": 11,
+      "status": "verified"
+    },
+    {
+      "check": "Shift destroy clears inventory and offhand",
+      "report": "Scenario: creative; screen: inventory; cursor: empty\nInventory: empty\nOffhand: empty; armor: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nmouseup IMG: button=0, buttons=0, at=544,190\nmousedown catalog:10: button=0, buttons=1, at=308,302\nmouseup catalog:10: button=0, buttons=0, at=308,302\nkeydown KeyF: ctrl=false, meta=false, shift=false\nkeydown Digit5: ctrl=false, meta=false, shift=false\nmousedown IMG: button=0, buttons=1, at=602,508\nmouseup IMG: button=0, buttons=0, at=602,508\nmousedown BUTTON: button=0, buttons=1, at=600,452\nmouseup BUTTON: button=0, buttons=0, at=600,452",
+      "id": 12,
+      "status": "verified"
+    },
+    {
+      "check": "Native X+1 restores saved row after clearing items",
+      "report": "Scenario: creative; screen: playing; cursor: empty\nInventory: 4:iron_pickaxex1 (durability 250)\nOffhand: empty; armor: empty\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nkeydown KeyF: ctrl=false, meta=false, shift=false\nkeydown Digit5: ctrl=false, meta=false, shift=false\nmousedown IMG: button=0, buttons=1, at=602,508\nmouseup IMG: button=0, buttons=0, at=602,508\nmousedown BUTTON: button=0, buttons=1, at=600,452\nmouseup BUTTON: button=0, buttons=0, at=600,452\nkeydown KeyE: ctrl=false, meta=false, shift=false\nkeydown KeyX: ctrl=false, meta=false, shift=false\nkeydown Digit1: ctrl=false, meta=false, shift=false",
+      "id": 13,
+      "status": "verified"
+    },
+    {
+      "check": "Native helmet equip uses Creative Survival slot and durability",
+      "report": "Scenario: creative; screen: inventory; cursor: empty\nInventory: 4:iron_pickaxex1 (durability 250)\nOffhand: empty; armor: 0:iron_helmetx1 (durability 165)\nGrid: empty; container: empty\nDrag: none; redraws while dragging: 0; drops: none\nkeydown KeyE: ctrl=false, meta=false, shift=false\nmousedown IMG: button=0, buttons=1, at=602,190\nmouseup IMG: button=0, buttons=0, at=602,190\nmousedown catalog:0: button=0, buttons=1, at=229,308\nmouseup catalog:0: button=0, buttons=0, at=229,308\nmousedown IMG: button=0, buttons=1, at=394,429\nmouseup IMG: button=0, buttons=0, at=394,429\nmousedown armor:0: button=0, buttons=1, at=274,296\nmouseup armor:0: button=0, buttons=0, at=274,296",
+      "id": 14,
+      "status": "verified"
+    },
+    {
+      "check": "Actual game tool cloning and no full-durability bars",
+      "damageBars": 0,
+      "hotbar": "Iron Pickaxe",
+      "id": 15,
+      "status": "verified"
+    },
+    {
+      "check": "Actual game selects 64 planks into hotbar",
+      "count": "64",
+      "damageBars": 0,
+      "id": 16,
+      "status": "verified"
+    },
+    {
+      "check": "Hotbar save succeeded but a capture retry replaced its confirmation; saved contents were checked separately",
+      "toast": "Click the game window to capture the mouse.",
+      "id": 17,
+      "status": "pre-correction-feedback-failure"
+    },
+    {
+      "check": "Shift click deletes only Creative catalog hotbar slots",
+      "hotbarItems": 0,
+      "id": 18,
+      "status": "verified"
+    },
+    {
+      "check": "Actual saved hotbar row after C+2",
+      "items": [
+        "Paper",
+        "Iron Pickaxe",
+        "Oak Planks",
+        "Paper",
+        "Paper",
+        "Paper"
+      ],
+      "counts": [
+        "64"
+      ],
+      "id": 19,
+      "status": "verified"
+    },
+    {
+      "check": "Actual game X+2 restores a saved tool and stack",
+      "hotbarImages": [
+        "Iron Pickaxe",
+        "Oak Planks"
+      ],
+      "counts": [
+        "64"
+      ],
+      "id": 20,
+      "status": "verified"
+    },
+    {
+      "check": "Full page reload preserves saved row and current hotbar",
+      "savedImages": [
+        "Paper",
+        "Iron Pickaxe",
+        "Oak Planks",
+        "Paper",
+        "Paper",
+        "Paper"
+      ],
+      "savedCounts": [
+        "64"
+      ],
+      "hotbarImages": [
+        "Iron Pickaxe",
+        "Oak Planks"
+      ],
+      "id": 21,
+      "status": "verified"
+    },
+    {
+      "check": "E close/reopen preserves search text without adding e",
+      "value": "minecraft:oak_planks",
+      "id": 22,
+      "status": "verified"
+    },
+    {
+      "check": "Repeated E close/reopen preserves search text",
+      "value": "minecraft:oak_planks",
+      "id": 23,
+      "status": "verified"
+    },
+    {
+      "check": "Typing e in focused search remains text input",
+      "value": "minecraft:oak_plankse",
+      "id": 24,
+      "status": "verified"
+    },
+    {
+      "check": "Saved-hotbar confirmation survives keyboard input without unnecessary capture retries",
+      "toast": "Saved hotbar 2. Press X+2 to load it.",
+      "id": 25,
+      "status": "verified"
+    },
+    {
+      "check": "Actual Creative tab layout and original scrollbar in daylight",
+      "tabs": [
+        "Building Blocks",
+        "Colored Blocks",
+        "Natural Blocks",
+        "Functional Blocks",
+        "Redstone Blocks",
+        "Saved Hotbars",
+        "Search Items",
+        "Tools & Utilities",
+        "Combat",
+        "Food & Drinks",
+        "Ingredients",
+        "Spawn Eggs",
+        "Survival Inventory"
+      ],
+      "id": 26,
+      "status": "verified"
+    },
+    {
+      "check": "All 13 category tab transitions in the actual game",
+      "tabs": [
+        {
+          "name": "Building Blocks",
+          "selected": "true",
+          "catalogIcons": 31,
+          "title": "Building Blocks"
+        },
+        {
+          "name": "Colored Blocks",
+          "selected": "true",
+          "catalogIcons": 4,
+          "title": "Colored Blocks"
+        },
+        {
+          "name": "Natural Blocks",
+          "selected": "true",
+          "catalogIcons": 45,
+          "title": "Natural Blocks"
+        },
+        {
+          "name": "Functional Blocks",
+          "selected": "true",
+          "catalogIcons": 8,
+          "title": "Functional Blocks"
+        },
+        {
+          "name": "Redstone Blocks",
+          "selected": "true",
+          "catalogIcons": 5,
+          "title": "Redstone Blocks"
+        },
+        {
+          "name": "Saved Hotbars",
+          "selected": "true",
+          "catalogIcons": 6,
+          "title": "Saved Hotbars"
+        },
+        {
+          "name": "Search Items",
+          "selected": "true",
+          "catalogIcons": 45,
+          "title": "Search Items"
+        },
+        {
+          "name": "Tools & Utilities",
+          "selected": "true",
+          "catalogIcons": 30,
+          "title": "Tools & Utilities"
+        },
+        {
+          "name": "Combat",
+          "selected": "true",
+          "catalogIcons": 36,
+          "title": "Combat"
+        },
+        {
+          "name": "Food & Drinks",
+          "selected": "true",
+          "catalogIcons": 18,
+          "title": "Food & Drinks"
+        },
+        {
+          "name": "Ingredients",
+          "selected": "true",
+          "catalogIcons": 26,
+          "title": "Ingredients"
+        },
+        {
+          "name": "Spawn Eggs",
+          "selected": "true",
+          "catalogIcons": 0,
+          "title": "Spawn Eggs"
+        },
+        {
+          "name": "Survival Inventory",
+          "selected": "true",
+          "armorSlots": 4,
+          "offhandSlots": 1,
+          "destroy": true
+        }
+      ],
+      "id": 27,
+      "status": "verified"
+    }
+  ],
+  "sourceSha256": {
+    "src/creative.js": "45bd6d161b39f3f8a06835bcc3fcfbbcc8980e0fa30be269899fc5e221cb69e3",
+    "src/ui.js": "07b98ef2242233a9ef9304a136db45fafedf4763c6884f98e9927834c0e18f7e",
+    "src/main.js": "67e451112fb830ee4f78ce7ff143ea706c97d269a9a22d5fda17b31180c3adac",
+    "src/inventory.js": "783be55d89f6f671f58ce39085117158c972b6843c14d96480ba7d8e50aeb23b",
+    "src/style.css": "f9fc3265786d768ec667646da8f9c41fd7f2038f761dd5da6afc4a713b4b9f1f",
+    "tests/creative.test.mjs": "aef119b94bcfcd177c09bae4280b946a4856ef8533a5730efb951efa95edba8d",
+    "tests/inventory.test.mjs": "722586988faaeb1868ca5be5cee783c42a5b44b9162592e83ff597ee5974faf7",
+    "tests/inventory-fixture.html": "edefabd11b63c57da6b599df07123b001cb1b603440d94fde1f708d36cd0c430",
+    "scripts/assets.py": "2a1c879c8b3f9b8a5557afdcd42a72a3227f46c0a6388baa3f81c1a80b0dd3c6"
+  },
+  "screenshot": "tests/creative-in-app.jpg",
+  "notVerified": [
+    "Captured movement/free look/mining/combat in this in-app browser",
+    "Native right-button and Creative middle-button held drag distribution"
+  ],
+  "incomplete": [
+    "Spawn-egg items and their behavior",
+    "Operator Utilities and its blocks",
+    "Full Minecraft catalog, search tags, item components and version-specific comparisons"
+  ],
+  "references": [
+    "https://feedback.minecraft.net/hc/en-us/articles/9994475500301-Minecraft-Java-Edition-Snapshot-22w42a",
+    "https://wiki.ronlab.site/content/minecraftwiki_en_all_maxi_2025-11/Creative",
+    "https://wiki.ronlab.site/content/minecraftwiki_en_all_maxi_2025-11/Saved_Hotbars"
+  ],
+  "sourcePolicy": "Gameplay and interface descriptions only. No Minecraft implementation or recreation code was obtained or adapted."
+}

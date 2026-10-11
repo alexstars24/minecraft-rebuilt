@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Input compatibility check</title>
+    <style>
+      body {
+        font:
+          16px Helvetica,
+          sans-serif;
+        background: #202020;
+        color: #eee;
+        margin: 24px;
+      }
+      button {
+        font: inherit;
+        margin: 0 8px 12px 0;
+        padding: 8px;
+      }
+      canvas {
+        display: block;
+        border: 1px solid #777;
+        background: #383838;
+        width: 480px;
+        height: 180px;
+      }
+      pre {
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Input compatibility check</h1>
+    <p>This isolated test uses the browser's native mouse-capture API.</p>
+    <button id="ordinary">Capture mouse</button>
+    <button id="raw">Capture with raw input</button>
+    <button id="fullscreen">Fullscreen and capture</button>
+    <button id="release">Release mouse</button>
+    <canvas
+      id="target"
+      width="480"
+      height="180"
+      tabindex="0"
+      aria-label="Mouse test area"
+    ></canvas>
+    <pre id="report" aria-live="polite"></pre>
+    <script type="module">
+      const target = document.querySelector("#target"),
+        report = document.querySelector("#report");
+      const events = [];
+      const log = (message) => {
+        events.push(message);
+        report.textContent = events.slice(-24).join("\n");
+      };
+      const capture = async (options) => {
+        log(
+          `request: focused=${document.hasFocus()}, visible=${document.visibilityState}, activation=${navigator.userActivation?.isActive}, fullscreen=${!!document.fullscreenElement}, raw=${!!options?.unadjustedMovement}`,
+        );
+        try {
+          await target.requestPointerLock(options);
+          log(`resolved: captured=${document.pointerLockElement === target}`);
+        } catch (error) {
+          log(`${error.name}: ${error.message}`);
+        }
+      };
+      document.querySelector("#ordinary").onclick = () => capture();
+      document.querySelector("#raw").onclick = () =>
+        capture({ unadjustedMovement: true });
+      document.querySelector("#fullscreen").onclick = async () => {
+        try {
+          await target.requestFullscreen();
+          await capture();
+        } catch (error) {
+          log(`fullscreen ${error.name}: ${error.message}`);
+        }
+      };
+      document.querySelector("#release").onclick = () =>
+        document.exitPointerLock();
+      target.onclick = () => capture();
+      document.addEventListener("pointerlockchange", () =>
+        log(
+          `pointerlockchange: captured=${document.pointerLockElement === target}`,
+        ),
+      );
+      document.addEventListener("pointerlockerror", () =>
+        log("pointerlockerror"),
+      );
+      for (const type of ["mousedown", "mouseup", "mousemove"])
+        target.addEventListener(type, (event) => {
+          if (
+            type !== "mousemove" ||
+            event.buttons ||
+            document.pointerLockElement
+          )
+            log(
+              `${type}: button=${event.button}, buttons=${event.buttons}, movement=${event.movementX},${event.movementY}`,
+            );
+        });
+      log(
+        `Ready: pointer lock API=${typeof target.requestPointerLock}, fullscreen API=${typeof target.requestFullscreen}`,
+      );
+    </script>
+  </body>
+</html>

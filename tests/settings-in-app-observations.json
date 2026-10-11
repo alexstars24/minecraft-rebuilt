@@ -1,0 +1,85 @@
+{
+  "records": [
+    {
+      "label": "Forward rebound to Up",
+      "screen": "Key BindsMovementMove ForwardUpResetStrafe LeftAResetMove BackwardSResetStrafe RightDResetJumpSpaceResetSneakLeft ShiftResetSprintLeft ControlResetGameplayAttack / DestroyLeft ButtonResetUse Item / Place BlockRight ButtonResetPick BlockMiddle ButtonResetOpen InventoryEResetDrop Selected ItemQResetSwap Item With OffhandFResetSave Hotbar ActivatorCResetLoad Hotbar ActivatorXResetMiscellaneousToggle PerspectiveF5ResetOpen ChatTResetOpen Command/ResetInventoryHotbar Slot 11ResetHotbar Slot 22ResetHotbar Slot 33ResetHotbar Slot 44ResetHotbar Slot 55ResetHotbar Slot 66ResetHotbar Slot 77ResetHotbar Slot 88ResetHotbar Slot 99ResetReset KeysDone"
+    },
+    {
+      "label": "Inventory rebind first attempt did not change E",
+      "screen": "Key BindsMovementMove ForwardUpResetStrafe LeftAResetMove BackwardSResetStrafe RightDResetJumpSpaceResetSneakLeft ShiftResetSprintLeft ControlResetGameplayAttack / DestroyLeft ButtonResetUse Item / Place BlockRight ButtonResetPick BlockMiddle ButtonResetOpen InventoryEResetDrop Selected ItemQResetSwap Item With OffhandFResetSave Hotbar ActivatorCResetLoad Hotbar ActivatorXResetMiscellaneousToggle PerspectiveF5ResetOpen ChatTResetOpen Command/ResetInventoryHotbar Slot 11ResetHotbar Slot 22ResetHotbar Slot 33ResetHotbar Slot 44ResetHotbar Slot 55ResetHotbar Slot 66ResetHotbar Slot 77ResetHotbar Slot 88ResetHotbar Slot 99ResetReset KeysDone"
+    },
+    {
+      "label": "Inventory binding native R result",
+      "screen": "Key BindsMovementMove ForwardUpResetStrafe LeftAResetMove BackwardSResetStrafe RightDResetJumpSpaceResetSneakLeft ShiftResetSprintLeft ControlResetGameplayAttack / DestroyLeft ButtonResetUse Item / Place BlockRight ButtonResetPick BlockMiddle ButtonResetOpen InventoryRResetDrop Selected ItemQResetSwap Item With OffhandFResetSave Hotbar ActivatorCResetLoad Hotbar ActivatorXResetMiscellaneousToggle PerspectiveF5ResetOpen ChatTResetOpen Command/ResetInventoryHotbar Slot 11ResetHotbar Slot 22ResetHotbar Slot 33ResetHotbar Slot 44ResetHotbar Slot 55ResetHotbar Slot 66ResetHotbar Slot 77ResetHotbar Slot 88ResetHotbar Slot 99ResetReset KeysDone"
+    },
+    {
+      "label": "Reloaded world opens inventory with R",
+      "screen": "64Building Blocks"
+    },
+    {
+      "label": "Old E binding is inactive",
+      "screen": ""
+    },
+    {
+      "label": "R opens inventory cycle 1",
+      "screen": "64Building Blocks"
+    },
+    {
+      "label": "Inventory closes cycle 1",
+      "screen": ""
+    },
+    {
+      "label": "R opens inventory cycle 2",
+      "screen": "64Building Blocks"
+    },
+    {
+      "label": "Inventory closes cycle 2",
+      "screen": ""
+    },
+    {
+      "label": "R opens inventory cycle 3",
+      "screen": "64Building Blocks"
+    },
+    {
+      "label": "Inventory closes cycle 3",
+      "screen": ""
+    },
+    {
+      "label": "Video changes: 30 fps, 80% brightness, smooth lighting off",
+      "screen": "Video SettingsRender Distance: 8 chunksMax Framerate: 30Brightness: 80%Smooth Lighting: OFFGUI Scale: 3View Bobbing: ONClouds: ONParticles: AllEntity Shadows: ONFullscreen: OFFResolution: 1.5Done"
+    },
+    {
+      "label": "Particle levels reach Minimal",
+      "screen": "Video SettingsRender Distance: 8 chunksMax Framerate: 30Brightness: 80%Smooth Lighting: OFFGUI Scale: 3View Bobbing: ONClouds: ONParticles: MinimalEntity Shadows: ONFullscreen: OFFResolution: 1.5Done"
+    },
+    {
+      "label": "UI volume and subtitles enabled",
+      "screen": "Music & Sound OptionsMaster Volume: 70%Music: 25%Blocks: 100%Hostile Creatures: 100%Friendly Creatures: 100%Players: 100%UI: 20%Show Subtitles: ONDone"
+    },
+    {
+      "label": "Accessibility toggles both movement modes",
+      "screen": "Accessibility SettingsShow Subtitles: ONFOV Effects: 100%Sneak: ToggleSprint: ToggleDone"
+    },
+    {
+      "label": "Actual game support removal clears snow",
+      "screen": ""
+    },
+    {
+      "label": "Video settings persist after reload",
+      "screen": "Video SettingsRender Distance: 8 chunksMax Framerate: 30Brightness: 80%Smooth Lighting: OFFGUI Scale: 3View Bobbing: ONClouds: ONParticles: MinimalEntity Shadows: ONFullscreen: OFFResolution: 1.5Done"
+    },
+    {
+      "label": "Movement toggle modes persist after reload",
+      "screen": "ControlsMouse Settings...Key Binds...Sneak: ToggleSprint: ToggleDone"
+    },
+    {
+      "label": "Duplicate movement bindings flagged",
+      "screen": "Key BindsMovementMove ForwardAResetStrafe LeftAResetMove BackwardSResetStrafe RightDResetJumpSpaceResetSneakLeft ShiftResetSprintLeft ControlResetGameplayAttack / DestroyLeft ButtonResetUse Item / Place BlockRight ButtonResetPick BlockMiddle ButtonResetOpen InventoryRResetDrop Selected ItemQResetSwap Item With OffhandFResetSave Hotbar ActivatorCResetLoad Hotbar ActivatorXResetMiscellaneousToggle PerspectiveF5ResetOpen ChatTResetOpen Command/ResetInventoryHotbar Slot 11ResetHotbar Slot 22ResetHotbar Slot 33ResetHotbar Slot 44ResetHotbar Slot 55ResetHotbar Slot 66ResetHotbar Slot 77ResetHotbar Slot 88ResetHotbar Slot 99ResetReset KeysDone"
+    },
+    {
+      "label": "Reset keys restores defaults including E",
+      "screen": "Key BindsMovementMove ForwardWResetStrafe LeftAResetMove BackwardSResetStrafe RightDResetJumpSpaceResetSneakLeft ShiftResetSprintLeft ControlResetGameplayAttack / DestroyLeft ButtonResetUse Item / Place BlockRight ButtonResetPick BlockMiddle ButtonResetOpen InventoryEResetDrop Selected ItemQResetSwap Item With OffhandFResetSave Hotbar ActivatorCResetLoad Hotbar ActivatorXResetMiscellaneousToggle PerspectiveF5ResetOpen ChatTResetOpen Command/ResetInventoryHotbar Slot 11ResetHotbar Slot 22ResetHotbar Slot 33ResetHotbar Slot 44ResetHotbar Slot 55ResetHotbar Slot 66ResetHotbar Slot 77ResetHotbar Slot 88ResetHotbar Slot 99ResetReset KeysDone"
+    }
+  ],
+  "errors": []
+}

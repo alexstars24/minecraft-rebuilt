@@ -1,0 +1,1762 @@
+{
+  "click": {
+    "path": "random/click.ogg",
+    "hash": "3455ca942556c7d5eac7dd5e458e7fb3bad564c9"
+  },
+  "pop": {
+    "path": "random/pop.ogg",
+    "hash": "d6ae1c04d0a7376a33d1df12e1b8057cfbab6bc2"
+  },
+  "hurt": {
+    "path": "damage/hit1.ogg",
+    "hash": "c43077ac1f9ceda7e9e1c152f839baf207833aa8"
+  },
+  "eat": {
+    "path": "random/eat1.ogg",
+    "hash": "ebf6fcfa3dd26d6f684fd90388221d4ee4a1af1d"
+  },
+  "explode": {
+    "path": "random/explode1.ogg",
+    "hash": "fa85b9e7e54c36c9f9d0249ca739444b5e3bb66c"
+  },
+  "fuse": {
+    "path": "random/fuse.ogg",
+    "hash": "b9a550ba1e028c027557572aeb928b760864efe4"
+  },
+  "bow.shoot": {
+    "path": "random/bow.ogg",
+    "hash": "4a6c47aa4f8c2cfe3237b250ed19b8714d611fd2"
+  },
+  "bow.hit": {
+    "path": "random/bowhit1.ogg",
+    "hash": "8648a8dcbe82c047b60d74783f7b1c9eb5826290"
+  },
+  "music.menu": {
+    "path": "music/menu/beginning_2.ogg",
+    "hash": "fe440be99066e6efcdb809c00d706bc62a500184"
+  },
+  "music.game": {
+    "path": "music/game/minecraft.ogg",
+    "hash": "7f7777e5d5b163c5d64201fd53e5682599548a49"
+  },
+  "music.game2": {
+    "path": "music/game/sweden.ogg",
+    "hash": "be9b14926936c4509f7fe5002cdfbba3b2752d82"
+  },
+  "music.game3": {
+    "path": "music/game/mice_on_venus.ogg",
+    "hash": "06a2f38a094573652977232abcc4f268cf6745ad"
+  },
+  "step.stone": {
+    "path": "step/stone1.ogg",
+    "hash": "ef859078b24917d4a9d12e84c2a63d08bef04d97"
+  },
+  "dig.stone": {
+    "path": "dig/stone1.ogg",
+    "hash": "4ec831592ae2bcbac1b4047a9f9f72a2de5ca834"
+  },
+  "step.stone.1": {
+    "path": "step/stone1.ogg",
+    "hash": "ef859078b24917d4a9d12e84c2a63d08bef04d97"
+  },
+  "hit.stone.1": {
+    "path": "step/stone1.ogg",
+    "hash": "ef859078b24917d4a9d12e84c2a63d08bef04d97"
+  },
+  "dig.stone.1": {
+    "path": "dig/stone1.ogg",
+    "hash": "4ec831592ae2bcbac1b4047a9f9f72a2de5ca834"
+  },
+  "step.stone.2": {
+    "path": "step/stone2.ogg",
+    "hash": "be927139e2936139d4608b8a7645578f95d75dc4"
+  },
+  "hit.stone.2": {
+    "path": "step/stone2.ogg",
+    "hash": "be927139e2936139d4608b8a7645578f95d75dc4"
+  },
+  "dig.stone.2": {
+    "path": "dig/stone2.ogg",
+    "hash": "7afc0a50da1e1f92499c9c45c7ea912808d9a9ea"
+  },
+  "step.stone.3": {
+    "path": "step/stone3.ogg",
+    "hash": "feaf23df11048587e92792a7afbbeb560c4556f7"
+  },
+  "hit.stone.3": {
+    "path": "step/stone3.ogg",
+    "hash": "feaf23df11048587e92792a7afbbeb560c4556f7"
+  },
+  "dig.stone.3": {
+    "path": "dig/stone3.ogg",
+    "hash": "dc61bcd12bea28fc6a3427b62e458c4d1922f3fc"
+  },
+  "step.stone.4": {
+    "path": "step/stone4.ogg",
+    "hash": "0e800e8471613ac1d4e75367c9278879115956af"
+  },
+  "hit.stone.4": {
+    "path": "step/stone4.ogg",
+    "hash": "0e800e8471613ac1d4e75367c9278879115956af"
+  },
+  "dig.stone.4": {
+    "path": "dig/stone4.ogg",
+    "hash": "d8bfc754f9ced2f50521f7bb94503ec456887ddc"
+  },
+  "step.grass": {
+    "path": "step/grass1.ogg",
+    "hash": "6d68d66730c285e0c866c71b0cfcdf065ad96e42"
+  },
+  "dig.grass": {
+    "path": "dig/grass1.ogg",
+    "hash": "f970f8e68b06d60603af52120056ff2eb66ac75d"
+  },
+  "step.grass.1": {
+    "path": "step/grass1.ogg",
+    "hash": "6d68d66730c285e0c866c71b0cfcdf065ad96e42"
+  },
+  "hit.grass.1": {
+    "path": "step/grass1.ogg",
+    "hash": "6d68d66730c285e0c866c71b0cfcdf065ad96e42"
+  },
+  "dig.grass.1": {
+    "path": "dig/grass1.ogg",
+    "hash": "f970f8e68b06d60603af52120056ff2eb66ac75d"
+  },
+  "step.grass.2": {
+    "path": "step/grass2.ogg",
+    "hash": "269587652f4143877ba240bba36fadd3fccbe603"
+  },
+  "hit.grass.2": {
+    "path": "step/grass2.ogg",
+    "hash": "269587652f4143877ba240bba36fadd3fccbe603"
+  },
+  "dig.grass.2": {
+    "path": "dig/grass2.ogg",
+    "hash": "918c409795350a885b1d0a9b6390885f5695fdfa"
+  },
+  "step.grass.3": {
+    "path": "step/grass3.ogg",
+    "hash": "29d3254f2a82d15916991e90a608db68178586a4"
+  },
+  "hit.grass.3": {
+    "path": "step/grass3.ogg",
+    "hash": "29d3254f2a82d15916991e90a608db68178586a4"
+  },
+  "dig.grass.3": {
+    "path": "dig/grass3.ogg",
+    "hash": "b8e34bdc18ed5ddad772a8f5b2017d89dbee6c02"
+  },
+  "step.grass.4": {
+    "path": "step/grass4.ogg",
+    "hash": "938a23d03c5a72deb69bf0abcf2c072063ffe524"
+  },
+  "hit.grass.4": {
+    "path": "step/grass4.ogg",
+    "hash": "938a23d03c5a72deb69bf0abcf2c072063ffe524"
+  },
+  "dig.grass.4": {
+    "path": "dig/grass4.ogg",
+    "hash": "751373e07aae51ea3eaa53b5b38dc293b6b504d9"
+  },
+  "step.wood": {
+    "path": "step/wood1.ogg",
+    "hash": "a120746451672bfebaf36c8dcf8844c13138fa80"
+  },
+  "dig.wood": {
+    "path": "dig/wood1.ogg",
+    "hash": "ef59a7ee4163d8b06fcda67e356ffe717756adda"
+  },
+  "step.wood.1": {
+    "path": "step/wood1.ogg",
+    "hash": "a120746451672bfebaf36c8dcf8844c13138fa80"
+  },
+  "hit.wood.1": {
+    "path": "step/wood1.ogg",
+    "hash": "a120746451672bfebaf36c8dcf8844c13138fa80"
+  },
+  "dig.wood.1": {
+    "path": "dig/wood1.ogg",
+    "hash": "ef59a7ee4163d8b06fcda67e356ffe717756adda"
+  },
+  "step.wood.2": {
+    "path": "step/wood2.ogg",
+    "hash": "57eeddaae9d56b728be998abe56c43222620518c"
+  },
+  "hit.wood.2": {
+    "path": "step/wood2.ogg",
+    "hash": "57eeddaae9d56b728be998abe56c43222620518c"
+  },
+  "dig.wood.2": {
+    "path": "dig/wood2.ogg",
+    "hash": "e6c0a8a18eb9c866042b44595ba9f40e3a691153"
+  },
+  "step.wood.3": {
+    "path": "step/wood3.ogg",
+    "hash": "41488c54c1481440d911510405e7353717e06d5d"
+  },
+  "hit.wood.3": {
+    "path": "step/wood3.ogg",
+    "hash": "41488c54c1481440d911510405e7353717e06d5d"
+  },
+  "dig.wood.3": {
+    "path": "dig/wood3.ogg",
+    "hash": "8e7b1f82f4d68c04e8fdd43fb631079e4e36badc"
+  },
+  "step.wood.4": {
+    "path": "step/wood4.ogg",
+    "hash": "d59466f80baac2b72fc3176709fdf3f370ecf71c"
+  },
+  "hit.wood.4": {
+    "path": "step/wood4.ogg",
+    "hash": "d59466f80baac2b72fc3176709fdf3f370ecf71c"
+  },
+  "dig.wood.4": {
+    "path": "dig/wood4.ogg",
+    "hash": "be74b375d7adfe9470afec83707cda6f35275fa1"
+  },
+  "step.gravel": {
+    "path": "step/gravel1.ogg",
+    "hash": "9941b4190e8543f5d4d3c4550157edea4c8799df"
+  },
+  "dig.gravel": {
+    "path": "dig/gravel1.ogg",
+    "hash": "91f8c3ab78696acc791e139e89dcb38d28f6af7f"
+  },
+  "step.gravel.1": {
+    "path": "step/gravel1.ogg",
+    "hash": "9941b4190e8543f5d4d3c4550157edea4c8799df"
+  },
+  "hit.gravel.1": {
+    "path": "step/gravel1.ogg",
+    "hash": "9941b4190e8543f5d4d3c4550157edea4c8799df"
+  },
+  "dig.gravel.1": {
+    "path": "dig/gravel1.ogg",
+    "hash": "91f8c3ab78696acc791e139e89dcb38d28f6af7f"
+  },
+  "step.gravel.2": {
+    "path": "step/gravel2.ogg",
+    "hash": "bc8e845a483dfeaf1aed57134218c219db747b2b"
+  },
+  "hit.gravel.2": {
+    "path": "step/gravel2.ogg",
+    "hash": "bc8e845a483dfeaf1aed57134218c219db747b2b"
+  },
+  "dig.gravel.2": {
+    "path": "dig/gravel2.ogg",
+    "hash": "40cd627d79a3dbe0dd3a74d51e3b5ece08c27e11"
+  },
+  "step.gravel.3": {
+    "path": "step/gravel3.ogg",
+    "hash": "9653184afd63cd7b2e1a76b32f9348eba486fdda"
+  },
+  "hit.gravel.3": {
+    "path": "step/gravel3.ogg",
+    "hash": "9653184afd63cd7b2e1a76b32f9348eba486fdda"
+  },
+  "dig.gravel.3": {
+    "path": "dig/gravel3.ogg",
+    "hash": "c1a534edf0ab91984231a0009ce65988209fede4"
+  },
+  "step.gravel.4": {
+    "path": "step/gravel4.ogg",
+    "hash": "0c020939060793adc9fe30113325849a8bf77bb2"
+  },
+  "hit.gravel.4": {
+    "path": "step/gravel4.ogg",
+    "hash": "0c020939060793adc9fe30113325849a8bf77bb2"
+  },
+  "dig.gravel.4": {
+    "path": "dig/gravel4.ogg",
+    "hash": "f7fb23c23cf43e478d664e3f2f4305ffb22494b9"
+  },
+  "step.sand": {
+    "path": "step/sand1.ogg",
+    "hash": "6831f2025b403ae7b7db7d535872f74e900167d7"
+  },
+  "dig.sand": {
+    "path": "dig/sand1.ogg",
+    "hash": "fbb8115856475678b59b9c923a17bb3c1c685629"
+  },
+  "step.sand.1": {
+    "path": "step/sand1.ogg",
+    "hash": "6831f2025b403ae7b7db7d535872f74e900167d7"
+  },
+  "hit.sand.1": {
+    "path": "step/sand1.ogg",
+    "hash": "6831f2025b403ae7b7db7d535872f74e900167d7"
+  },
+  "dig.sand.1": {
+    "path": "dig/sand1.ogg",
+    "hash": "fbb8115856475678b59b9c923a17bb3c1c685629"
+  },
+  "step.sand.2": {
+    "path": "step/sand2.ogg",
+    "hash": "2138c6ea8c39713386a3d1e08c612e2840d8bb56"
+  },
+  "hit.sand.2": {
+    "path": "step/sand2.ogg",
+    "hash": "2138c6ea8c39713386a3d1e08c612e2840d8bb56"
+  },
+  "dig.sand.2": {
+    "path": "dig/sand2.ogg",
+    "hash": "faa54c39b08b83ed77c3ea076737778e7f92ead8"
+  },
+  "step.sand.3": {
+    "path": "step/sand3.ogg",
+    "hash": "e7aa24565ec25896722f8756a73a554edaed8175"
+  },
+  "hit.sand.3": {
+    "path": "step/sand3.ogg",
+    "hash": "e7aa24565ec25896722f8756a73a554edaed8175"
+  },
+  "dig.sand.3": {
+    "path": "dig/sand3.ogg",
+    "hash": "7ef725e8974a636a63cfd438c5829dc2bdbba354"
+  },
+  "step.sand.4": {
+    "path": "step/sand4.ogg",
+    "hash": "b1c1cb788fdba32f1326e79ad1deb3e863e544f8"
+  },
+  "hit.sand.4": {
+    "path": "step/sand4.ogg",
+    "hash": "b1c1cb788fdba32f1326e79ad1deb3e863e544f8"
+  },
+  "dig.sand.4": {
+    "path": "dig/sand4.ogg",
+    "hash": "4945ba65b8429e8ecb7e37a1fbcce386931accb7"
+  },
+  "step.snow": {
+    "path": "step/snow1.ogg",
+    "hash": "0ac6bdc2d85025531e84145a64e04b287dabc51a"
+  },
+  "dig.snow": {
+    "path": "dig/snow1.ogg",
+    "hash": "f59e759247f1b73ea74670495d4716f7c0736f6e"
+  },
+  "step.snow.1": {
+    "path": "step/snow1.ogg",
+    "hash": "0ac6bdc2d85025531e84145a64e04b287dabc51a"
+  },
+  "hit.snow.1": {
+    "path": "step/snow1.ogg",
+    "hash": "0ac6bdc2d85025531e84145a64e04b287dabc51a"
+  },
+  "dig.snow.1": {
+    "path": "dig/snow1.ogg",
+    "hash": "f59e759247f1b73ea74670495d4716f7c0736f6e"
+  },
+  "step.snow.2": {
+    "path": "step/snow2.ogg",
+    "hash": "db2cf4f4cbab91745a4f887cfe5f053d8770398c"
+  },
+  "hit.snow.2": {
+    "path": "step/snow2.ogg",
+    "hash": "db2cf4f4cbab91745a4f887cfe5f053d8770398c"
+  },
+  "dig.snow.2": {
+    "path": "dig/snow2.ogg",
+    "hash": "07dea5606e9449e3c9e9cd5d4a6439b9a10d35b5"
+  },
+  "step.snow.3": {
+    "path": "step/snow3.ogg",
+    "hash": "8d931d4ee6b9228390ebefa6a3f41304143d0e45"
+  },
+  "hit.snow.3": {
+    "path": "step/snow3.ogg",
+    "hash": "8d931d4ee6b9228390ebefa6a3f41304143d0e45"
+  },
+  "dig.snow.3": {
+    "path": "dig/snow3.ogg",
+    "hash": "c07e7288103269b18dd00d2d701bf627c6d8127d"
+  },
+  "step.snow.4": {
+    "path": "step/snow4.ogg",
+    "hash": "c40e688556920a67cf8a412b61f3627bcc082586"
+  },
+  "hit.snow.4": {
+    "path": "step/snow4.ogg",
+    "hash": "c40e688556920a67cf8a412b61f3627bcc082586"
+  },
+  "dig.snow.4": {
+    "path": "dig/snow4.ogg",
+    "hash": "14d15c2b2e9310027d3fc9cdfd131b56acca8029"
+  },
+  "step.glass": {
+    "path": "step/stone1.ogg",
+    "hash": "ef859078b24917d4a9d12e84c2a63d08bef04d97"
+  },
+  "dig.glass": {
+    "path": "random/glass1.ogg",
+    "hash": "fa35a51bb74a4a6cf0c48161342db5a8577f13e5"
+  },
+  "step.glass.1": {
+    "path": "step/stone1.ogg",
+    "hash": "ef859078b24917d4a9d12e84c2a63d08bef04d97"
+  },
+  "hit.glass.1": {
+    "path": "step/stone1.ogg",
+    "hash": "ef859078b24917d4a9d12e84c2a63d08bef04d97"
+  },
+  "dig.glass.1": {
+    "path": "random/glass1.ogg",
+    "hash": "fa35a51bb74a4a6cf0c48161342db5a8577f13e5"
+  },
+  "step.glass.2": {
+    "path": "step/stone2.ogg",
+    "hash": "be927139e2936139d4608b8a7645578f95d75dc4"
+  },
+  "hit.glass.2": {
+    "path": "step/stone2.ogg",
+    "hash": "be927139e2936139d4608b8a7645578f95d75dc4"
+  },
+  "dig.glass.2": {
+    "path": "random/glass2.ogg",
+    "hash": "f1b8e424aa0559952b08651d792f96381d2fb132"
+  },
+  "step.glass.3": {
+    "path": "step/stone3.ogg",
+    "hash": "feaf23df11048587e92792a7afbbeb560c4556f7"
+  },
+  "hit.glass.3": {
+    "path": "step/stone3.ogg",
+    "hash": "feaf23df11048587e92792a7afbbeb560c4556f7"
+  },
+  "dig.glass.3": {
+    "path": "random/glass3.ogg",
+    "hash": "3be3cf9a5c8534bf6548ba89c699a3b2abf9e074"
+  },
+  "step.glass.4": {
+    "path": "step/stone4.ogg",
+    "hash": "0e800e8471613ac1d4e75367c9278879115956af"
+  },
+  "hit.glass.4": {
+    "path": "step/stone4.ogg",
+    "hash": "0e800e8471613ac1d4e75367c9278879115956af"
+  },
+  "step.wool": {
+    "path": "step/cloth1.ogg",
+    "hash": "f66cb283d78f7192d14033617cfd1a5f129f08a0"
+  },
+  "dig.wool": {
+    "path": "dig/cloth1.ogg",
+    "hash": "311ef8b58ab266c5a5d903dd758a062532e33f3b"
+  },
+  "step.wool.1": {
+    "path": "step/cloth1.ogg",
+    "hash": "f66cb283d78f7192d14033617cfd1a5f129f08a0"
+  },
+  "hit.wool.1": {
+    "path": "step/cloth1.ogg",
+    "hash": "f66cb283d78f7192d14033617cfd1a5f129f08a0"
+  },
+  "dig.wool.1": {
+    "path": "dig/cloth1.ogg",
+    "hash": "311ef8b58ab266c5a5d903dd758a062532e33f3b"
+  },
+  "step.wool.2": {
+    "path": "step/cloth2.ogg",
+    "hash": "97886d7ba109c2dc48ac0088fb4ab464268a1528"
+  },
+  "hit.wool.2": {
+    "path": "step/cloth2.ogg",
+    "hash": "97886d7ba109c2dc48ac0088fb4ab464268a1528"
+  },
+  "dig.wool.2": {
+    "path": "dig/cloth2.ogg",
+    "hash": "7eb276f23a2f4ef72e77a4876f78b141488b77f3"
+  },
+  "step.wool.3": {
+    "path": "step/cloth3.ogg",
+    "hash": "b4a3ad988379b9e11f55fabe16066cf28f682d90"
+  },
+  "hit.wool.3": {
+    "path": "step/cloth3.ogg",
+    "hash": "b4a3ad988379b9e11f55fabe16066cf28f682d90"
+  },
+  "dig.wool.3": {
+    "path": "dig/cloth3.ogg",
+    "hash": "965177ba822cee3f7cd1c82cf4ee0a956cbf62bd"
+  },
+  "step.wool.4": {
+    "path": "step/cloth4.ogg",
+    "hash": "5108c24b6b55cb2eb5cccdf3f28f82359ea4d7df"
+  },
+  "hit.wool.4": {
+    "path": "step/cloth4.ogg",
+    "hash": "5108c24b6b55cb2eb5cccdf3f28f82359ea4d7df"
+  },
+  "dig.wool.4": {
+    "path": "dig/cloth4.ogg",
+    "hash": "2cc660a4ab39a14a29ecb79265684901cbaf90fe"
+  },
+  "weather.rain.1": {
+    "path": "ambient/weather/rain1.ogg",
+    "hash": "59d8157fa79a96eb6557e4ff440aa7482edbbd52"
+  },
+  "weather.rain.2": {
+    "path": "ambient/weather/rain2.ogg",
+    "hash": "87fe1be2e8238dcf66ed0072cc8115702fe6b108"
+  },
+  "weather.rain.3": {
+    "path": "ambient/weather/rain3.ogg",
+    "hash": "c9d72edd2cd3a9f22ad5c6d900ea82dd4d64a0a5"
+  },
+  "weather.rain.4": {
+    "path": "ambient/weather/rain4.ogg",
+    "hash": "0e5dc591233a89f48c54bc54dfb1b337068e3b46"
+  },
+  "weather.rain.5": {
+    "path": "ambient/weather/rain5.ogg",
+    "hash": "f88c75c9c2d8cee9a9678e6e92f02371ea3d754b"
+  },
+  "weather.rain.6": {
+    "path": "ambient/weather/rain6.ogg",
+    "hash": "7cf945b7f890ae37adc150d5724fef99aed4d4e5"
+  },
+  "weather.rain.7": {
+    "path": "ambient/weather/rain7.ogg",
+    "hash": "e57aa22cc1f10bc8df115ced994e2de081a02237"
+  },
+  "weather.rain.8": {
+    "path": "ambient/weather/rain8.ogg",
+    "hash": "f22fffb4d87e6400999d1b4dd5a392a557ecd971"
+  },
+  "dig.basalt.1": {
+    "path": "block/basalt/break1.ogg",
+    "hash": "94bb6b253b7b185dce169221b3312bfba87f0bf1"
+  },
+  "dig.basalt.2": {
+    "path": "block/basalt/break2.ogg",
+    "hash": "484aa5a6c50f1ddc6cdf57c19a3750b006c92e8f"
+  },
+  "dig.basalt.3": {
+    "path": "block/basalt/break3.ogg",
+    "hash": "32b83f2f9b1c1c5a51a15ea17dedad92cf7aecb1"
+  },
+  "dig.basalt.4": {
+    "path": "block/basalt/break4.ogg",
+    "hash": "7cc80749257e0df1d4ba6497d5ee49f15f0b6513"
+  },
+  "dig.basalt.5": {
+    "path": "block/basalt/break5.ogg",
+    "hash": "3d30cf57e7ea8e8b3e94b7b1b6c21310c03fcf5d"
+  },
+  "step.basalt.1": {
+    "path": "block/basalt/step1.ogg",
+    "hash": "0e93efa70b9b8b2d4edd719b498b9c9c834a3832"
+  },
+  "hit.basalt.1": {
+    "path": "block/basalt/step1.ogg",
+    "hash": "0e93efa70b9b8b2d4edd719b498b9c9c834a3832"
+  },
+  "step.basalt.2": {
+    "path": "block/basalt/step2.ogg",
+    "hash": "8a5ca64c3334328e4eecc4ed405340a217c0c28e"
+  },
+  "hit.basalt.2": {
+    "path": "block/basalt/step2.ogg",
+    "hash": "8a5ca64c3334328e4eecc4ed405340a217c0c28e"
+  },
+  "step.basalt.3": {
+    "path": "block/basalt/step3.ogg",
+    "hash": "372a080abb302cda9618aa8fdb0451badab9b2b9"
+  },
+  "hit.basalt.3": {
+    "path": "block/basalt/step3.ogg",
+    "hash": "372a080abb302cda9618aa8fdb0451badab9b2b9"
+  },
+  "step.basalt.4": {
+    "path": "block/basalt/step4.ogg",
+    "hash": "b1595a8d9aa1455d635ba9e73c1e4f6825ebe073"
+  },
+  "hit.basalt.4": {
+    "path": "block/basalt/step4.ogg",
+    "hash": "b1595a8d9aa1455d635ba9e73c1e4f6825ebe073"
+  },
+  "step.basalt.5": {
+    "path": "block/basalt/step5.ogg",
+    "hash": "bb5cc7a1ce12e97c787161d158c8f3a4232a9020"
+  },
+  "hit.basalt.5": {
+    "path": "block/basalt/step5.ogg",
+    "hash": "bb5cc7a1ce12e97c787161d158c8f3a4232a9020"
+  },
+  "step.basalt.6": {
+    "path": "block/basalt/step6.ogg",
+    "hash": "3ef94652f082954479fb1b26ea42c92d1801bd0e"
+  },
+  "hit.basalt.6": {
+    "path": "block/basalt/step6.ogg",
+    "hash": "3ef94652f082954479fb1b26ea42c92d1801bd0e"
+  },
+  "end_portal.open": {
+    "path": "block/end_portal/endportal.ogg",
+    "hash": "26cd0eda5615a02f1954de91dbf03d30670c031a"
+  },
+  "end_portal.fill.1": {
+    "path": "block/end_portal/eyeplace1.ogg",
+    "hash": "4a005d06d7684a38172f6cc763470e28b511c012"
+  },
+  "end_portal.fill.2": {
+    "path": "block/end_portal/eyeplace2.ogg",
+    "hash": "86e50969063621cfdf9388d207cc20e83195e763"
+  },
+  "end_portal.fill.3": {
+    "path": "block/end_portal/eyeplace3.ogg",
+    "hash": "95a4c1e7dc57e1d8fb1dec2349d7474968ecce30"
+  },
+  "dig.nether_wood.1": {
+    "path": "block/nether_wood/break1.ogg",
+    "hash": "08c7eb4906bb0c2464f137092656336da53759d1"
+  },
+  "dig.nether_wood.2": {
+    "path": "block/nether_wood/break2.ogg",
+    "hash": "3109ae0a1d33b78d564824292222cad6966608a6"
+  },
+  "dig.nether_wood.3": {
+    "path": "block/nether_wood/break3.ogg",
+    "hash": "26b3a3050da842e651ab271fb2522cf248ede82d"
+  },
+  "dig.nether_wood.4": {
+    "path": "block/nether_wood/break4.ogg",
+    "hash": "1e68a44f65699cedc9b0b60f67a67ca1e71e5507"
+  },
+  "step.nether_wood.1": {
+    "path": "block/nether_wood/step1.ogg",
+    "hash": "2b4f4deceec8620529a32804c002807e1ec4341e"
+  },
+  "hit.nether_wood.1": {
+    "path": "block/nether_wood/step1.ogg",
+    "hash": "2b4f4deceec8620529a32804c002807e1ec4341e"
+  },
+  "step.nether_wood.2": {
+    "path": "block/nether_wood/step2.ogg",
+    "hash": "23996bf437578860d46c2b1e12c46ce6554456a5"
+  },
+  "hit.nether_wood.2": {
+    "path": "block/nether_wood/step2.ogg",
+    "hash": "23996bf437578860d46c2b1e12c46ce6554456a5"
+  },
+  "step.nether_wood.3": {
+    "path": "block/nether_wood/step3.ogg",
+    "hash": "01365c7ce1d328129648a910a9413d8d59d7b831"
+  },
+  "hit.nether_wood.3": {
+    "path": "block/nether_wood/step3.ogg",
+    "hash": "01365c7ce1d328129648a910a9413d8d59d7b831"
+  },
+  "step.nether_wood.4": {
+    "path": "block/nether_wood/step4.ogg",
+    "hash": "9792ced2042dc6765b08e47df9ec14ed7422461a"
+  },
+  "hit.nether_wood.4": {
+    "path": "block/nether_wood/step4.ogg",
+    "hash": "9792ced2042dc6765b08e47df9ec14ed7422461a"
+  },
+  "step.nether_wood.5": {
+    "path": "block/nether_wood/step5.ogg",
+    "hash": "9d3e89d6d1e14810523b335ee3eb06685284808b"
+  },
+  "hit.nether_wood.5": {
+    "path": "block/nether_wood/step5.ogg",
+    "hash": "9d3e89d6d1e14810523b335ee3eb06685284808b"
+  },
+  "dig.netherrack.1": {
+    "path": "block/netherrack/break1.ogg",
+    "hash": "79565814c833a9a3161ddbda0ded8a9e015a67b6"
+  },
+  "dig.netherrack.2": {
+    "path": "block/netherrack/break2.ogg",
+    "hash": "324fdeb4e7ff88141d0bfe9b0d4558d59f0daf5c"
+  },
+  "dig.netherrack.3": {
+    "path": "block/netherrack/break3.ogg",
+    "hash": "acaab88f2be1efe9880b5698381432fb57be9c85"
+  },
+  "dig.netherrack.4": {
+    "path": "block/netherrack/break4.ogg",
+    "hash": "d753c2a6d9690523d51eec325ad97eee58b32706"
+  },
+  "dig.netherrack.5": {
+    "path": "block/netherrack/break5.ogg",
+    "hash": "d43c0400858983fd3d6d5cc4243f6a532961ca79"
+  },
+  "dig.netherrack.6": {
+    "path": "block/netherrack/break6.ogg",
+    "hash": "dea7b51e9a3c6f6caa547622cbd7c4c62e1540ca"
+  },
+  "step.netherrack.1": {
+    "path": "block/netherrack/step1.ogg",
+    "hash": "d3c9081f7b79e5402a7060419173d889e59d297d"
+  },
+  "hit.netherrack.1": {
+    "path": "block/netherrack/step1.ogg",
+    "hash": "d3c9081f7b79e5402a7060419173d889e59d297d"
+  },
+  "step.netherrack.2": {
+    "path": "block/netherrack/step2.ogg",
+    "hash": "539444ea45e17cf39db2363068952eee74c0623d"
+  },
+  "hit.netherrack.2": {
+    "path": "block/netherrack/step2.ogg",
+    "hash": "539444ea45e17cf39db2363068952eee74c0623d"
+  },
+  "step.netherrack.3": {
+    "path": "block/netherrack/step3.ogg",
+    "hash": "49d29b0b9c9b39c7c99998f528e7e13923e11260"
+  },
+  "hit.netherrack.3": {
+    "path": "block/netherrack/step3.ogg",
+    "hash": "49d29b0b9c9b39c7c99998f528e7e13923e11260"
+  },
+  "step.netherrack.4": {
+    "path": "block/netherrack/step4.ogg",
+    "hash": "c43c957559b9b464807d5f16009015ff774480cd"
+  },
+  "hit.netherrack.4": {
+    "path": "block/netherrack/step4.ogg",
+    "hash": "c43c957559b9b464807d5f16009015ff774480cd"
+  },
+  "step.netherrack.5": {
+    "path": "block/netherrack/step5.ogg",
+    "hash": "8a65f8b0dbf5509455f2d211c416df9dd4379ada"
+  },
+  "hit.netherrack.5": {
+    "path": "block/netherrack/step5.ogg",
+    "hash": "8a65f8b0dbf5509455f2d211c416df9dd4379ada"
+  },
+  "step.netherrack.6": {
+    "path": "block/netherrack/step6.ogg",
+    "hash": "a09924e4fb66c6c1669d4b8669e55132e38f586b"
+  },
+  "hit.netherrack.6": {
+    "path": "block/netherrack/step6.ogg",
+    "hash": "a09924e4fb66c6c1669d4b8669e55132e38f586b"
+  },
+  "dig.nylium.1": {
+    "path": "block/nylium/break1.ogg",
+    "hash": "62681ba4773e4825769bc16169847b7b160822bb"
+  },
+  "dig.nylium.2": {
+    "path": "block/nylium/break2.ogg",
+    "hash": "e97672693d77c49e36c492be162b5dcba2a35998"
+  },
+  "dig.nylium.3": {
+    "path": "block/nylium/break3.ogg",
+    "hash": "c70e4711a8ea34ab1e6f96382974be21fa612fa1"
+  },
+  "dig.nylium.4": {
+    "path": "block/nylium/break4.ogg",
+    "hash": "6c89a8af10895729f1e774bee734013722e8299d"
+  },
+  "dig.nylium.5": {
+    "path": "block/nylium/break5.ogg",
+    "hash": "4ab9e7d182a9a2a6a5d800764cf0b174343ecf92"
+  },
+  "dig.nylium.6": {
+    "path": "block/nylium/break6.ogg",
+    "hash": "d393e350b4f3aeac47789f5d310811a878da8382"
+  },
+  "step.nylium.1": {
+    "path": "block/nylium/step1.ogg",
+    "hash": "0463c52f9e7b425006810c8146736416dd2b9231"
+  },
+  "hit.nylium.1": {
+    "path": "block/nylium/step1.ogg",
+    "hash": "0463c52f9e7b425006810c8146736416dd2b9231"
+  },
+  "step.nylium.2": {
+    "path": "block/nylium/step2.ogg",
+    "hash": "378d419f70b50e539947c300041ee22d5f0be9e5"
+  },
+  "hit.nylium.2": {
+    "path": "block/nylium/step2.ogg",
+    "hash": "378d419f70b50e539947c300041ee22d5f0be9e5"
+  },
+  "step.nylium.3": {
+    "path": "block/nylium/step3.ogg",
+    "hash": "48b4d2735290187a7302048789a155a2939b5cf0"
+  },
+  "hit.nylium.3": {
+    "path": "block/nylium/step3.ogg",
+    "hash": "48b4d2735290187a7302048789a155a2939b5cf0"
+  },
+  "step.nylium.4": {
+    "path": "block/nylium/step4.ogg",
+    "hash": "2252358c51750cfc65ee27f8217384ccbe55171e"
+  },
+  "hit.nylium.4": {
+    "path": "block/nylium/step4.ogg",
+    "hash": "2252358c51750cfc65ee27f8217384ccbe55171e"
+  },
+  "step.nylium.5": {
+    "path": "block/nylium/step5.ogg",
+    "hash": "e6b75086107f28c2648c62cd3a0b52150190d1ed"
+  },
+  "hit.nylium.5": {
+    "path": "block/nylium/step5.ogg",
+    "hash": "e6b75086107f28c2648c62cd3a0b52150190d1ed"
+  },
+  "step.nylium.6": {
+    "path": "block/nylium/step6.ogg",
+    "hash": "abcedf57588b2ea2fe3fcbd1032e3ab35f23a499"
+  },
+  "hit.nylium.6": {
+    "path": "block/nylium/step6.ogg",
+    "hash": "abcedf57588b2ea2fe3fcbd1032e3ab35f23a499"
+  },
+  "dig.shroomlight.1": {
+    "path": "block/shroomlight/break1.ogg",
+    "hash": "4d756cc6dee2679587cf572580e82e70d3c47033"
+  },
+  "dig.shroomlight.2": {
+    "path": "block/shroomlight/break2.ogg",
+    "hash": "febd527db3b25563c613c8c86bcfca56a51881d9"
+  },
+  "dig.shroomlight.3": {
+    "path": "block/shroomlight/break3.ogg",
+    "hash": "d6dcb6cd453a54decac9df9b6bad6e58e7b2e929"
+  },
+  "dig.shroomlight.4": {
+    "path": "block/shroomlight/break4.ogg",
+    "hash": "d850f5f8d60bc937de205e6642b8e54c659c4596"
+  },
+  "dig.shroomlight.5": {
+    "path": "block/shroomlight/break5.ogg",
+    "hash": "b7c85be9fd490e33bdad516b08d9b13bc2021e5b"
+  },
+  "step.shroomlight.1": {
+    "path": "block/shroomlight/step1.ogg",
+    "hash": "a02ee345cc7a7cc2afb6ea0a368b097e3e477608"
+  },
+  "hit.shroomlight.1": {
+    "path": "block/shroomlight/step1.ogg",
+    "hash": "a02ee345cc7a7cc2afb6ea0a368b097e3e477608"
+  },
+  "step.shroomlight.2": {
+    "path": "block/shroomlight/step2.ogg",
+    "hash": "faddf6a4f633983c0582b3434bd5edc14fcdc648"
+  },
+  "hit.shroomlight.2": {
+    "path": "block/shroomlight/step2.ogg",
+    "hash": "faddf6a4f633983c0582b3434bd5edc14fcdc648"
+  },
+  "step.shroomlight.3": {
+    "path": "block/shroomlight/step3.ogg",
+    "hash": "f418af29b5bcd1cfcb7351db09d8b419be68d628"
+  },
+  "hit.shroomlight.3": {
+    "path": "block/shroomlight/step3.ogg",
+    "hash": "f418af29b5bcd1cfcb7351db09d8b419be68d628"
+  },
+  "step.shroomlight.4": {
+    "path": "block/shroomlight/step4.ogg",
+    "hash": "e7a439e6fe0d1ec8712e002a00b3f655d2ef9660"
+  },
+  "hit.shroomlight.4": {
+    "path": "block/shroomlight/step4.ogg",
+    "hash": "e7a439e6fe0d1ec8712e002a00b3f655d2ef9660"
+  },
+  "step.shroomlight.5": {
+    "path": "block/shroomlight/step5.ogg",
+    "hash": "e3f115735569f60ad88dda390105cc3e142c8d37"
+  },
+  "hit.shroomlight.5": {
+    "path": "block/shroomlight/step5.ogg",
+    "hash": "e3f115735569f60ad88dda390105cc3e142c8d37"
+  },
+  "step.shroomlight.6": {
+    "path": "block/shroomlight/step6.ogg",
+    "hash": "6e3522c6dfd94911fab8b194f2ac3250c7465cae"
+  },
+  "hit.shroomlight.6": {
+    "path": "block/shroomlight/step6.ogg",
+    "hash": "6e3522c6dfd94911fab8b194f2ac3250c7465cae"
+  },
+  "dig.soul_sand.1": {
+    "path": "block/soul_sand/break1.ogg",
+    "hash": "34b6976a1e91d76ae76d7bfd0aaae51134310199"
+  },
+  "dig.soul_sand.2": {
+    "path": "block/soul_sand/break2.ogg",
+    "hash": "47030d3d124dd545ab6f6e8da482ad4c2b96add3"
+  },
+  "dig.soul_sand.3": {
+    "path": "block/soul_sand/break3.ogg",
+    "hash": "434f9df33b0d402b7094c36f463f52e3cb3762f3"
+  },
+  "dig.soul_sand.4": {
+    "path": "block/soul_sand/break4.ogg",
+    "hash": "96f2fcce73cba1c2f56eb9ae6b1c311cd0817bd8"
+  },
+  "dig.soul_sand.5": {
+    "path": "block/soul_sand/break5.ogg",
+    "hash": "b98bc9a1058d07a2c978dda367c43e37b649ad12"
+  },
+  "dig.soul_sand.6": {
+    "path": "block/soul_sand/break6.ogg",
+    "hash": "ee2176e57cdc64434c2bd71249d283a6356cfe70"
+  },
+  "dig.soul_sand.7": {
+    "path": "block/soul_sand/break7.ogg",
+    "hash": "afc9fac5422fd61cb56180a712953332ec0918e7"
+  },
+  "dig.soul_sand.8": {
+    "path": "block/soul_sand/break8.ogg",
+    "hash": "ba2ba79529033573f178e585e77c44c513a8f579"
+  },
+  "dig.soul_sand.9": {
+    "path": "block/soul_sand/break9.ogg",
+    "hash": "fe1de3c384b47f8ea46120a90c020adbfe913819"
+  },
+  "step.soul_sand.1": {
+    "path": "block/soul_sand/step1.ogg",
+    "hash": "3591ce4debaac9064c44043a3034cdafd77c2533"
+  },
+  "hit.soul_sand.1": {
+    "path": "block/soul_sand/step1.ogg",
+    "hash": "3591ce4debaac9064c44043a3034cdafd77c2533"
+  },
+  "step.soul_sand.2": {
+    "path": "block/soul_sand/step2.ogg",
+    "hash": "d1d06273f32c192232342d42c37eb44df42ccb39"
+  },
+  "hit.soul_sand.2": {
+    "path": "block/soul_sand/step2.ogg",
+    "hash": "d1d06273f32c192232342d42c37eb44df42ccb39"
+  },
+  "step.soul_sand.3": {
+    "path": "block/soul_sand/step3.ogg",
+    "hash": "ca096eeb4efdebcd12b704cd7d99f1bb7163e8d9"
+  },
+  "hit.soul_sand.3": {
+    "path": "block/soul_sand/step3.ogg",
+    "hash": "ca096eeb4efdebcd12b704cd7d99f1bb7163e8d9"
+  },
+  "step.soul_sand.4": {
+    "path": "block/soul_sand/step4.ogg",
+    "hash": "a9fa12e80ae506b7f7982a2868f1c2a40f6abebf"
+  },
+  "hit.soul_sand.4": {
+    "path": "block/soul_sand/step4.ogg",
+    "hash": "a9fa12e80ae506b7f7982a2868f1c2a40f6abebf"
+  },
+  "step.soul_sand.5": {
+    "path": "block/soul_sand/step5.ogg",
+    "hash": "c5a16dd2e2e184a4cbb1dff2eae8ac5eab110f2b"
+  },
+  "hit.soul_sand.5": {
+    "path": "block/soul_sand/step5.ogg",
+    "hash": "c5a16dd2e2e184a4cbb1dff2eae8ac5eab110f2b"
+  },
+  "dig.soul_soil.1": {
+    "path": "block/soul_soil/break1.ogg",
+    "hash": "3bbb9dc8987ea084ed200fc419b6fb60454c6e13"
+  },
+  "dig.soul_soil.2": {
+    "path": "block/soul_soil/break2.ogg",
+    "hash": "5489c44a4fbedfb800d3d3ba978ae6e1b5eaee5e"
+  },
+  "dig.soul_soil.3": {
+    "path": "block/soul_soil/break3.ogg",
+    "hash": "8210d2353fbd6b0b1c9bfd7fdf3232f5866bf729"
+  },
+  "dig.soul_soil.4": {
+    "path": "block/soul_soil/break4.ogg",
+    "hash": "104403b1df4f2aaa53cd6c8a91ce1be8c874ff5c"
+  },
+  "dig.soul_soil.5": {
+    "path": "block/soul_soil/break5.ogg",
+    "hash": "bfcdaf1edfe6d62d9ce49f150cf847bec99136ac"
+  },
+  "dig.soul_soil.6": {
+    "path": "block/soul_soil/break6.ogg",
+    "hash": "86767d3c08a06dc2440463a05f5a505e05454ab9"
+  },
+  "step.soul_soil.1": {
+    "path": "block/soul_soil/step1.ogg",
+    "hash": "38be8858400ff9f27f276b3d162d4d469dcceff7"
+  },
+  "hit.soul_soil.1": {
+    "path": "block/soul_soil/step1.ogg",
+    "hash": "38be8858400ff9f27f276b3d162d4d469dcceff7"
+  },
+  "step.soul_soil.2": {
+    "path": "block/soul_soil/step2.ogg",
+    "hash": "5d48455ed9dcb058b5ae5d246294223e858c8113"
+  },
+  "hit.soul_soil.2": {
+    "path": "block/soul_soil/step2.ogg",
+    "hash": "5d48455ed9dcb058b5ae5d246294223e858c8113"
+  },
+  "step.soul_soil.3": {
+    "path": "block/soul_soil/step3.ogg",
+    "hash": "a16c9407a782197eae018ab8c9b254948c5b80f8"
+  },
+  "hit.soul_soil.3": {
+    "path": "block/soul_soil/step3.ogg",
+    "hash": "a16c9407a782197eae018ab8c9b254948c5b80f8"
+  },
+  "step.soul_soil.4": {
+    "path": "block/soul_soil/step4.ogg",
+    "hash": "4a208cddefe51a2b1fd81a3de82b3e8c1977e299"
+  },
+  "hit.soul_soil.4": {
+    "path": "block/soul_soil/step4.ogg",
+    "hash": "4a208cddefe51a2b1fd81a3de82b3e8c1977e299"
+  },
+  "step.soul_soil.5": {
+    "path": "block/soul_soil/step5.ogg",
+    "hash": "a01705000011bfcb8786351ab4a2d4dbebf8d132"
+  },
+  "hit.soul_soil.5": {
+    "path": "block/soul_soil/step5.ogg",
+    "hash": "a01705000011bfcb8786351ab4a2d4dbebf8d132"
+  },
+  "ender_eye.death.1": {
+    "path": "entity/endereye/dead1.ogg",
+    "hash": "75a6cf26c59fcbd34fcd4036b01ae4bb4b31d399"
+  },
+  "ender_eye.death.2": {
+    "path": "entity/endereye/dead2.ogg",
+    "hash": "1ee51af69babaa870152ca7d936f419deed7312a"
+  },
+  "ender_eye.launch.1": {
+    "path": "entity/endereye/endereye_launch1.ogg",
+    "hash": "ff13ffdb77813d916bd2cc25c2f3ac3d872a6313"
+  },
+  "ender_eye.launch.2": {
+    "path": "entity/endereye/endereye_launch2.ogg",
+    "hash": "1825ee6ee58c2b237b00c5274496bff9e08aeeba"
+  },
+  "fire.ignite": {
+    "path": "fire/ignite.ogg",
+    "hash": "f125c13e6b445091cd1efd409547ffb9452138f5"
+  },
+  "bucket.empty.1": {
+    "path": "item/bucket/empty1.ogg",
+    "hash": "f75e57175b69ab1e6c408ab3f32160c8416a8675"
+  },
+  "bucket.empty.2": {
+    "path": "item/bucket/empty2.ogg",
+    "hash": "270c29f3c5cbc795c36bd3e41fb9c367ab91ae0f"
+  },
+  "bucket.empty.3": {
+    "path": "item/bucket/empty3.ogg",
+    "hash": "ef7610b0effe7d9ae641938cc7cc317158a59b91"
+  },
+  "bucket.empty_fish.1": {
+    "path": "item/bucket/empty_fish1.ogg",
+    "hash": "02acc7700dc592bbdff3dcddab03f5c43d9f756e"
+  },
+  "bucket.empty_fish.2": {
+    "path": "item/bucket/empty_fish2.ogg",
+    "hash": "43c6b3ad8c721cc0cc671f07d44d43ec7479efeb"
+  },
+  "bucket.empty_fish.3": {
+    "path": "item/bucket/empty_fish3.ogg",
+    "hash": "cf27e6a0ce68e026e5da6970ad0b56279da2a555"
+  },
+  "bucket.empty_lava.1": {
+    "path": "item/bucket/empty_lava1.ogg",
+    "hash": "c78cf4fe10dcc6e3e47b01f7008ee8396b02d2bd"
+  },
+  "bucket.empty_lava.2": {
+    "path": "item/bucket/empty_lava2.ogg",
+    "hash": "b2fa3db0c8363b9c454f9a04f93eebb11409229e"
+  },
+  "bucket.empty_lava.3": {
+    "path": "item/bucket/empty_lava3.ogg",
+    "hash": "6376cabb22a0e3042b25cb7443a5a75bffe6e4a6"
+  },
+  "bucket.empty_powder_snow.1": {
+    "path": "item/bucket/empty_powder_snow1.ogg",
+    "hash": "b1aefa52f4db2a7185a0a92f5d0f427015c5a95c"
+  },
+  "bucket.empty_powder_snow.2": {
+    "path": "item/bucket/empty_powder_snow2.ogg",
+    "hash": "cd1d156edae157df11b57f84da2e6a570c7bbdf3"
+  },
+  "bucket.fill.1": {
+    "path": "item/bucket/fill1.ogg",
+    "hash": "a8436a6aa1015791109dfce0ebc7d47399338c7f"
+  },
+  "bucket.fill.2": {
+    "path": "item/bucket/fill2.ogg",
+    "hash": "21e1cc7289a188e7424f451b787257063f20a61e"
+  },
+  "bucket.fill.3": {
+    "path": "item/bucket/fill3.ogg",
+    "hash": "7a34a4136adc49b5a656010daad587b73de65786"
+  },
+  "bucket.fill_axolotl.1": {
+    "path": "item/bucket/fill_axolotl1.ogg",
+    "hash": "b8417bcd4ff39f94b5672a29d48281ece77c7abe"
+  },
+  "bucket.fill_axolotl.2": {
+    "path": "item/bucket/fill_axolotl2.ogg",
+    "hash": "847a88d743631e657191915ca9a24a6cad4a8d4f"
+  },
+  "bucket.fill_axolotl.3": {
+    "path": "item/bucket/fill_axolotl3.ogg",
+    "hash": "01bb74e92fabcd2a63d15ecf221c7be801543667"
+  },
+  "bucket.fill_fish.1": {
+    "path": "item/bucket/fill_fish1.ogg",
+    "hash": "ec087e874bd5f61a406d52bb45f7bccdc79bfaae"
+  },
+  "bucket.fill_fish.2": {
+    "path": "item/bucket/fill_fish2.ogg",
+    "hash": "66d7c20045b77b5da035f981e6b5ff1f7961c6c7"
+  },
+  "bucket.fill_fish.3": {
+    "path": "item/bucket/fill_fish3.ogg",
+    "hash": "c8ad1ea1832413257901c65151f88c00e2a4cf4b"
+  },
+  "bucket.fill_lava.1": {
+    "path": "item/bucket/fill_lava1.ogg",
+    "hash": "46c8440dcc94a4874d2926708eced9f73a13be0f"
+  },
+  "bucket.fill_lava.2": {
+    "path": "item/bucket/fill_lava2.ogg",
+    "hash": "8c9c80d0e76124c462434740a97e925546e0de11"
+  },
+  "bucket.fill_lava.3": {
+    "path": "item/bucket/fill_lava3.ogg",
+    "hash": "fa66a080afaf3d8a87939789053b326e76e43323"
+  },
+  "bucket.fill_powder_snow.1": {
+    "path": "item/bucket/fill_powder_snow1.ogg",
+    "hash": "581b3e143cfedd5eeb1625cb3e72f912e740aa6a"
+  },
+  "bucket.fill_powder_snow.2": {
+    "path": "item/bucket/fill_powder_snow2.ogg",
+    "hash": "3999b5a61c24b2c667ed360451e1e6c8a2cf7b9f"
+  },
+  "mob.blaze.breathe.1": {
+    "path": "mob/blaze/breathe1.ogg",
+    "hash": "f9e4ff760b11244522bce898a4a0ebab1dd4520e"
+  },
+  "mob.blaze.breathe.2": {
+    "path": "mob/blaze/breathe2.ogg",
+    "hash": "a6b1c17e2247cb39045bb2ad20cb794260d9883e"
+  },
+  "mob.blaze.breathe.3": {
+    "path": "mob/blaze/breathe3.ogg",
+    "hash": "9d7301192ed6c03b2a965d8bfc5d2f94e150bf69"
+  },
+  "mob.blaze.breathe.4": {
+    "path": "mob/blaze/breathe4.ogg",
+    "hash": "277f717e1aa7fd71fc50c276add302a985b2a34b"
+  },
+  "mob.blaze.death": {
+    "path": "mob/blaze/death.ogg",
+    "hash": "cd7bf7e231c8fbf316bbcbd77278ac021e428834"
+  },
+  "mob.blaze.hit.1": {
+    "path": "mob/blaze/hit1.ogg",
+    "hash": "6e958c47928b592951feacce8015e0b308e39934"
+  },
+  "mob.blaze.hit.2": {
+    "path": "mob/blaze/hit2.ogg",
+    "hash": "7b39a6fffd8da4772a541574ca89fe52825bb0e6"
+  },
+  "mob.blaze.hit.3": {
+    "path": "mob/blaze/hit3.ogg",
+    "hash": "eabb8fadff028f3c7c6833ca7718e933ce88773b"
+  },
+  "mob.blaze.hit.4": {
+    "path": "mob/blaze/hit4.ogg",
+    "hash": "15d82386ec6836665d83b047bbb1738233b0e916"
+  },
+  "mob.chicken.hurt.1": {
+    "path": "mob/chicken/hurt1.ogg",
+    "hash": "4eff70fec48a26fe31c76b414cb732d47595e2c7"
+  },
+  "mob.chicken.hurt.2": {
+    "path": "mob/chicken/hurt2.ogg",
+    "hash": "ebc5c57c45f850d9ba673493a8edff1e27317143"
+  },
+  "mob.chicken.plop": {
+    "path": "mob/chicken/plop.ogg",
+    "hash": "7a2066da814b01dede8e60f1b60915e0b8484055"
+  },
+  "mob.chicken.say.1": {
+    "path": "mob/chicken/say1.ogg",
+    "hash": "833f9b908db2f877e678c377b9f62f9b726d7b0c"
+  },
+  "mob.chicken.say.2": {
+    "path": "mob/chicken/say2.ogg",
+    "hash": "83c89769f6a4bf564df34990a6d4fea3fa90ae9d"
+  },
+  "mob.chicken.say.3": {
+    "path": "mob/chicken/say3.ogg",
+    "hash": "f6077e9c2465b000a8ec60a9bf0fd610ec2e2822"
+  },
+  "mob.chicken.step.1": {
+    "path": "mob/chicken/step1.ogg",
+    "hash": "e16352150262ab49686f6c0aeaffa7532d3157ea"
+  },
+  "mob.chicken.step.2": {
+    "path": "mob/chicken/step2.ogg",
+    "hash": "b893fcb8cd5a120eb443a6fb6cdf9ca1ff9ac2c4"
+  },
+  "mob.cow.hurt.1": {
+    "path": "mob/cow/hurt1.ogg",
+    "hash": "43544ddbc393f3a6869e26d5cef76eea44cd49b3"
+  },
+  "mob.cow.hurt.2": {
+    "path": "mob/cow/hurt2.ogg",
+    "hash": "0276d2067c640e57b91046514cd682e54a5e4cc2"
+  },
+  "mob.cow.hurt.3": {
+    "path": "mob/cow/hurt3.ogg",
+    "hash": "12721227ecd0f64b2e8767c08a57f5ef05fede05"
+  },
+  "mob.cow.say.1": {
+    "path": "mob/cow/say1.ogg",
+    "hash": "50b928af4d33822d8cc5ca0d0161053e491b6c5a"
+  },
+  "mob.cow.say.2": {
+    "path": "mob/cow/say2.ogg",
+    "hash": "e0adeecdfc7a8e7616eaac7b792de21204cad910"
+  },
+  "mob.cow.say.3": {
+    "path": "mob/cow/say3.ogg",
+    "hash": "627e6ea6b076dbf8e467b9b921dc019042434d96"
+  },
+  "mob.cow.say.4": {
+    "path": "mob/cow/say4.ogg",
+    "hash": "86d7debb43f3016d525c649ff9f61a2869eec3cd"
+  },
+  "mob.cow.step.1": {
+    "path": "mob/cow/step1.ogg",
+    "hash": "2842bba36bc93963247f5311e576b6247e737705"
+  },
+  "mob.cow.step.2": {
+    "path": "mob/cow/step2.ogg",
+    "hash": "939399f7b2bf256ba744f19b4cc102c90ee282ee"
+  },
+  "mob.cow.step.3": {
+    "path": "mob/cow/step3.ogg",
+    "hash": "8ca0e2f511471f2fd9375915131499ea323c828c"
+  },
+  "mob.cow.step.4": {
+    "path": "mob/cow/step4.ogg",
+    "hash": "249e56179595072f8445d81ccdeb8067444fa594"
+  },
+  "mob.creeper.death": {
+    "path": "mob/creeper/death.ogg",
+    "hash": "bd090d4d049f06217d1436552525d96ea1fa53b0"
+  },
+  "mob.creeper.say.1": {
+    "path": "mob/creeper/say1.ogg",
+    "hash": "6fc976d65fc742451db2049a2a38a1007b976bc1"
+  },
+  "mob.creeper.say.2": {
+    "path": "mob/creeper/say2.ogg",
+    "hash": "79fdb366ce047a20297c73f85858ea7e29ec0898"
+  },
+  "mob.creeper.say.3": {
+    "path": "mob/creeper/say3.ogg",
+    "hash": "8eaa122d6c96f2d5fef601926aa930cef0c5f81c"
+  },
+  "mob.creeper.say.4": {
+    "path": "mob/creeper/say4.ogg",
+    "hash": "ecbf5ce78cc21479c4b91273fd030ed68639d3f8"
+  },
+  "mob.enderdragon.end": {
+    "path": "mob/enderdragon/end.ogg",
+    "hash": "76dd4983249264ab1f4779145118bb162b0d884a"
+  },
+  "mob.enderdragon.growl.1": {
+    "path": "mob/enderdragon/growl1.ogg",
+    "hash": "b5f9d965c227474231582b52f14f8167b97bf476"
+  },
+  "mob.enderdragon.growl.2": {
+    "path": "mob/enderdragon/growl2.ogg",
+    "hash": "b814e7cbcdd572ed7f926a947250d009f206c07b"
+  },
+  "mob.enderdragon.growl.3": {
+    "path": "mob/enderdragon/growl3.ogg",
+    "hash": "37e634797f199982107aa7d296a0f14d69135227"
+  },
+  "mob.enderdragon.growl.4": {
+    "path": "mob/enderdragon/growl4.ogg",
+    "hash": "c263ae99db287bd803591b0b6cd7865435e6c54a"
+  },
+  "mob.enderdragon.hit.1": {
+    "path": "mob/enderdragon/hit1.ogg",
+    "hash": "59cc1d9f09157d334c52db5b79da04f8d56c11bf"
+  },
+  "mob.enderdragon.hit.2": {
+    "path": "mob/enderdragon/hit2.ogg",
+    "hash": "1933ea18af228a0d39e26c554adb396acdaee05b"
+  },
+  "mob.enderdragon.hit.3": {
+    "path": "mob/enderdragon/hit3.ogg",
+    "hash": "4634e0b38a0062a9e52a6079773bf252fb421761"
+  },
+  "mob.enderdragon.hit.4": {
+    "path": "mob/enderdragon/hit4.ogg",
+    "hash": "d3df4915f7e23b900d472dba0468df0065ebc7ae"
+  },
+  "mob.enderdragon.wings.1": {
+    "path": "mob/enderdragon/wings1.ogg",
+    "hash": "b2a6162b783a62cffabc2bd58e79e383b5c70a8d"
+  },
+  "mob.enderdragon.wings.2": {
+    "path": "mob/enderdragon/wings2.ogg",
+    "hash": "2f25e83bbfac230b610691e174dc7440101ed279"
+  },
+  "mob.enderdragon.wings.3": {
+    "path": "mob/enderdragon/wings3.ogg",
+    "hash": "e4741020ec40e539b87e1339570e6453d3812e1e"
+  },
+  "mob.enderdragon.wings.4": {
+    "path": "mob/enderdragon/wings4.ogg",
+    "hash": "8bcda486ff6fdb2c2c4532da72e6d71536779853"
+  },
+  "mob.enderdragon.wings.5": {
+    "path": "mob/enderdragon/wings5.ogg",
+    "hash": "4518fdf76b94647009cc6e2463e12743c44c3118"
+  },
+  "mob.enderdragon.wings.6": {
+    "path": "mob/enderdragon/wings6.ogg",
+    "hash": "7bd37531acf96c978dc484e84dbdfc5bd11c05c1"
+  },
+  "mob.enderman.death": {
+    "path": "mob/endermen/death.ogg",
+    "hash": "85a616fdd30fb3782da596048a034fbbd8df30ab"
+  },
+  "mob.enderman.hit.1": {
+    "path": "mob/endermen/hit1.ogg",
+    "hash": "a6edf57f2e84d56a45c1936f34f88da69184ebb4"
+  },
+  "mob.enderman.hit.2": {
+    "path": "mob/endermen/hit2.ogg",
+    "hash": "54ab48277ef3c82cf46e0b044180aced6fa08c9c"
+  },
+  "mob.enderman.hit.3": {
+    "path": "mob/endermen/hit3.ogg",
+    "hash": "6e9c3f42dabbab33be160964f49f145ac181c711"
+  },
+  "mob.enderman.hit.4": {
+    "path": "mob/endermen/hit4.ogg",
+    "hash": "f0af45e814823e47963d702a38ef90c7d515bdc9"
+  },
+  "mob.enderman.idle.1": {
+    "path": "mob/endermen/idle1.ogg",
+    "hash": "7c42f197c2b4dfd98ffb6a30b50ee2777db18bef"
+  },
+  "mob.enderman.idle.2": {
+    "path": "mob/endermen/idle2.ogg",
+    "hash": "d1faf091c1aa0be81a3ce71110a5c07c91c3141a"
+  },
+  "mob.enderman.idle.3": {
+    "path": "mob/endermen/idle3.ogg",
+    "hash": "14cce45307ffc5fe7f50e9f0d0ed3d32ab24beb0"
+  },
+  "mob.enderman.idle.4": {
+    "path": "mob/endermen/idle4.ogg",
+    "hash": "ed7ddfb460eb5246d6cbbdf3b6eb381bbd3fe26a"
+  },
+  "mob.enderman.idle.5": {
+    "path": "mob/endermen/idle5.ogg",
+    "hash": "ad2675a08adbe28d8a6247a36debfbf70983b0ca"
+  },
+  "mob.enderman.portal": {
+    "path": "mob/endermen/portal.ogg",
+    "hash": "15eb7f0940b43b5422524c8f20db44b72b310233"
+  },
+  "mob.enderman.portal.2": {
+    "path": "mob/endermen/portal2.ogg",
+    "hash": "e513adbd9b3ea95b7c2d5726c8ae7a5f497e0328"
+  },
+  "mob.enderman.scream.1": {
+    "path": "mob/endermen/scream1.ogg",
+    "hash": "712e0aaea2e31ba6872912dddc28640ad3a4207e"
+  },
+  "mob.enderman.scream.2": {
+    "path": "mob/endermen/scream2.ogg",
+    "hash": "86a0b94f4f328875c20b338c3cb8cda44a55d942"
+  },
+  "mob.enderman.scream.3": {
+    "path": "mob/endermen/scream3.ogg",
+    "hash": "71d7fdda5f0ff979adb0f6c7895d8b6be16ad624"
+  },
+  "mob.enderman.scream.4": {
+    "path": "mob/endermen/scream4.ogg",
+    "hash": "a66c9a44027dc9c57cef179b4896c5cddcb1da59"
+  },
+  "mob.enderman.stare": {
+    "path": "mob/endermen/stare.ogg",
+    "hash": "75b6933acfef6d24e2205b01f34d8907c5fb9dad"
+  },
+  "mob.blaze.shoot.4": {
+    "path": "mob/ghast/fireball4.ogg",
+    "hash": "e2aae5ec9916c6c4ae328520f4d72a50afff5aed"
+  },
+  "mob.pig.death": {
+    "path": "mob/pig/death.ogg",
+    "hash": "49b6b073bc60bca804c3ad0bc28dc547361ebd3e"
+  },
+  "mob.pig.say.1": {
+    "path": "mob/pig/say1.ogg",
+    "hash": "22c5aefca088b196a011a1615aaaa6b68f2ad703"
+  },
+  "mob.pig.say.2": {
+    "path": "mob/pig/say2.ogg",
+    "hash": "ade6bb1df3170ded24773c992324c9cd314248da"
+  },
+  "mob.pig.say.3": {
+    "path": "mob/pig/say3.ogg",
+    "hash": "72031a3276c8e87243e6aec406eab8dc75e016ed"
+  },
+  "mob.pig.step.1": {
+    "path": "mob/pig/step1.ogg",
+    "hash": "bd0ed194271946aa0152da7276c919b49a8dfb82"
+  },
+  "mob.pig.step.2": {
+    "path": "mob/pig/step2.ogg",
+    "hash": "42714946662de93024632f108738d9c69bedc1f9"
+  },
+  "mob.pig.step.3": {
+    "path": "mob/pig/step3.ogg",
+    "hash": "00d34c5e9d71885143378bb2bd46d03c4ad7e9a2"
+  },
+  "mob.pig.step.4": {
+    "path": "mob/pig/step4.ogg",
+    "hash": "a41b977902c5ca168d33bc98fdb2dffd348e7c53"
+  },
+  "mob.pig.step.5": {
+    "path": "mob/pig/step5.ogg",
+    "hash": "6ac3f94dfa686a9034c2490780e72c8f5327c399"
+  },
+  "mob.sheep.say.1": {
+    "path": "mob/sheep/say1.ogg",
+    "hash": "debbd3aa0f42c073f44313d4d8e5b6dccf3b55fa"
+  },
+  "mob.sheep.say.2": {
+    "path": "mob/sheep/say2.ogg",
+    "hash": "186d4c1b06582149a972becfaf104b47adce497e"
+  },
+  "mob.sheep.say.3": {
+    "path": "mob/sheep/say3.ogg",
+    "hash": "db4e9084fc98c2cf591704000525ca4c9a4a8a57"
+  },
+  "mob.sheep.shear": {
+    "path": "mob/sheep/shear.ogg",
+    "hash": "1349548ded32689a6405b4f3bec19bba6da42d83"
+  },
+  "mob.sheep.step.1": {
+    "path": "mob/sheep/step1.ogg",
+    "hash": "c71079f0790272d470082ac4f400df31e39e7c4a"
+  },
+  "mob.sheep.step.2": {
+    "path": "mob/sheep/step2.ogg",
+    "hash": "9dfeee82d2710b84cbc0dec89b2dc857cb8f2521"
+  },
+  "mob.sheep.step.3": {
+    "path": "mob/sheep/step3.ogg",
+    "hash": "738d3164073aac2f5ad0247287b551b2659041ab"
+  },
+  "mob.sheep.step.4": {
+    "path": "mob/sheep/step4.ogg",
+    "hash": "6939981d810d79fdda5542d312ef152d94af35e5"
+  },
+  "mob.sheep.step.5": {
+    "path": "mob/sheep/step5.ogg",
+    "hash": "e44f7cec6df34a303e041247fa1c2017e395b627"
+  },
+  "mob.silverfish.hit.1": {
+    "path": "mob/silverfish/hit1.ogg",
+    "hash": "8112d96f4f017bd0fb7d01b1b1167727c78a72b4"
+  },
+  "mob.silverfish.hit.2": {
+    "path": "mob/silverfish/hit2.ogg",
+    "hash": "d9b29a53708a15e1fdfd4cfcbb879f36dd30ab65"
+  },
+  "mob.silverfish.hit.3": {
+    "path": "mob/silverfish/hit3.ogg",
+    "hash": "fbd17ce3ea0f054c54081c25eca2cc6570ee496a"
+  },
+  "mob.silverfish.kill": {
+    "path": "mob/silverfish/kill.ogg",
+    "hash": "e22688b99a704b528f438bf70af8a91c47f1d4b1"
+  },
+  "mob.silverfish.say.1": {
+    "path": "mob/silverfish/say1.ogg",
+    "hash": "2c571d88b34724382b12dc367df7195ac03ce468"
+  },
+  "mob.silverfish.say.2": {
+    "path": "mob/silverfish/say2.ogg",
+    "hash": "358b7c6f74475a3496f47fabf5f5c07d31d2bcc4"
+  },
+  "mob.silverfish.say.3": {
+    "path": "mob/silverfish/say3.ogg",
+    "hash": "b8f943d148af90b760a93a03fd4da89427a44986"
+  },
+  "mob.silverfish.say.4": {
+    "path": "mob/silverfish/say4.ogg",
+    "hash": "c2843d6e69e87af69def41ee423488e6aeefdd76"
+  },
+  "mob.silverfish.step.1": {
+    "path": "mob/silverfish/step1.ogg",
+    "hash": "e8501a0d5da86571164009a1f3d5ac9830b3e6c6"
+  },
+  "mob.silverfish.step.2": {
+    "path": "mob/silverfish/step2.ogg",
+    "hash": "135130d76cc42fe7a902960f8a367efb74de57d1"
+  },
+  "mob.silverfish.step.3": {
+    "path": "mob/silverfish/step3.ogg",
+    "hash": "16c08ce6994f0c8bf9a326d14139c83f1c448d2d"
+  },
+  "mob.silverfish.step.4": {
+    "path": "mob/silverfish/step4.ogg",
+    "hash": "f5a8f8189d9286957468eaaf1851727bb4e5064b"
+  },
+  "mob.zombie.death": {
+    "path": "mob/zombie/death.ogg",
+    "hash": "51deaef407de6444854e4da39b165faa0d41370d"
+  },
+  "mob.zombie.hurt.1": {
+    "path": "mob/zombie/hurt1.ogg",
+    "hash": "e46ef10953dadb96e7faab3dddcfecc5551b652b"
+  },
+  "mob.zombie.hurt.2": {
+    "path": "mob/zombie/hurt2.ogg",
+    "hash": "0fe7a2c57b0b284ec0e7b52b0e0e38d4a9139e53"
+  },
+  "mob.zombie.infect": {
+    "path": "mob/zombie/infect.ogg",
+    "hash": "943f45c787298643b8a64f9eba13a7311ec81f8b"
+  },
+  "mob.zombie.metal.1": {
+    "path": "mob/zombie/metal1.ogg",
+    "hash": "c61f0e983f4ab8acf150ed87805127aebd05b14c"
+  },
+  "mob.zombie.metal.2": {
+    "path": "mob/zombie/metal2.ogg",
+    "hash": "a19eea7979d380661c1514a5d999e99e0eb61ee6"
+  },
+  "mob.zombie.metal.3": {
+    "path": "mob/zombie/metal3.ogg",
+    "hash": "65919863c0a6fbb0ae175f1b2d9061532b1fd725"
+  },
+  "mob.zombie.remedy": {
+    "path": "mob/zombie/remedy.ogg",
+    "hash": "171889bdb52f74e922653a883db46fdf67cd35b8"
+  },
+  "mob.zombie.say.1": {
+    "path": "mob/zombie/say1.ogg",
+    "hash": "65b762da90c8b192ee065692fcd50068f571b3fc"
+  },
+  "mob.zombie.say.2": {
+    "path": "mob/zombie/say2.ogg",
+    "hash": "66a961b791a166340350a5f4d6029d6d0cae214b"
+  },
+  "mob.zombie.say.3": {
+    "path": "mob/zombie/say3.ogg",
+    "hash": "7e86ced51d049411a28627854c633a3977f45332"
+  },
+  "mob.zombie.step.1": {
+    "path": "mob/zombie/step1.ogg",
+    "hash": "cb6b9af3cd796285405177177f8ca7a2d6c91a25"
+  },
+  "mob.zombie.step.2": {
+    "path": "mob/zombie/step2.ogg",
+    "hash": "5ce5022d7f6176bd0ebc0aceadedd228d2b2a8c6"
+  },
+  "mob.zombie.step.3": {
+    "path": "mob/zombie/step3.ogg",
+    "hash": "c9202ed6588c8acab2f13cfeeb170ec3d0805d59"
+  },
+  "mob.zombie.step.4": {
+    "path": "mob/zombie/step4.ogg",
+    "hash": "70fdc50a914cb6c3d90c6c3bae33955192303807"
+  },
+  "mob.zombie.step.5": {
+    "path": "mob/zombie/step5.ogg",
+    "hash": "9cb8dba93672de4ae019f50dfd31356a8c9a51b5"
+  },
+  "mob.zombie.unfect": {
+    "path": "mob/zombie/unfect.ogg",
+    "hash": "b02f3e6b3857de2ab43035a0127b789347ae23ee"
+  },
+  "mob.zombie.wood.1": {
+    "path": "mob/zombie/wood1.ogg",
+    "hash": "ecf6be58a57906919271ba4608f31fa0a4f0a4f2"
+  },
+  "mob.zombie.wood.2": {
+    "path": "mob/zombie/wood2.ogg",
+    "hash": "7269af1c1d8773763c1af8bfa4bd38e13b3e1f98"
+  },
+  "mob.zombie.wood.3": {
+    "path": "mob/zombie/wood3.ogg",
+    "hash": "af1be61826d289bdae090eaa58dd4cc257595f2f"
+  },
+  "mob.zombie.wood.4": {
+    "path": "mob/zombie/wood4.ogg",
+    "hash": "5b37751d224d4a409435095ea29bfbd8b5218092"
+  },
+  "mob.zombie.woodbreak": {
+    "path": "mob/zombie/woodbreak.ogg",
+    "hash": "1bce612bb8770ada5477a7b2a592bab99c86a000"
+  },
+  "music.game.clark": {
+    "path": "music/game/clark.ogg",
+    "hash": "bbb301a6ed65e5e92eb97b601b9ea9979324bccf"
+  },
+  "music.creative.aria_math": {
+    "path": "music/game/creative/aria_math.ogg",
+    "hash": "2cc340b0663cc0b2c64e88e6daf0fc1a9b35fc2d"
+  },
+  "music.creative.biome_fest": {
+    "path": "music/game/creative/biome_fest.ogg",
+    "hash": "741249a89e97577f7a5acf30ece523fde0042650"
+  },
+  "music.creative.blind_spots": {
+    "path": "music/game/creative/blind_spots.ogg",
+    "hash": "37ca3a11409c7a70d81499cfd34c37b2b982239c"
+  },
+  "music.creative.dreiton": {
+    "path": "music/game/creative/dreiton.ogg",
+    "hash": "2382caaea57324875b9873cf1d93c5b3ad28f547"
+  },
+  "music.creative.haunt_muskie": {
+    "path": "music/game/creative/haunt_muskie.ogg",
+    "hash": "0824e1e9c8faa785a8fe975421fae67c651b7333"
+  },
+  "music.creative.taswell": {
+    "path": "music/game/creative/taswell.ogg",
+    "hash": "4b84efdf7e8a4e45279bfe841ac98ba46c4cc5e0"
+  },
+  "music.game.danny": {
+    "path": "music/game/danny.ogg",
+    "hash": "603fd41ebe3eac0795ebfa0b31195be1866d1e9c"
+  },
+  "music.game.dry_hands": {
+    "path": "music/game/dry_hands.ogg",
+    "hash": "53976ed366c97ad86c1d7ce21497c9985f33d4f1"
+  },
+  "music.credits.alpha": {
+    "path": "music/game/end/alpha.ogg",
+    "hash": "6d689e547efb849a3641c4eee912a395187197f5"
+  },
+  "music.end_fight.boss": {
+    "path": "music/game/end/boss.ogg",
+    "hash": "67e25166bfe3e0ce3ef45ce2680b2413f80ccc5a"
+  },
+  "music.end.the_end": {
+    "path": "music/game/end/the_end.ogg",
+    "hash": "853da2928e9ca37e6d7c9aeaad58d4cbfeca77d4"
+  },
+  "music.game.haggstrom": {
+    "path": "music/game/haggstrom.ogg",
+    "hash": "c25705e16f1d51a56a2b0a4604250b3844ceadcf"
+  },
+  "music.game.key": {
+    "path": "music/game/key.ogg",
+    "hash": "8ee9d608f0bbb2d0513af7bfc1b55e591ada05ea"
+  },
+  "music.game.living_mice": {
+    "path": "music/game/living_mice.ogg",
+    "hash": "532fdae2fd43bc046f78a1b7b79f28161f25fc4c"
+  },
+  "music.game.mice_on_venus": {
+    "path": "music/game/mice_on_venus.ogg",
+    "hash": "06a2f38a094573652977232abcc4f268cf6745ad"
+  },
+  "music.game.minecraft": {
+    "path": "music/game/minecraft.ogg",
+    "hash": "7f7777e5d5b163c5d64201fd53e5682599548a49"
+  },
+  "music.nether.ballad_of_the_cats": {
+    "path": "music/game/nether/ballad_of_the_cats.ogg",
+    "hash": "fa2719bb68297a235f970cf1f7bc105a5acf90c9"
+  },
+  "music.nether.concrete_halls": {
+    "path": "music/game/nether/concrete_halls.ogg",
+    "hash": "bc11027f0c3aabe6da20bf3f4ef734f96c6d9de1"
+  },
+  "music.nether.chrysopoeia": {
+    "path": "music/game/nether/crimson_forest/chrysopoeia.ogg",
+    "hash": "6855f8a8905b601cf5a15094a8ebeab066345cc2"
+  },
+  "music.nether.dead_voxel": {
+    "path": "music/game/nether/dead_voxel.ogg",
+    "hash": "bc83ef53bf163e45854a4e619c2c8f20017be979"
+  },
+  "music.nether.rubedo": {
+    "path": "music/game/nether/nether_wastes/rubedo.ogg",
+    "hash": "54f37a73d613c9e2f9c303f7c3f2180cbf67912b"
+  },
+  "music.nether.so_below": {
+    "path": "music/game/nether/soulsand_valley/so_below.ogg",
+    "hash": "ce719536d17beda1445931d3ba33d3c23d51e48f"
+  },
+  "music.nether.warmth": {
+    "path": "music/game/nether/warmth.ogg",
+    "hash": "df444dec6fc366f517bcee5995dfe7148bf0b436"
+  },
+  "music.game.oxygene": {
+    "path": "music/game/oxygene.ogg",
+    "hash": "b99889832d7f9abe35725506e4cd48075e25f957"
+  },
+  "music.game.subwoofer_lullaby": {
+    "path": "music/game/subwoofer_lullaby.ogg",
+    "hash": "0dbcd56e6d8a931818f0913a0e23f784106d4ad8"
+  },
+  "music.game.sweden": {
+    "path": "music/game/sweden.ogg",
+    "hash": "be9b14926936c4509f7fe5002cdfbba3b2752d82"
+  },
+  "music.game.wet_hands": {
+    "path": "music/game/wet_hands.ogg",
+    "hash": "e8a73969b515a15df138a4d55b07f4ff573db25f"
+  },
+  "music.menu.beginning_2": {
+    "path": "music/menu/beginning_2.ogg",
+    "hash": "fe440be99066e6efcdb809c00d706bc62a500184"
+  },
+  "music.menu.floating_trees": {
+    "path": "music/menu/floating_trees.ogg",
+    "hash": "3cf507fd0a0288688962bd265839e4a706f5d24b"
+  },
+  "music.menu.moog_city_2": {
+    "path": "music/menu/moog_city_2.ogg",
+    "hash": "215583bfda553bb04b5b15ef27d643abfe5fa2f1"
+  },
+  "music.menu.mutation": {
+    "path": "music/menu/mutation.ogg",
+    "hash": "f5d6381c34a8154bfd3fdbb67fa87d9fca6794f0"
+  },
+  "portal.ambient": {
+    "path": "portal/portal.ogg",
+    "hash": "5cab2f09f1fecc35ea879da5a30678b9c7daca23"
+  },
+  "portal.travel": {
+    "path": "portal/travel.ogg",
+    "hash": "9022fcfb001438a87c65b268202a6abf5957b64a"
+  },
+  "portal.trigger": {
+    "path": "portal/trigger.ogg",
+    "hash": "86ee4459e92beea5a4287881d26f7eaee0411c92"
+  },
+  "ender_pearl.throw": {
+    "path": "random/bow.ogg",
+    "hash": "4a6c47aa4f8c2cfe3237b250ed19b8714d611fd2"
+  },
+  "fizz": {
+    "path": "random/fizz.ogg",
+    "hash": "bd76df5c882dc4b65925a8b25c0e7dbebef9bb2e"
+  },
+  "xp.pickup": {
+    "path": "random/orb.ogg",
+    "hash": "8a04a60d5c28fc60df472a877ca57f37eabc78d7"
+  }
+}

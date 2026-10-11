@@ -1,0 +1,475 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>Fluid, bucket and surface audit</title>
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+    </script>
+    <style>
+      body {
+        margin: 0;
+        background: #111;
+      }
+      canvas {
+        display: block;
+      }
+      #toolbar,
+      #report {
+        position: fixed;
+        z-index: 2;
+        color: white;
+        background: #222e;
+        padding: 8px;
+        font:
+          12px Helvetica,
+          sans-serif;
+      }
+      #toolbar {
+        top: 8px;
+        left: 8px;
+      }
+      #report {
+        bottom: 8px;
+        left: 8px;
+        max-height: 36vh;
+        overflow: hidden;
+        white-space: pre-wrap;
+        pointer-events: none;
+      }
+      button,
+      select {
+        margin: 2px;
+        padding: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="toolbar">
+      <label
+        >Scenario
+        <select id="scenario">
+          <option>Nearest drop</option>
+          <option>Renewable pool</option>
+          <option>Flooded torch</option>
+          <option>Obsidian</option>
+          <option>Cobblestone</option>
+          <option>Stone</option>
+          <option>Current</option>
+          <option>Floating item</option>
+          <option>Bucket flow</option>
+          <option>Creative bucket</option>
+          <option>Bucket empty</option>
+        </select></label
+      ><button id="reset">Reset</button
+      ><button id="five">Advance five ticks</button
+      ><button id="forty">Advance forty ticks</button
+      ><button id="finish">Advance 400 ticks</button
+      ><button id="live">Run 40 ticks in real time</button
+      ><button id="edge">Switch chunk edge</button
+      ><button id="reload">Save and reload</button
+      ><button id="database">Verify IndexedDB reload</button
+      ><button id="bucket">Use bucket</button
+      ><button id="wall">Toggle blocking wall</button
+      ><button id="audio">Check original bucket audio</button>
+    </div>
+    <pre id="report">Loading supplied textures...</pre>
+    <script type="module">
+      import * as THREE from "three";
+      import { World } from "../src/world.js";
+      import { Player } from "../src/player.js";
+      import { Entities } from "../src/entities.js";
+      import { VoxelRenderer } from "../src/render.js";
+      import { B } from "../src/blocks.js";
+      import { fluidLevel } from "../src/fluids.js";
+      import { fluidCorners } from "../src/fluid-surface.js";
+      import { fillBucket, emptyBucket } from "../src/buckets.js";
+      import { AudioEngine } from "../src/audio.js";
+      import {
+        defaults,
+        saveWorld,
+        loadWorld,
+        deleteWorld,
+      } from "../src/storage.js";
+      const settings = {
+        ...defaults,
+        renderDistance: 2,
+        music: 0,
+        volume: 0.3,
+        particles: "Minimal",
+      };
+      const renderer = new VoxelRenderer(
+        document.querySelector("#game"),
+        settings,
+      );
+      await renderer.init();
+      const audio = new AudioEngine(settings);
+      const game = {
+          renderer,
+          settings,
+          audio,
+          world: null,
+          player: null,
+          ui: { refreshHUD() {} },
+        },
+        entities = new Entities(game);
+      let world,
+        player,
+        observer,
+        scenario = "Nearest drop",
+        edge = 15,
+        ticks = 0,
+        saves = 0,
+        running = false,
+        startTime = 0,
+        elapsed = null,
+        last = performance.now(),
+        accumulator = 0,
+        bucketResult = null,
+        dropEvents = [],
+        databaseChecks = [],
+        audioResult = null;
+      function wire() {
+        game.world = world;
+        game.player = player;
+        world.onDrop = (id, pos, count) => {
+          dropEvents.push({ id, count });
+          entities.drop(
+            id,
+            count,
+            new THREE.Vector3(pos.x, pos.y, pos.z),
+            new THREE.Vector3(),
+            500,
+          );
+        };
+        world.onFluidMix = (pos) =>
+          audio.play("fizz", 0.5, 2, new THREE.Vector3(pos.x, pos.y, pos.z));
+      }
+      function build() {
+        renderer.bind(world);
+        for (
+          let cx = Math.floor(edge / 16) - 1;
+          cx <= Math.floor(edge / 16) + 1;
+          cx++
+        )
+          renderer.build(world.generate(cx, 0));
+      }
+      function reset() {
+        running = false;
+        ticks = 0;
+        elapsed = null;
+        bucketResult = null;
+        dropEvents = [];
+        entities.clear();
+        world = new World({
+          type: "Superflat",
+          time: 6000,
+          randomTickSpeed: 0,
+          doWeatherCycle: false,
+          name: "Disposable fluid audit",
+        });
+        player = new Player(
+          world,
+          { x: edge + 1.5, y: 10, z: 0.5 },
+          scenario === "Creative bucket" ? "Creative" : "Survival",
+        );
+        player.inventory.slots[0] = {
+          id: "bucket",
+          count: scenario === "Creative bucket" ? 4 : 1,
+        };
+        observer = new Player(world, { x: edge + 6, y: 13, z: 9 }, "Creative");
+        observer.flying = true;
+        observer.yaw = 0.35;
+        observer.pitch = -0.42;
+        wire();
+        for (let dx = -6; dx <= 8; dx++)
+          for (let dz = -5; dz <= 5; dz++) world.set(edge + dx, 9, dz, B.STONE);
+        if (scenario === "Nearest drop") {
+          world.set(edge + 3, 9, 0, 0);
+          world.set(edge, 10, 0, B.WATER);
+        }
+        if (scenario === "Renewable pool") {
+          for (let x = -1; x <= 1; x++)
+            for (const z of [-1, 1]) world.set(edge + x, 11, z, B.STONE);
+          world.set(edge - 2, 11, 0, B.STONE);
+          world.set(edge + 2, 11, 0, B.STONE);
+          world.set(edge - 1, 11, 0, B.WATER);
+          world.set(edge + 1, 11, 0, B.WATER);
+          world.set(edge, 10, 0, B.WATER);
+          world.set(edge, 11, 0, B.WATER, true, 1);
+        }
+        if (scenario === "Flooded torch") {
+          world.set(edge + 1, 10, 0, B.TORCH);
+          world.set(edge, 10, 0, B.WATER);
+        }
+        if (["Obsidian", "Cobblestone"].includes(scenario)) {
+          world.set(edge, 10, 0, B.LAVA, true, scenario === "Obsidian" ? 0 : 2);
+          world.set(edge + 1, 10, 0, B.WATER);
+        }
+        if (scenario === "Stone") {
+          world.set(edge, 10, 0, B.WATER);
+          world.set(edge, 11, 0, B.LAVA);
+        }
+        if (scenario === "Current") {
+          for (let dx = -1; dx <= 8; dx++) {
+            world.set(edge + dx, 10, -1, B.STONE);
+            world.set(edge + dx, 10, 1, B.STONE);
+            if (dx >= 0 && dx < 8)
+              world.set(edge + dx, 10, 0, B.WATER, true, dx);
+          }
+          world.set(edge - 1, 10, 0, B.STONE);
+          world.set(edge + 8, 10, 0, B.STONE);
+          player.onGround = true;
+        }
+        if (scenario === "Floating item") {
+          for (let y = 10; y <= 11; y++) {
+            world.set(edge, y, 0, B.WATER);
+            for (const [dx, dz] of [
+              [1, 0],
+              [-1, 0],
+              [0, 1],
+              [0, -1],
+            ])
+              world.set(edge + dx, y, dz, B.STONE);
+          }
+          player.pos = { x: edge + 8, y: 10, z: 4 };
+          entities.drop(
+            B.SAND,
+            3,
+            new THREE.Vector3(edge + 0.5, 10.2, 0.5),
+            new THREE.Vector3(),
+            500,
+          );
+        }
+        if (["Bucket flow", "Creative bucket"].includes(scenario)) {
+          player.pos = { x: edge + 0.5, y: 9.13, z: 0.5 };
+          world.set(edge + 2, 10, 0, B.WATER, true, 2);
+          world.set(edge + 4, 10, 0, B.WATER);
+        }
+        if (scenario === "Bucket empty") {
+          player.inventory.slots[0] = { id: "water_bucket", count: 1 };
+          world.set(edge + 1, 10, 0, B.TORCH);
+        }
+        world.fluidQueue = [];
+        world.fluidPending.clear();
+        for (const [pos, id] of world.edits)
+          if ([B.WATER, B.LAVA].includes(id)) {
+            const [x, y, z] = pos.split(",").map(Number);
+            world.schedule(x, y, z);
+          }
+        build();
+        report();
+      }
+      function tick() {
+        world.tick();
+        if (scenario === "Current") player.tick(new Set(), settings);
+        entities.tick();
+        ticks++;
+        if (running && ticks >= 40) {
+          running = false;
+          elapsed = performance.now() - startTime;
+        }
+        report();
+      }
+      function reload() {
+        const data = JSON.parse(JSON.stringify(world.serialize())),
+          state = player.serialize(),
+          savedEntities = entities.serialize();
+        running = false;
+        entities.clear();
+        world = new World(data.meta);
+        world.restore(data);
+        player = new Player(world, state.pos, state.mode);
+        player.restore(state);
+        observer.world = world;
+        wire();
+        entities.restore(savedEntities);
+        saves++;
+        build();
+        report();
+      }
+      function report() {
+        const cells = [];
+        for (let dx = -1; dx <= 8; dx++)
+          for (let y = 10; y <= 11; y++) {
+            const id = world.get(edge + dx, y, 0);
+            if (id)
+              cells.push({
+                dx,
+                y,
+                id,
+                level: [B.WATER, B.LAVA].includes(id)
+                  ? fluidLevel(world, edge + dx, y, 0)
+                  : null,
+              });
+          }
+        document.querySelector("#report").textContent = JSON.stringify(
+          {
+            scenario,
+            edge,
+            ticks,
+            saves,
+            running,
+            elapsed,
+            bucketResult,
+            cells,
+            corners: fluidCorners(world, edge, 10, 0, B.WATER),
+            player: {
+              x: player.pos.x - edge,
+              y: player.pos.y,
+              velocity: player.vel,
+              air: player.air,
+              mode: player.mode,
+            },
+            inventory: player.inventory.slots.filter(Boolean),
+            drops: entities.drops.map((e) => ({
+              id: e.id,
+              count: e.count,
+              x: e.pos.x - edge,
+              y: e.pos.y,
+              age: e.age,
+              delay: e.delay,
+            })),
+            dropEvents,
+            databaseChecks,
+            audio: audioResult,
+          },
+          null,
+          2,
+        );
+      }
+      document.querySelector("#scenario").onchange = (e) => {
+        scenario = e.target.value;
+        reset();
+      };
+      document.querySelector("#reset").onclick = reset;
+      document.querySelector("#five").onclick = () => {
+        running = false;
+        for (let n = 0; n < 5; n++) tick();
+      };
+      document.querySelector("#forty").onclick = () => {
+        running = false;
+        for (let n = 0; n < 40; n++) tick();
+      };
+      document.querySelector("#finish").onclick = () => {
+        running = false;
+        for (let n = 0; n < 400; n++) tick();
+      };
+      document.querySelector("#edge").onclick = () => {
+        edge = edge === 15 ? -17 : edge === -17 ? 31 : 15;
+        reset();
+      };
+      document.querySelector("#reload").onclick = reload;
+      document.querySelector("#live").onclick = () => {
+        running = true;
+        ticks = 0;
+        startTime = performance.now();
+        accumulator = 0;
+        report();
+      };
+      document.querySelector("#wall").onclick = () => {
+        world.set(
+          edge + 3,
+          10,
+          0,
+          world.get(edge + 3, 10, 0) === B.STONE ? 0 : B.STONE,
+        );
+        build();
+        report();
+      };
+      document.querySelector("#bucket").onclick = () => {
+        if (scenario === "Bucket empty")
+          bucketResult = emptyBucket(player, {
+            x: edge + 1,
+            y: 9,
+            z: 0,
+            id: B.STONE,
+            normal: { x: 0, y: 1, z: 0 },
+          });
+        else {
+          if (scenario === "Creative bucket")
+            world.set(edge + 4, 10, 0, B.WATER);
+          bucketResult = fillBucket(
+            player,
+            { x: edge + 0.5, y: 10.75, z: 0.5 },
+            { x: 1, y: 0, z: 0 },
+          );
+        }
+        if (bucketResult) audio.play(bucketResult.sound, 1);
+        renderer.setHeld(player.inventory.held);
+        build();
+        report();
+      };
+      document.querySelector("#database").onclick = async () => {
+        const id = "disposable-fluid-audit-" + crypto.randomUUID();
+        try {
+          world.meta.entities = entities.serialize();
+          await saveWorld(id, world, player);
+          const data = await loadWorld(id),
+            copy = new World(data.meta);
+          copy.restore(data);
+          databaseChecks.push({
+            scenario,
+            ticks,
+            equal:
+              JSON.stringify(copy.serialize()) ===
+              JSON.stringify(world.serialize()),
+            playerEqual:
+              JSON.stringify(data.player) ===
+              JSON.stringify(player.serialize()),
+          });
+        } catch (error) {
+          databaseChecks.push({ error: String(error) });
+        } finally {
+          await deleteWorld(id);
+          report();
+        }
+      };
+      document.querySelector("#audio").onclick = async () => {
+        audio.init();
+        await audio.ready;
+        const events = [
+          "bucket.fill",
+          "bucket.fill_lava",
+          "bucket.empty",
+          "bucket.empty_lava",
+          "fizz",
+        ];
+        for (const name of events) audio.play(name, 0.4, 1);
+        audioResult = {
+          buffers: audio.buffers.size,
+          failures: audio.failures,
+          played: (audio.recentSounds || []).slice(-5),
+          events,
+        };
+        report();
+      };
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        if (running) {
+          accumulator += dt;
+          while (accumulator >= 0.05) {
+            accumulator -= 0.05;
+            tick();
+          }
+        }
+        entities.render(running ? accumulator / 0.05 : 1);
+        renderer.stream(observer.pos, 2, 8);
+        renderer.update(
+          observer,
+          dt,
+          false,
+          0,
+          running ? accumulator / 0.05 : 1,
+        );
+        report();
+        requestAnimationFrame(frame);
+      }
+      reset();
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

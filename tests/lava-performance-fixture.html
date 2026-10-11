@@ -1,0 +1,454 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>Lava and frame pacing audit</title>
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+    </script>
+    <style>
+      #audit {
+        position: fixed;
+        left: 8px;
+        top: 8px;
+        z-index: 100;
+        background: #222e;
+        padding: 8px;
+        color: white;
+        font: 12px Helvetica;
+        max-width: 650px;
+      }
+      #audit button {
+        padding: 6px;
+        margin: 2px;
+      }
+      #report {
+        max-height: 24vh;
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+      #audit.hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hud"></div>
+    <div id="screens"></div>
+    <div id="tooltip"></div>
+    <div id="toast"></div>
+    <div id="audit">
+      <button id="terrain">Measure loaded landscape</button
+      ><button id="nether">Measure loaded Nether</button
+      ><button id="explore">Repeat exploration save checks</button
+      ><button id="lava">Repeat lava fall checks</button
+      ><button id="submerged">Inspect submerged lava</button
+      ><button id="fire">Inspect burning after escape</button
+      ><button id="play">Play lava shoreline</button
+      ><button id="input">Play safe mouse test</button
+      ><button id="hide">Hide controls</button>
+      <pre id="report">Initializing…</pre>
+    </div>
+    <script type="module">
+      import { Game } from "./src/main.js";
+      import { World } from "./src/world.js";
+      import { Player } from "./src/player.js";
+      import { Entities } from "./src/entities.js";
+      import { Dimensions } from "./src/dimensions.js";
+      import { SleepController } from "./src/sleep.js";
+      import { B } from "./src/blocks.js";
+      const game = new Game(),
+        report = document.querySelector("#report"),
+        observations = [];
+      let busy = false;
+      const frame = () => new Promise((r) => requestAnimationFrame(r));
+      function emit(label, extra = {}) {
+        observations.push({ label, ...extra });
+        report.textContent = JSON.stringify(
+          {
+            busy,
+            assertions: observations.filter((o) => o.assertion).length,
+            failures: observations.filter((o) => o.assertion && !o.pass),
+            observations,
+          },
+          null,
+          2,
+        );
+        report.scrollTop = report.scrollHeight;
+      }
+      function check(label, pass, extra = {}) {
+        emit(label, { assertion: true, pass: !!pass, ...extra });
+        if (!pass) throw Error(label);
+      }
+      function view(pos, pitch = 0) {
+        game.unlock();
+        game.player.pos = { ...pos };
+        game.player.prev = { ...pos };
+        game.player.renderPos = { ...pos };
+        game.player.vel = { x: 0, y: 0, z: 0 };
+        game.player.yaw = 0;
+        game.player.pitch = pitch;
+        game.ui.playing();
+        game.ui.debug = false;
+        game.ui.refreshHUD();
+      }
+      async function stage(dimension = "overworld", flat = false) {
+        game.unlock();
+        game.id = null;
+        game.active = false;
+        game.changing = true;
+        game.ui.loading();
+        const w = new World({
+          seed: "frame-lava-audit",
+          dimension,
+          type: flat ? "Superflat" : "Default",
+          structures: !flat,
+          randomTickSpeed: 3,
+          difficulty: "Normal",
+          doDaylightCycle: false,
+        });
+        const pos =
+          dimension === "nether"
+            ? { x: 0.5, y: 110, z: 0.5 }
+            : flat
+              ? { x: 15.5, y: 4, z: 0.5 }
+              : w.spawn();
+        game.dimensions = new Dimensions(w);
+        game.world = w;
+        game.player = new Player(w, pos, "Creative");
+        game.sleep = new SleepController(w, game.player);
+        game.renderer.bind(w);
+        game.entities.clear();
+        game.entities = new Entities(game);
+        game.projectiles.clear();
+        await game.prepare();
+        game.ready();
+        game.unlock();
+        game.settings.renderDistance = 8;
+        game.settings.resolution = 1;
+        game.renderer.renderer.setPixelRatio(Math.min(devicePixelRatio, 1));
+        game.settings.music = 0;
+        view(pos);
+        check("isolated unsaved world ready", !game.id, { dimension });
+      }
+      async function pool() {
+        await stage("overworld", true);
+        for (let x = 12; x <= 19; x++)
+          for (let z = -5; z <= 3; z++)
+            for (let y = 4; y <= 7; y++)
+              game.world.set(
+                x,
+                y,
+                z,
+                y === 4 && z < 0 ? B.STONE : z < 0 ? B.AIR : B.LAVA,
+              );
+        for (let cz = -1; cz <= 0; cz++)
+          for (let cx = 0; cx <= 1; cx++)
+            game.renderer.build(game.world.generate(cx, cz));
+        game.player.mode = "Survival";
+        game.player.hunger = 10;
+        game.player.saturation = 0;
+        game.player.health = 20;
+        game.player.dead = false;
+      }
+      async function measure(dimension) {
+        await stage(dimension);
+        game.player.flying = true;
+        game.player.health = 20;
+        view({ x: 0.5, y: dimension === "nether" ? 100 : 130, z: 0.5 }, -0.2);
+        game.player.flying = true;
+        const original = game.renderer.stream.bind(game.renderer);
+        let pending = Infinity;
+        game.renderer.stream = (...args) => (pending = original(...args));
+        const loadingStarted = performance.now();
+        let lastProgress = loadingStarted;
+        try {
+          do {
+            await frame();
+            if (performance.now() - lastProgress > 3000) {
+              emit("loading full eight-chunk view", {
+                dimension,
+                pending,
+                meshedChunks: game.renderer.chunks.size,
+              });
+              lastProgress = performance.now();
+            }
+          } while (pending && performance.now() - loadingStarted < 90000);
+        } finally {
+          game.renderer.stream = original;
+        }
+        check("full eight-chunk view finished loading", pending === 0, {
+          dimension,
+          loadingSeconds: (performance.now() - loadingStarted) / 1000,
+          initialChunks: game.renderer.chunks.size,
+          pending,
+        });
+        const intervals = [],
+          start = performance.now();
+        let previous = await frame(),
+          lastTick = previous,
+          peak = 0,
+          chunkTimes = [];
+        game.renderer.stream = (...args) => {
+          const t = performance.now(),
+            r = original(...args);
+          chunkTimes.push(performance.now() - t);
+          return r;
+        };
+        try {
+          while (performance.now() - start < 20000) {
+            const now = await frame();
+            intervals.push(now - previous);
+            previous = now;
+            while (now - lastTick >= 50) {
+              game.player.tick(new Set(["KeyW", "Sprint"]));
+              game.world.tick(game.player.pos);
+              if (game.world.tickCount % 40 === 0) game.entities.populate();
+              game.entities.tick();
+              game.projectiles.tick();
+              lastTick += 50;
+            }
+            peak = Math.max(peak, game.renderer.chunks.size);
+          }
+        } finally {
+          game.renderer.stream = original;
+        }
+        intervals.sort((a, b) => a - b);
+        emit("controlled rendered movement measurement", {
+          dimension,
+          seconds: 20,
+          fullyLoadedAtStart: true,
+          activeMobPopulation: true,
+          mobs: game.entities.mobs.length,
+          resolution: 1,
+          distance: -game.player.pos.z,
+          frames: intervals.length,
+          fps: 1000 / (intervals.reduce((a, b) => a + b, 0) / intervals.length),
+          p95: intervals[Math.floor(intervals.length * 0.95)],
+          worstFrame: intervals.at(-1),
+          chunkWorkMaxMs: Math.max(...chunkTimes),
+          peakChunks: peak,
+        });
+      }
+      const actions = {
+        terrain: () => measure("overworld"),
+        nether: () => measure("nether"),
+        explore: async () => {
+          await stage("overworld", true);
+          game.entities.clear();
+          const home = { x: -16.5, y: 4, z: -0.5 };
+          for (let i = 0; i < 24; i++) {
+            const mob = game.entities.mob(
+              i === 0 ? "chicken" : "cow",
+              { ...home, x: home.x + i * 0.2 },
+              -2400,
+            );
+            mob.health = i === 0 ? 3 : 9;
+            mob.eggTime = 2345;
+          }
+          const farm = (record) =>
+            record.pos.x >= -17 && record.pos.x <= -11 && record.pos.z === -0.5;
+          for (let repeat = 1; repeat <= 3; repeat++) {
+            view({ x: repeat * 1024 + 0.5, y: 4, z: -repeat * 1024 + 0.5 });
+            game.entities.tick();
+            game.world.chunks.delete("-2,-1");
+            await frame();
+            await frame();
+            check(
+              "unloaded animals do not regenerate old terrain",
+              !game.world.chunks.has("-2,-1"),
+              { repeat },
+            );
+            game.entities.populate();
+            check(
+              "fresh exploration still has local animals",
+              game.entities.mobs.some(
+                (m) =>
+                  Math.hypot(
+                    m.pos.x - game.player.pos.x,
+                    m.pos.z - game.player.pos.z,
+                  ) < 80,
+              ),
+              { repeat },
+            );
+            game.world.meta.entities = game.entities.serialize();
+            const save = JSON.parse(
+              JSON.stringify(game.dimensions.serialize()),
+            );
+            const savedPlayer = JSON.parse(
+              JSON.stringify(game.player.serialize()),
+            );
+            game.active = false;
+            game.dimensions = Dimensions.restore(save);
+            game.world = game.dimensions.world;
+            game.player = new Player(
+              game.world,
+              savedPlayer.pos,
+              savedPlayer.mode,
+            );
+            game.player.restore(savedPlayer);
+            game.sleep = new SleepController(game.world, game.player);
+            game.renderer.bind(game.world);
+            game.entities.clear();
+            game.entities = new Entities(game);
+            await game.prepare();
+            game.ready();
+            view({ ...home });
+            game.entities.populate();
+            const returned = game.entities.serialize().mobs.filter(farm);
+            check(
+              "saved farm returns with exactly twenty-four animals",
+              returned.length === 24,
+              { repeat },
+            );
+            check(
+              "farm health age and egg timer survive exploration restore",
+              returned.every(
+                (m) =>
+                  m.health === (m.type === "chicken" ? 3 : 9) &&
+                  m.age === -2400 &&
+                  m.eggTime === 2345,
+              ),
+              { repeat },
+            );
+            game.entities.populate();
+            check(
+              "repeat activation never duplicates the farm",
+              game.entities.serialize().mobs.filter(farm).length === 24,
+              { repeat },
+            );
+            for (let n = 0; n < 12; n++) await frame();
+          }
+          view({ x: -14, y: 5, z: 7 }, -0.2);
+          await frame();
+        },
+        lava: async () => {
+          await pool();
+          for (const edge of [-1, 15, 31]) {
+            for (let x = edge - 1; x <= edge + 1; x++)
+              for (let z = 0; z <= 2; z++)
+                for (let y = 4; y <= 7; y++) game.world.set(x, y, z, B.LAVA);
+            for (let n = 0; n < 3; n++) {
+              const p = game.player;
+              p.dead = false;
+              p.health = 20;
+              p.hurtTime = 0;
+              p.fireTicks = 0;
+              p.hunger = 10;
+              p.saturation = 0;
+              p.lastGroundY = 12;
+              view({ x: edge + 0.5, y: 12, z: 0.5 });
+              let entered = false;
+              for (let t = 0; t < 35; t++) {
+                game.world.tickCount++;
+                p.tick(new Set());
+                if (p.fireTicks && !entered) {
+                  entered = true;
+                  check("fall applies immediate lava damage", p.health === 16, {
+                    edge,
+                    repeat: n + 1,
+                    tick: t,
+                  });
+                }
+                game.ui.refreshHUD();
+                await frame();
+                if (p.dead) break;
+              }
+              check(
+                "lava fall burns without ground-impact cause",
+                entered && p.deathCause === "tried to swim in lava",
+                {
+                  edge,
+                  repeat: n + 1,
+                  health: p.health,
+                  position: { ...p.pos },
+                },
+              );
+            }
+          }
+          const p = game.player;
+          p.dead = false;
+          p.health = 20;
+          p.hurtTime = 0;
+          p.fireTicks = 299;
+          view({ x: 25.5, y: 4, z: 0.5 });
+          const saved = JSON.parse(JSON.stringify(p.serialize()));
+          p.restore(saved);
+          check("saved burning survives reload", p.fireTicks === 299);
+          game.world.set(25, 4, 0, B.WATER);
+          game.world.tickCount++;
+          p.tick(new Set());
+          check("water extinguishes immediately", p.fireTicks === 0);
+        },
+        submerged: async () => {
+          await pool();
+          view({ x: 15.5, y: 5, z: 1.5 }, 0);
+          game.player.fireTicks = 299;
+          game.ui.refreshHUD();
+          await frame();
+          await frame();
+          check(
+            "lava camera uses dense orange fog",
+            game.renderer.scene.fog.far === 2 && !game.renderer.sky.visible,
+          );
+        },
+        fire: async () => {
+          await pool();
+          view({ x: 15.5, y: 5, z: -1.5 }, -0.05);
+          game.player.fireTicks = 299;
+          game.ui.refreshHUD();
+          await frame();
+          check(
+            "burning uses original animated fire overlay",
+            !!game.ui.hud.querySelector(".fire-overlay"),
+          );
+        },
+        play: async () => {
+          await pool();
+          view({ x: 15.5, y: 10, z: 1.5 }, -0.25);
+          game.ui.debug = true;
+          game.ui.refreshHUD();
+          document.querySelector("#audit").classList.add("hidden");
+          game.lock();
+        },
+        input: async () => {
+          await stage("overworld", true);
+          game.player.mode = "Survival";
+          view({ x: 15.5, y: 4, z: -3.5 });
+          game.ui.debug = true;
+          game.ui.refreshHUD();
+          document.querySelector("#audit").classList.add("hidden");
+          game.lock();
+        },
+        hide: () => document.querySelector("#audit").classList.add("hidden"),
+      };
+      for (const [name, action] of Object.entries(actions))
+        document.querySelector("#" + name).onclick = async () => {
+          if (busy) return;
+          busy = true;
+          emit("started " + name);
+          try {
+            await action();
+          } catch (e) {
+            emit("action error", {
+              assertion: true,
+              pass: false,
+              error: e.stack,
+            });
+          } finally {
+            busy = false;
+            emit("finished " + name);
+          }
+        };
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "F8")
+          document.querySelector("#audit").classList.toggle("hidden");
+      });
+      await game.init();
+      emit("ready; no world or settings saved");
+    </script>
+  </body>
+</html>

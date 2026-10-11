@@ -1,0 +1,47 @@
+{
+  "createdAt": "2026-10-11T02:17:51.900Z",
+  "cases": [
+    {
+      "name": "nearest drop",
+      "neighbors": [
+        {
+          "dx": 1,
+          "dz": 0,
+          "id": 9
+        },
+        {
+          "dx": -1,
+          "dz": 0,
+          "id": 9
+        },
+        {
+          "dx": 0,
+          "dz": 1,
+          "id": 9
+        },
+        {
+          "dx": 0,
+          "dz": -1,
+          "id": 9
+        }
+      ]
+    },
+    {
+      "name": "renewable water above source",
+      "centerLevel": 1
+    },
+    {
+      "name": "washed torch",
+      "target": 9,
+      "drops": []
+    },
+    {
+      "name": "lava onto water",
+      "target": 9
+    },
+    {
+      "name": "water above lava source",
+      "target": 4
+    }
+  ]
+}

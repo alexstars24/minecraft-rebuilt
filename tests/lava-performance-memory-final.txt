@@ -1,0 +1,35 @@
+✔ generation yields without publishing partial terrain, preserving all dimensions and seeds (219.470333ms)
+✔ collision or editing can finish a pending chunk safely and interrupted work resumes (104.163791ms)
+✔ lighting reuses valid results and rebuilds after adjacent emission edits (67.436208ms)
+✔ streaming abandons distant unfinished generation and a later request rebuilds it (113.806417ms)
+✔ lava contact hurts immediately, repeats every half second, ignites and survives reload (47.033083ms)
+✔ lava has greater drag and slower rising than water; Creative cannot burn (13.215417ms)
+✔ a fall entering lava applies contact damage immediately and dissipates falling distance (6.85475ms)
+✔ holding jump against a one-block lava shoreline lets the player climb out (8.190833ms)
+✔ entering water extinguishes a burning player without a delayed extra fire tick (4.196667ms)
+✔ rendered snow retains all eight heights and does not hide taller faces beside thinner snow (60.1985ms)
+✔ incremental chunk meshes publish atomically and discard intervening block or state changes (202.562958ms)
+✔ streaming preserves a partially built chunk until completion without displaying partial geometry (28.055667ms)
+✔ new distant terrain is loaded before recurring distant foliage edits, then those edits are rebuilt (0.809958ms)
+✔ damage and selection follow the half slab instead of enclosing an empty half cube (0.989125ms)
+✔ stair boundary has no internal box faces or seam across a coplanar front (0.460417ms)
+✔ sloped fluid meshes share identical edge heights, omit internal walls and use rotated original flow UVs (67.344125ms)
+✔ suspended fluid has a visible underside and source pools keep still texture UVs (20.600041ms)
+✔ lava uses opaque depth-writing geometry while water retains translucent geometry (32.445791ms)
+(node:70829) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ remapped controls drive movement with the old key released, restore defaults, and retain event modifiers (13.622583ms)
+✔ hold and toggle modes use normal player crouch and sprint physics without modifying physical keys (7.861ms)
+✔ new options and bindings persist while new defaults merge with old saves and each load owns its bindings (0.845083ms)
+✔ sound category sliders alter their own channels and subtitles remain available with master volume muted (0.82275ms)
+✔ malformed saved settings cannot create invalid viewports, frame limits or shared bindings (0.336041ms)
+✔ volume updates silence and restore already playing effects without waiting for another sound event (0.403333ms)
+✔ responsive graphics preset preserves view distance and later deliberate resolution choices (0.730459ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 643.264709

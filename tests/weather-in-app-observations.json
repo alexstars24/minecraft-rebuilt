@@ -1,0 +1,2397 @@
+{
+  "observations": [
+    {
+      "label": "Rain with roof",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 0,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Rain with roof",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 0,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Shelter crossed",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 0,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 4.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 0,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 4.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Snow accumulation attempt",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 0,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 4.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 1
+    },
+    {
+      "label": "Rain with roof",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 0,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Roof edited",
+      "biome": "Plains",
+      "roof": false,
+      "saves": 0,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": true,
+      "surface": {
+        "y": 3,
+        "height": 4,
+        "id": 1
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "World reloaded",
+      "biome": "Plains",
+      "roof": false,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": true,
+      "surface": {
+        "y": 3,
+        "height": 4,
+        "id": 1
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Roof edited",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Chunk edge crossed",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 15.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Chunk edge crossed",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Snow accumulation attempt",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 1
+    },
+    {
+      "label": "World reloaded",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 1
+    },
+    {
+      "label": "Roof edited",
+      "biome": "Snowy Plains",
+      "roof": false,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 3,
+        "height": 4,
+        "id": 1
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Snow accumulation attempt",
+      "biome": "Snowy Plains",
+      "roof": false,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 3,
+        "height": 4,
+        "id": 1
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Roof edited",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Desert",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Savanna",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Taiga",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Clear requested",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.75,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.5,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.25,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0,
+      "columns": {
+        "rain": 0,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Rain requested",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0,
+      "columns": {
+        "rain": 0,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.25,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.5,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.75,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Rain with roof",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 0,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Roof edited",
+      "biome": "Plains",
+      "roof": false,
+      "saves": 0,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": true,
+      "surface": {
+        "y": 3,
+        "height": 4,
+        "id": 1
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "World reloaded",
+      "biome": "Plains",
+      "roof": false,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": true,
+      "surface": {
+        "y": 3,
+        "height": 4,
+        "id": 1
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Roof edited",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Chunk edge crossed",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 15.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Chunk edge crossed",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Snow accumulation attempt",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 1
+    },
+    {
+      "label": "World reloaded",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 1
+    },
+    {
+      "label": "Roof edited",
+      "biome": "Snowy Plains",
+      "roof": false,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 3,
+        "height": 4,
+        "id": 1
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Snow accumulation attempt",
+      "biome": "Snowy Plains",
+      "roof": false,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 3,
+        "height": 4,
+        "id": 1
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Roof edited",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Desert",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Savanna",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Taiga",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Clear requested",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.75,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.5,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.25,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0,
+      "columns": {
+        "rain": 0,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Rain requested",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0,
+      "columns": {
+        "rain": 0,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.25,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.5,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.75,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Rain with roof",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 0,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Roof edited",
+      "biome": "Plains",
+      "roof": false,
+      "saves": 0,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": true,
+      "surface": {
+        "y": 3,
+        "height": 4,
+        "id": 1
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "World reloaded",
+      "biome": "Plains",
+      "roof": false,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": true,
+      "surface": {
+        "y": 3,
+        "height": 4,
+        "id": 1
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Roof edited",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Chunk edge crossed",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 15.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Chunk edge crossed",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": null,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Snow accumulation attempt",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 1,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 1
+    },
+    {
+      "label": "World reloaded",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 1
+    },
+    {
+      "label": "Roof edited",
+      "biome": "Snowy Plains",
+      "roof": false,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 3,
+        "height": 4,
+        "id": 1
+      },
+      "snowUnderRoof": 0,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Snow accumulation attempt",
+      "biome": "Snowy Plains",
+      "roof": false,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 3,
+        "height": 4,
+        "id": 1
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Roof edited",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Desert",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Savanna",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Taiga",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Clear requested",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.75,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.5,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.25,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0,
+      "columns": {
+        "rain": 0,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Rain requested",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0,
+      "columns": {
+        "rain": 0,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.25,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.5,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 0.75,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Weather advanced",
+      "biome": "Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 349,
+        "snow": 0
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Biome changed",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 0
+    },
+    {
+      "label": "Snow accumulation attempt",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 11.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 1
+    },
+    {
+      "label": "Shelter crossed",
+      "biome": "Snowy Plains",
+      "roof": true,
+      "saves": 2,
+      "regrew": true,
+      "position": {
+        "x": 16.5,
+        "y": 4,
+        "z": 4.5
+      },
+      "rainStrength": 1,
+      "columns": {
+        "rain": 0,
+        "snow": 349
+      },
+      "underRoofWet": false,
+      "surface": {
+        "y": 7,
+        "height": 8,
+        "id": 7
+      },
+      "snowUnderRoof": 1,
+      "snowOnRoof": 1
+    }
+  ],
+  "assertions": [
+    {
+      "ok": true,
+      "message": "round 1 uncovered rain"
+    },
+    {
+      "ok": true,
+      "message": "round 1 uncovered roof reload"
+    },
+    {
+      "ok": true,
+      "message": "round 1 restored roof dry"
+    },
+    {
+      "ok": true,
+      "message": "round 1 snowy precipitation"
+    },
+    {
+      "ok": true,
+      "message": "round 1 roof snow only"
+    },
+    {
+      "ok": true,
+      "message": "round 1 snow reload"
+    },
+    {
+      "ok": true,
+      "message": "round 1 roof snow loses support"
+    },
+    {
+      "ok": true,
+      "message": "round 1 exposed snow regrows"
+    },
+    {
+      "ok": true,
+      "message": "round 1 Desert dry"
+    },
+    {
+      "ok": true,
+      "message": "round 1 Savanna dry"
+    },
+    {
+      "ok": true,
+      "message": "round 1 low Taiga rain"
+    },
+    {
+      "ok": true,
+      "message": "round 1 fade out 1"
+    },
+    {
+      "ok": true,
+      "message": "round 1 fade out 2"
+    },
+    {
+      "ok": true,
+      "message": "round 1 fade out 3"
+    },
+    {
+      "ok": true,
+      "message": "round 1 fade out 4"
+    },
+    {
+      "ok": true,
+      "message": "round 1 clear columns"
+    },
+    {
+      "ok": true,
+      "message": "round 1 fade in 1"
+    },
+    {
+      "ok": true,
+      "message": "round 1 fade in 2"
+    },
+    {
+      "ok": true,
+      "message": "round 1 fade in 3"
+    },
+    {
+      "ok": true,
+      "message": "round 1 fade in 4"
+    },
+    {
+      "ok": true,
+      "message": "round 2 uncovered rain"
+    },
+    {
+      "ok": true,
+      "message": "round 2 uncovered roof reload"
+    },
+    {
+      "ok": true,
+      "message": "round 2 restored roof dry"
+    },
+    {
+      "ok": true,
+      "message": "round 2 snowy precipitation"
+    },
+    {
+      "ok": true,
+      "message": "round 2 roof snow only"
+    },
+    {
+      "ok": true,
+      "message": "round 2 snow reload"
+    },
+    {
+      "ok": true,
+      "message": "round 2 roof snow loses support"
+    },
+    {
+      "ok": true,
+      "message": "round 2 exposed snow regrows"
+    },
+    {
+      "ok": true,
+      "message": "round 2 Desert dry"
+    },
+    {
+      "ok": true,
+      "message": "round 2 Savanna dry"
+    },
+    {
+      "ok": true,
+      "message": "round 2 low Taiga rain"
+    },
+    {
+      "ok": true,
+      "message": "round 2 fade out 1"
+    },
+    {
+      "ok": true,
+      "message": "round 2 fade out 2"
+    },
+    {
+      "ok": true,
+      "message": "round 2 fade out 3"
+    },
+    {
+      "ok": true,
+      "message": "round 2 fade out 4"
+    },
+    {
+      "ok": true,
+      "message": "round 2 clear columns"
+    },
+    {
+      "ok": true,
+      "message": "round 2 fade in 1"
+    },
+    {
+      "ok": true,
+      "message": "round 2 fade in 2"
+    },
+    {
+      "ok": true,
+      "message": "round 2 fade in 3"
+    },
+    {
+      "ok": true,
+      "message": "round 2 fade in 4"
+    },
+    {
+      "ok": true,
+      "message": "round 3 uncovered rain"
+    },
+    {
+      "ok": true,
+      "message": "round 3 uncovered roof reload"
+    },
+    {
+      "ok": true,
+      "message": "round 3 restored roof dry"
+    },
+    {
+      "ok": true,
+      "message": "round 3 snowy precipitation"
+    },
+    {
+      "ok": true,
+      "message": "round 3 roof snow only"
+    },
+    {
+      "ok": true,
+      "message": "round 3 snow reload"
+    },
+    {
+      "ok": true,
+      "message": "round 3 roof snow loses support"
+    },
+    {
+      "ok": true,
+      "message": "round 3 exposed snow regrows"
+    },
+    {
+      "ok": true,
+      "message": "round 3 Desert dry"
+    },
+    {
+      "ok": true,
+      "message": "round 3 Savanna dry"
+    },
+    {
+      "ok": true,
+      "message": "round 3 low Taiga rain"
+    },
+    {
+      "ok": true,
+      "message": "round 3 fade out 1"
+    },
+    {
+      "ok": true,
+      "message": "round 3 fade out 2"
+    },
+    {
+      "ok": true,
+      "message": "round 3 fade out 3"
+    },
+    {
+      "ok": true,
+      "message": "round 3 fade out 4"
+    },
+    {
+      "ok": true,
+      "message": "round 3 clear columns"
+    },
+    {
+      "ok": true,
+      "message": "round 3 fade in 1"
+    },
+    {
+      "ok": true,
+      "message": "round 3 fade in 2"
+    },
+    {
+      "ok": true,
+      "message": "round 3 fade in 3"
+    },
+    {
+      "ok": true,
+      "message": "round 3 fade in 4"
+    }
+  ],
+  "errors": []
+}

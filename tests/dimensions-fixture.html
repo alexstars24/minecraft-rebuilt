@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <title>Dimension travel and save audit</title>
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+    </script>
+    <style>
+      #audit-controls {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        z-index: 100;
+        background: #222e;
+        padding: 8px;
+        color: white;
+        font:
+          12px Helvetica,
+          sans-serif;
+        max-width: 700px;
+      }
+      #audit-controls button {
+        margin: 2px;
+        padding: 5px;
+      }
+      #audit-report {
+        white-space: pre-wrap;
+        max-height: 18vh;
+        overflow: auto;
+        font:
+          12px Helvetica,
+          sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hud"></div>
+    <div id="screens"></div>
+    <div id="tooltip"></div>
+    <div id="toast"></div>
+    <div id="audit-controls">
+      <div>
+        Disposable dimension lifecycle audit. Scripted player placement and
+        portal ticks; not captured manual gameplay.
+      </div>
+      <button id="create">Create disposable world</button
+      ><button id="build">Build and ignite portal with held tool</button>
+      <button id="enter">Enter portal (80 live ticks)</button
+      ><button id="exit">Leave portal and advance cooldown</button>
+      <button id="save">Save and reopen dimension</button
+      ><button id="load">Restore after page reload</button>
+      <button id="break">Break portal frame</button
+      ><button id="death">Die and respawn home</button>
+      <button id="clean">Finish audit and remove disposable save</button>
+      <button id="landscape">View dimension landscape</button>
+      <select id="biome" aria-label="Nether biome preview">
+        <option>Nether Wastes</option>
+        <option>Soul Sand Valley</option>
+        <option>Crimson Forest</option>
+        <option>Warped Forest</option>
+        <option>Basalt Deltas</option></select
+      ><button id="preview">Preview selected Nether biome</button>
+      <button id="audio">Check original dimension audio</button>
+      <button id="end">Visit unfinished End terrain</button>
+      <button id="repeat">Repeat travel, save and respawn three times</button>
+      <pre id="audit-report">Initializing…</pre>
+    </div>
+    <script type="module">
+      import { Game } from "../src/main.js";
+      import { B } from "../src/blocks.js";
+      import {
+        portalCell,
+        findPortal,
+        touchingPortal,
+      } from "../src/portals.js";
+      import { loadWorld, deleteWorld } from "../src/storage.js";
+      import { fluidDelay } from "../src/fluids.js";
+      import { emptyBucket } from "../src/buckets.js";
+      const game = new Game();
+      const report = document.querySelector("#audit-report");
+      const observations = [];
+      let id =
+          sessionStorage.getItem("dimension-audit-owned-id") ||
+          new URL(location.href).searchParams.get("owned"),
+        busy = false;
+      const emit = (label, extra = {}) => {
+        observations.push({
+          label,
+          dimension: game.world?.dimension,
+          position: { ...game.player?.pos },
+          ...extra,
+        });
+        report.textContent = JSON.stringify(
+          {
+            busy,
+            id,
+            assertions: observations.filter((o) => o.assertion).length,
+            failures: observations.filter((o) => o.assertion && !o.pass),
+            observations,
+          },
+          null,
+          2,
+        );
+        report.scrollTop = report.scrollHeight;
+      };
+      const check = (label, pass, extra = {}) =>
+        emit(label, { assertion: true, pass: !!pass, ...extra });
+      const actions = new Map();
+      const action = (selector, work) => {
+        actions.set(selector, work);
+        document.querySelector(selector).addEventListener("click", async () => {
+          if (busy) return;
+          busy = true;
+          document
+            .querySelectorAll("#audit-controls button")
+            .forEach((button) => (button.disabled = true));
+          emit("action started", { action: selector });
+          try {
+            await work();
+          } catch (error) {
+            check("action error", false, {
+              error: String(error),
+              stack: error.stack,
+            });
+          } finally {
+            busy = false;
+            document
+              .querySelectorAll("#audit-controls button")
+              .forEach((button) => (button.disabled = false));
+            emit("ready");
+          }
+        });
+      };
+      const closeEnough = (a, b) => Math.abs(a - b) < 1e-6;
+      const resetView = () => {
+        game.player.prev = { ...game.player.pos };
+        game.player.renderPos = game.player.pos;
+        game.player.vel = { x: 0, y: 0, z: 0 };
+        game.player.pitch = -0.1;
+      };
+      const sentinel = () => {
+        const world = game.world;
+        world.set(
+          15,
+          8,
+          -17,
+          world.dimension === "overworld" ? B.IRON_BLOCK : B.GOLD_BLOCK,
+        );
+        world.containers.set("-17,150,15", {
+          type: "chest",
+          slots: [
+            {
+              id: world.dimension === "overworld" ? "diamond" : "quartz",
+              count: 7,
+            },
+          ],
+        });
+      };
+      const verifyRecord = async () => {
+        const save = await loadWorld(id),
+          active = save?.activeDimension;
+        check(
+          "save format and active dimension",
+          save?.format === 2 && active === game.world.dimension,
+          { active },
+        );
+        check(
+          "shared inventory survives",
+          game.player.inventory.slots[0]?.id === "diamond" &&
+            game.player.inventory.slots[0]?.count === 17,
+        );
+        check(
+          "active sentinel",
+          game.world.get(15, 8, -17) ===
+            (active === "overworld" ? B.IRON_BLOCK : B.GOLD_BLOCK),
+        );
+        check(
+          "local container contents",
+          game.world.containers.get("-17,150,15")?.slots[0]?.id ===
+            (active === "overworld" ? "diamond" : "quartz"),
+        );
+        if (save?.dimensions?.nether)
+          check(
+            "inactive Overworld sentinel",
+            new Map(save.dimensions.overworld.edits).get("15,8,-17") ===
+              B.IRON_BLOCK,
+          );
+        if (active === "nether") {
+          check(
+            "Nether water evaporation and lava timing",
+            game.world.get(0, 150, 0) !== B.WATER &&
+              fluidDelay(game.world, B.LAVA) === 10,
+          );
+          check("cooldown persisted", game.player.portalCooldown === 300);
+          check(
+            "no inappropriate Overworld mobs",
+            game.entities.mobs.length === 0,
+          );
+        }
+      };
+      action("#create", async () => {
+        if (id) {
+          const prior = await loadWorld(id);
+          if (prior?.meta.name === "Disposable dimension lifecycle audit")
+            await deleteWorld(id);
+        }
+        await game.create({
+          name: "Disposable dimension lifecycle audit",
+          seed: "dimension-audit",
+          mode: "Creative",
+          difficulty: "Normal",
+          type: "Superflat",
+          structures: true,
+          commands: true,
+          randomTickSpeed: 0,
+        });
+        id = game.id;
+        sessionStorage.setItem("dimension-audit-owned-id", id);
+        game.player.inventory.slots[0] = { id: "diamond", count: 17 };
+        game.player.inventory.slots[1] = {
+          id: "flint_and_steel",
+          count: 1,
+          durability: 64,
+        };
+        game.player.inventory.selected = 1;
+        sentinel();
+        check(
+          "new world starts in Overworld",
+          game.world.dimension === "overworld",
+        );
+        await game.save(true);
+      });
+      action("#build", async () => {
+        const rect = { x: 15, y: 4, z: -17, axis: "x", width: 2, height: 3 };
+        for (let v = -1; v <= 3; v++)
+          for (let u = -1; u <= 2; u++) {
+            const p = portalCell(rect, u, v),
+              edge = v === -1 || v === 3 || u === -1 || u === 2;
+            game.world.set(p.x, p.y, p.z, edge ? B.OBSIDIAN : B.AIR);
+          }
+        game.player.inventory.selected = 1;
+        game.useCooldown = 0;
+        game.target = {
+          x: 15,
+          y: 3,
+          z: -17,
+          id: B.OBSIDIAN,
+          normal: { x: 0, y: 1, z: 0 },
+        };
+        game.mobTarget = null;
+        game.use();
+        check(
+          "held flint and steel ignites actual portal",
+          !!findPortal(game.world, rect),
+        );
+        check(
+          "Creative ignition retains tool durability",
+          game.player.inventory.held?.durability === 64,
+        );
+        await game.save(true);
+      });
+      action("#enter", async () => {
+        const portals = game.world.edits;
+        let at;
+        for (const [pos, block] of portals)
+          if (block === B.NETHER_PORTAL) {
+            const [x, y, z] = pos.split(",").map(Number);
+            at = { x, y, z };
+            break;
+          }
+        if (!at) throw new Error("No active portal");
+        const rect = findPortal(game.world, at);
+        game.player.pos = {
+          x: rect.x + (rect.axis === "x" ? 1 : 0.5),
+          y: rect.y,
+          z: rect.z + (rect.axis === "z" ? 1 : 0.5),
+        };
+        game.player.yaw = rect.axis === "x" ? 0 : Math.PI / 2;
+        resetView();
+        game.player.mode = "Survival";
+        game.player.portalCooldown = 0;
+        game.portals.progress = 0;
+        const source = game.world.dimension,
+          started = performance.now();
+        for (let tick = 1; tick <= 80; tick++) {
+          await new Promise((resolve) => setTimeout(resolve, 50));
+          game.portals.tick();
+          game.ui.refreshHUD();
+          if (tick === 79)
+            check(
+              "does not travel before 80 ticks",
+              game.world.dimension === source && !game.changing,
+              { elapsedMs: performance.now() - started },
+            );
+        }
+        while (game.changing)
+          await new Promise((resolve) => setTimeout(resolve, 50));
+        check(
+          "portal changes dimension after 80 ticks",
+          game.world.dimension !== source,
+          { elapsedMs: performance.now() - started },
+        );
+        check(
+          "arrival inside active portal",
+          !!touchingPortal(game.world, game.player),
+        );
+        check(
+          "arrival body does not collide",
+          !game.player.collides(
+            game.player.pos.x,
+            game.player.pos.y,
+            game.player.pos.z,
+          ),
+        );
+        check(
+          "travelling preserves inventory",
+          game.player.inventory.slots[0]?.count === 17,
+        );
+        game.player.mode = "Creative";
+        if (game.world.dimension === "nether") {
+          game.player.inventory.slots[2] = { id: "water_bucket", count: 1 };
+          game.player.inventory.selected = 2;
+          game.world.set(0, 149, 0, B.OBSIDIAN);
+          game.world.set(0, 150, 0, B.AIR);
+          const poured = emptyBucket(game.player, {
+            x: 0,
+            y: 149,
+            z: 0,
+            id: B.OBSIDIAN,
+            normal: { x: 0, y: 1, z: 0 },
+          });
+          check(
+            "water evaporates in actual Nether",
+            poured?.evaporated === true && game.world.get(0, 150, 0) === B.AIR,
+          );
+        }
+        sentinel();
+        await game.save(true);
+        await verifyRecord();
+      });
+      action("#exit", async () => {
+        const rect = touchingPortal(game.world, game.player);
+        if (rect) game.player.pos[rect.axis === "x" ? "z" : "x"] += 3;
+        resetView();
+        for (let i = 0; i < 300; i++) game.portals.tick();
+        check(
+          "cooldown expires after leaving portal",
+          game.player.portalCooldown === 0,
+        );
+        game.ui.debug = true;
+        game.ui.refreshHUD();
+      });
+      action("#save", async () => {
+        const dim = game.world.dimension,
+          pos = { ...game.player.pos };
+        game.player.portalCooldown = 300;
+        await game.quit();
+        await game.load(id);
+        check(
+          "quit and reload retains dimension",
+          game.world.dimension === dim,
+        );
+        check(
+          "quit and reload retains position",
+          ["x", "y", "z"].every((k) => closeEnough(game.player.pos[k], pos[k])),
+        );
+        await verifyRecord();
+      });
+      action("#load", async () => {
+        if (!id) throw new Error("No owned audit save");
+        if (
+          (await loadWorld(id))?.meta.name !==
+          "Disposable dimension lifecycle audit"
+        )
+          throw new Error("Refusing to load an unidentified audit save");
+        sessionStorage.setItem("dimension-audit-owned-id", id);
+        await game.load(id);
+        await verifyRecord();
+      });
+      action("#break", async () => {
+        const rect = findPortal(game.world, game.player.pos);
+        if (!rect) throw new Error("No nearby portal");
+        const p = portalCell(rect, -1, 1);
+        game.world.set(p.x, p.y, p.z, B.AIR);
+        for (let i = 0; i < 5; i++) game.world.tick();
+        check(
+          "broken frame removes entire portal",
+          !findPortal(game.world, rect),
+        );
+        await game.save(true);
+      });
+      action("#death", async () => {
+        game.player.mode = "Survival";
+        game.player.dead = true;
+        game.player.health = 0;
+        game.player.inventory.slots[0] = { id: "diamond", count: 17 };
+        await game.respawn();
+        check(
+          "death returns to Overworld",
+          game.world.dimension === "overworld",
+        );
+        check(
+          "respawn restores vitals",
+          !game.player.dead && game.player.health === 20,
+        );
+        check(
+          "respawn uses shared home position",
+          Math.abs(game.player.pos.x - game.player.spawn.x) < 1,
+        );
+        game.player.mode = "Creative";
+        await game.save(true);
+      });
+      action("#clean", async () => {
+        if (game.active) await game.quit();
+        const save = await loadWorld(id);
+        if (save?.meta.name !== "Disposable dimension lifecycle audit")
+          throw new Error("Refusing to remove unidentified save");
+        await deleteWorld(id);
+        check("owned disposable record removed", !(await loadWorld(id)));
+        sessionStorage.removeItem("dimension-audit-owned-id");
+        id = null;
+      });
+      action("#landscape", async () => {
+        game.player.yaw = Math.PI;
+        game.player.pitch = -0.15;
+        resetView();
+        game.ui.debug = true;
+        game.ui.refreshHUD();
+        check(
+          "landscape view uses dimension environment",
+          game.world.dimension === "nether" || game.world.dimension === "end",
+        );
+      });
+      action("#preview", async () => {
+        if (game.world.dimension !== "nether")
+          throw new Error("Enter the Nether first");
+        const biome = document.querySelector("#biome").value;
+        const locations = {
+          "Basalt Deltas": [-800, 74, -800],
+          "Soul Sand Valley": [-800, 92, -768],
+          "Crimson Forest": [-800, 56, -672],
+          "Warped Forest": [-800, 55, -384],
+          "Nether Wastes": [-800, 45, 224],
+        };
+        const [x, y, z] = locations[biome];
+        game.player.pos = { x: x + 0.5, y: y + 1.01, z: z + 0.5 };
+        game.player.yaw = Math.PI;
+        resetView();
+        // Aim the diagnostic camera into the cavern rather than a nearby cliff.
+        let bestDistance = -1;
+        for (const yaw of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+          let distance = 0;
+          for (; distance < 24; distance++)
+            if (
+              game.world.get(
+                game.player.pos.x - Math.sin(yaw) * distance,
+                game.player.pos.y + game.player.eye,
+                game.player.pos.z - Math.cos(yaw) * distance,
+              )
+            )
+              break;
+          if (distance > bestDistance) {
+            bestDistance = distance;
+            game.player.yaw = yaw;
+          }
+        }
+        game.renderer.bind(game.world);
+        game.entities.clear();
+        game.projectiles.clear();
+        game.changing = true;
+        game.travelLoading = true;
+        await game.prepare();
+        game.travelLoading = false;
+        game.ready(true);
+        game.ui.debug = true;
+        game.ui.refreshHUD();
+        check(
+          "biome preview matches selected region",
+          game.world.biome(x, z) === biome,
+          { biome },
+        );
+        check(
+          "dimension has no sun, clouds or precipitation",
+          game.world.hasSky === false,
+        );
+        check(
+          "biome preview has a collision-free player",
+          !game.player.collides(
+            game.player.pos.x,
+            game.player.pos.y,
+            game.player.pos.z,
+          ),
+        );
+      });
+      action("#audio", async () => {
+        game.audio.init();
+        await game.audio.ready;
+        check(
+          "original audio buffers decoded",
+          game.audio.failures.length === 0,
+          { failures: game.audio.failures, buffers: game.audio.buffers.size },
+        );
+        for (const name of [
+          "portal.ambient",
+          "portal.trigger",
+          "portal.travel",
+          "fire.ignite",
+          "step.netherrack",
+          "dig.basalt",
+          "hit.soul_sand",
+        ])
+          game.audio.play(name, 0.3, 1);
+        check(
+          "original portal and block events play",
+          game.audio.recentSounds.slice(-7).length === 7 &&
+            game.audio.recentSounds
+              .slice(-7)
+              .every((sound) => game.audio.buffers.has(sound.key)),
+        );
+        check(
+          "Nether and End original music registered",
+          game.audio.musicNames("nether").length === 7 &&
+            game.audio
+              .musicNames("end")
+              .some((name) => name === "music.end.the_end"),
+        );
+      });
+      action("#end", async () => {
+        await game.travel("end", { position: { x: 0.5, y: 75, z: 0.5 } });
+        sentinel();
+        check(
+          "unfinished End has own terrain and sky",
+          game.world.dimension === "end" &&
+            game.world.get(0, 60, 0) === B.END_STONE,
+        );
+        game.ui.debug = true;
+        game.ui.refreshHUD();
+        await game.save(true);
+      });
+      action("#repeat", async () => {
+        await actions.get("#create")();
+        for (let circuit = 1; circuit <= 3; circuit++) {
+          await actions.get("#build")();
+          await actions.get("#enter")();
+          await actions.get("#save")();
+          await actions.get("#exit")();
+          await actions.get("#enter")();
+          await actions.get("#save")();
+          await actions.get("#enter")();
+          await actions.get("#death")();
+          await actions.get("#save")();
+          emit("repeated circuit complete", { circuit });
+        }
+      });
+      await game.init();
+      emit("initialized");
+    </script>
+  </body>
+</html>

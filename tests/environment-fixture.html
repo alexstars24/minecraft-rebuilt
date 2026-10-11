@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Snow and underwater lighting audit</title>
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+    </script>
+    <style>
+      #audit-toolbar,
+      #audit-report {
+        position: fixed;
+        z-index: 100;
+        font:
+          12px Helvetica,
+          sans-serif;
+        color: white;
+        background: #202020;
+        padding: 8px;
+      }
+      #audit-toolbar {
+        top: 8px;
+        left: 8px;
+      }
+      #audit-toolbar button {
+        padding: 5px;
+        font: inherit;
+        margin-right: 5px;
+      }
+      #audit-report {
+        left: 8px;
+        bottom: 8px;
+        white-space: pre-wrap;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hud"></div>
+    <div id="screens"></div>
+    <div id="tooltip"></div>
+    <div id="toast"></div>
+    <div id="audit-toolbar">
+      <button id="cow-sound">Cow sound and subtitle</button
+      ><button id="break-snow">Break snow support</button
+      ><button id="restore-snow">Restore snow support</button
+      ><button id="order">Reverse chunk build order</button
+      ><button id="roundtrip">Save and reload fixture</button>
+    </div>
+    <pre id="audit-report">Loading renderer...</pre>
+    <script type="module">
+      import { World } from "../src/world.js";
+      import { B } from "../src/blocks.js";
+      import { VoxelRenderer } from "../src/render.js";
+      import { Player } from "../src/player.js";
+      import { sampleChunkLight } from "../src/lighting.js";
+      import { defaults } from "../src/storage.js";
+      import { UI } from "../src/ui.js";
+      import { AudioEngine } from "../src/audio.js";
+      const settings = {
+        ...defaults,
+        keyBindings: { ...defaults.keyBindings },
+        brightness: 0.3,
+        subtitles: true,
+      };
+      let world = new World({
+        type: "Superflat",
+        randomTickSpeed: 0,
+        time: 6000,
+      });
+      let order = [0, 1],
+        saveCount = 0;
+      for (let z = 2; z <= 17; z++)
+        for (let x = 8; x <= 23; x++) {
+          world.set(x, 3, z, B.SAND);
+          for (let y = 4; y <= 6; y++) world.set(x, y, z, B.WATER);
+        }
+      for (let y = 3; y <= 6; y++) {
+        for (let x = 7; x <= 24; x++) {
+          world.set(x, y, 1, B.STONE);
+          world.set(x, y, 18, B.STONE);
+        }
+        for (let z = 2; z < 18; z++) {
+          world.set(7, y, z, B.STONE);
+          world.set(24, y, z, B.STONE);
+        }
+      }
+      world.set(12, 4, 19, B.DIRT);
+      world.set(12, 5, 19, B.DIRT);
+      world.set(12, 6, 19, B.GRASS);
+      world.set(12, 7, 19, B.SNOW);
+      const renderer = new VoxelRenderer(
+        document.querySelector("#game"),
+        settings,
+      );
+      await renderer.init();
+      const player = new Player(world, { x: 15.5, y: 9, z: 23 }, "Creative");
+      player.pitch = -0.6;
+      player.yaw = 0;
+      player.renderEye = player.eye;
+      const audio = new AudioEngine(settings);
+      const fixtureGame = {
+        settings,
+        renderer,
+        player,
+        world,
+        active: true,
+        audio,
+      };
+      const ui = new UI(fixtureGame);
+      ui.playing();
+      audio.onSound = (name, position, range) =>
+        ui.soundCaption(name, position, range);
+      document.querySelector("#cow-sound").onclick = async () => {
+        audio.init();
+        await audio.ready;
+        audio.play("mob.cow.say", 0.4, 1, {
+          x: player.pos.x + 3,
+          y: player.pos.y,
+          z: player.pos.z,
+        });
+        ui.refreshHUD();
+      };
+      let ready = false;
+      function rebuild(label) {
+        ready = false;
+        renderer.bind(world);
+        for (const x of order)
+          for (const z of [0, 1]) renderer.build(world.generate(x, z));
+        ready = true;
+        report(label);
+      }
+      function report(label) {
+        const chunk = world.generate(0, 0),
+          neighbor = world.generate(1, 0);
+        document.querySelector("#audit-report").textContent = JSON.stringify(
+          {
+            label,
+            support: world.get(12, 6, 19),
+            snow: world.get(12, 7, 19),
+            borderSky: sampleChunkLight(chunk, 16, 4, 8)[0] * 15,
+            neighborSky: sampleChunkLight(neighbor, 0, 4, 8)[0] * 15,
+            buildOrder: order,
+            saves: saveCount,
+            meshes: renderer.chunks.size,
+          },
+          null,
+          2,
+        );
+      }
+      rebuild("Initial snow and pool");
+      document.querySelector("#break-snow").onclick = () => {
+        world.set(12, 6, 19, 0);
+        rebuild("Support broken");
+      };
+      document.querySelector("#restore-snow").onclick = () => {
+        world.set(12, 6, 19, B.GRASS);
+        world.set(12, 7, 19, B.SNOW);
+        rebuild("Support restored");
+      };
+      document.querySelector("#order").onclick = () => {
+        order.reverse();
+        rebuild("Build order reversed");
+      };
+      document.querySelector("#roundtrip").onclick = () => {
+        const save = JSON.parse(JSON.stringify(world.serialize()));
+        world = new World(save.meta);
+        world.restore(save);
+        player.world = world;
+        fixtureGame.world = world;
+        saveCount++;
+        rebuild("Save reloaded");
+      };
+      let previous = performance.now(),
+        hudTime = 0;
+      function frame(now) {
+        if (ready)
+          renderer.update(
+            player,
+            Math.min(0.1, (now - previous) / 1000),
+            false,
+            0,
+          );
+        if (now - hudTime > 100) {
+          ui.refreshHUD();
+          hudTime = now;
+        }
+        previous = now;
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>
