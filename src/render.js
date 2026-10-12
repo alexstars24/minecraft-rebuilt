@@ -78,6 +78,11 @@ function geometry(a) {
   g.computeBoundingSphere();
   return g;
 }
+// Rotates a face index (+x, -x, +y, -y, +z, -z) by a block's facing.
+function turnFace(face, facing = 0) {
+  for (let i = 0; i < facing; i++) face = [4, 5, 2, 3, 1, 0][face];
+  return face;
+}
 export class VoxelRenderer {
   constructor(canvas, settings) {
     this.settings = settings;
@@ -503,7 +508,15 @@ export class VoxelRenderer {
                       ? "farmland_moist"
                       : id === B.END_PORTAL_FRAME && boxIndex > 0
                         ? "end_portal_frame_eye"
-                        : faceTexture(id, f),
+                        : faceTexture(
+                            id,
+                            b.texture?.front
+                              ? turnFace(
+                                  f,
+                                  stateAt(world, wx + x, y, wz + z).facing,
+                                )
+                              : f,
+                          ),
                   [u0, v0, u1, v1] = this.coords[tile] || this.coords.stone;
                 const uv = vs.map((v) => {
                   const [xx, yy, zz] =

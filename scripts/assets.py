@@ -23,9 +23,12 @@ def load(name,tinted=True):
         return im.crop((7,6,9,16) if name=='torch_side' else (7,6,9,8)).resize((16,16),Image.Resampling.NEAREST)
     if name.startswith('chest_'):
         skin=Image.open(tex/'entity/chest/normal.png').convert('RGBA')
-        if name=='chest_top': im=skin.crop((14,0,28,14)).resize((16,16),Image.Resampling.NEAREST)
+        # The lid is modelled upside down: its visible top is the (28,0) face, and
+        # the front faces with the latch shadow are the x=42 column.
+        if name=='chest_top': im=skin.crop((28,0,42,14)).resize((16,16),Image.Resampling.NEAREST)
         else:
-            im=Image.new('RGBA',(16,16));im.paste(skin.crop((14,14,28,19)).resize((16,6),Image.Resampling.NEAREST),(0,0));im.paste(skin.crop((14,33,28,43)).resize((16,10),Image.Resampling.NEAREST),(0,6))
+            x0=42 if name=='chest_front' else 14
+            im=Image.new('RGBA',(16,16));im.paste(skin.crop((x0,14,x0+14,19)).resize((16,6),Image.Resampling.NEAREST),(0,0));im.paste(skin.crop((x0,33,x0+14,43)).resize((16,10),Image.Resampling.NEAREST),(0,6))
             if name=='chest_front': im.paste(skin.crop((1,1,3,5)).resize((2,4),Image.Resampling.NEAREST),(7,5))
         return im
     if name=='grass_block_side' and tinted:
