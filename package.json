@@ -8,7 +8,8 @@
     "start": "node scripts/serve.mjs",
     "test": "node --test --test-concurrency=2 tests/*.test.mjs",
     "assets": "python3 scripts/assets.py",
-    "icons": "node scripts/render-icons.cjs"
+    "icons": "node scripts/render-icons.cjs",
+    "atlas": "node scripts/definitions.mjs && node scripts/build-atlas.cjs && node scripts/render-icons.cjs"
   },
   "dependencies": {
     "three": "0.180.0"
