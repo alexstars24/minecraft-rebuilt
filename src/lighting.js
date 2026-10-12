@@ -7,6 +7,19 @@ export function skyOpacity(id, state = {}) {
   return id === B.WATER || b?.leaf ? 1 : 0;
 }
 
+// Stateless per-id opacity/emission, built once blocks are registered.
+let tables = null;
+function lightTables() {
+  if (tables?.size === blocks.length) return tables;
+  const opacityOf = new Uint8Array(65536),
+    emissionOf = new Uint8Array(65536);
+  for (let id = 0; id < blocks.length; id++) {
+    opacityOf[id] = skyOpacity(id);
+    emissionOf[id] = blocks[id]?.emission || 0;
+  }
+  return (tables = { size: blocks.length, opacityOf, emissionOf });
+}
+
 // Include every cell that can illuminate a face in the central chunk. This
 // makes boundaries independent of which neighboring mesh was built first.
 export function computeLighting(chunk, world = null) {
@@ -68,58 +81,78 @@ export function* lightingSteps(chunk, world = null) {
       )
         overrides.set((y - MIN_Y) * plane + lz * width + lx, state);
     }
+  const { opacityOf, emissionOf } = lightTables();
   for (let p = 0; p < plane; p++) {
     if (p % width === 0) yield;
-    const { source, lx, lz } = columns[p];
+    const { source, lx, lz } = columns[p],
+      data = source.data,
+      base = lz * 16 + lx;
     let sun = world?.hasSky === false ? 0 : 15;
     for (let y = topY; y >= MIN_Y; y--) {
       const i = (y - MIN_Y) * plane + p,
-        id = source.data[index(lx, y, lz)];
-      const state = overrides.get(i),
-        b = blocks[id];
-      opacity[i] = skyOpacity(id, state);
+        id = data[(y - MIN_Y) * 256 + base];
+      const state = overrides.size ? overrides.get(i) : undefined;
+      let emitted;
+      if (state) {
+        opacity[i] = skyOpacity(id, state);
+        emitted =
+          blocks[id]?.emission || (id === B.FURNACE && state.lit ? 13 : 0);
+      } else {
+        opacity[i] = opacityOf[id];
+        emitted = emissionOf[id];
+      }
       sun = Math.max(0, sun - opacity[i]);
       sky[i] = sun;
-      const emitted = b?.emission || (id === B.FURNACE && state?.lit ? 13 : 0);
       if (emitted) {
         light[i] = emitted;
         lightQueue.push(i);
       }
     }
   }
-  const visitNeighbors = (i, visit) => {
-    const x = i % width,
-      z = Math.floor(i / width) % width,
-      y = Math.floor(i / plane);
-    if (x > 0) visit(i - 1);
-    if (x < width - 1) visit(i + 1);
-    if (z > 0) visit(i - width);
-    if (z < width - 1) visit(i + width);
-    if (y > 0) visit(i - plane);
-    if (y < height - 1) visit(i + plane);
-  };
+  // Neighbor visits are inlined: this runs over every cell of a 46x46 halo.
+  const lastX = width - 1,
+    lastZ = width - 1,
+    lastY = height - 1;
+  const drops = (values, from, j) =>
+    values[from] - (opacity[j] > 1 ? opacity[j] : 1);
   // Start at actual skylight frontiers instead of queuing the entire sky.
   for (let i = 0; i < N; i++) {
     if (i % 4096 === 0) yield;
     if (sky[i] <= 1) continue;
-    let frontier = false;
-    visitNeighbors(i, (j) => {
-      if (sky[j] < sky[i] - Math.max(1, opacity[j])) frontier = true;
-    });
-    if (frontier) skyQueue.push(i);
+    const x = i % width,
+      z = Math.floor(i / width) % width,
+      y = Math.floor(i / plane);
+    if (
+      (x > 0 && sky[i - 1] < drops(sky, i, i - 1)) ||
+      (x < lastX && sky[i + 1] < drops(sky, i, i + 1)) ||
+      (z > 0 && sky[i - width] < drops(sky, i, i - width)) ||
+      (z < lastZ && sky[i + width] < drops(sky, i, i + width)) ||
+      (y > 0 && sky[i - plane] < drops(sky, i, i - plane)) ||
+      (y < lastY && sky[i + plane] < drops(sky, i, i + plane))
+    )
+      skyQueue.push(i);
   }
   const flood = function* (values, queue) {
+    const spread = (i, j) => {
+      const next = drops(values, i, j);
+      if (next > values[j]) {
+        values[j] = next;
+        queue.push(j);
+      }
+    };
     for (let head = 0; head < queue.length; head++) {
       if (head % 4096 === 0) yield;
       const i = queue[head];
       if (values[i] <= 1) continue;
-      visitNeighbors(i, (j) => {
-        const next = values[i] - Math.max(1, opacity[j]);
-        if (next > values[j]) {
-          values[j] = next;
-          queue.push(j);
-        }
-      });
+      const x = i % width,
+        z = Math.floor(i / width) % width,
+        y = Math.floor(i / plane);
+      if (x > 0) spread(i, i - 1);
+      if (x < lastX) spread(i, i + 1);
+      if (z > 0) spread(i, i - width);
+      if (z < lastZ) spread(i, i + width);
+      if (y > 0) spread(i, i - plane);
+      if (y < lastY) spread(i, i + plane);
     }
   };
   yield* flood(sky, skyQueue);

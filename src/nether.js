@@ -36,18 +36,36 @@ export function netherBiome(world, x, z) {
 // Coarse continuous density samples form connected caves, cliffs and shelves.
 // This generator is independently designed; Minecraft seed parity is unresolved.
 function densitySample(world, x, y, z) {
-  world.netherDensity ??= new Map();
-  const key = `${x},${y},${z}`;
-  if (!world.netherDensity.has(key)) {
-    const density =
-      world.n.n3(x / 47, y / 35, z / 47) * 0.8 +
-      world.n.n3(x / 22 + 700, y / 18, z / 22 - 90) * 0.24 +
-      0.07 +
-      Math.max(0, (14 - y) / 14) +
-      Math.max(0, (y - 107) / 20);
-    world.netherDensity.set(key, density);
+  return (
+    world.n.n3(x / 47, y / 35, z / 47) * 0.8 +
+    world.n.n3(x / 22 + 700, y / 18, z / 22 - 90) * 0.24 +
+    0.07 +
+    Math.max(0, (14 - y) / 14) +
+    Math.max(0, (y - 107) / 20)
+  );
+}
+// Lattice samples are cached per 4-block column over y 0..132. The cache is
+// bounded and cleared wholesale, so long Nether trips do not grow memory.
+const COLUMN_SAMPLES = 34,
+  COLUMN_CACHE_LIMIT = 16384;
+function densityColumn(world, x, z) {
+  const cache = (world.netherDensity ??= new Map()),
+    key = (x / 4 + 33554432) * 67108864 + (z / 4 + 33554432);
+  let column = cache.get(key);
+  if (!column) {
+    if (cache.size >= COLUMN_CACHE_LIMIT) cache.clear();
+    column = new Float64Array(COLUMN_SAMPLES);
+    for (let i = 0; i < COLUMN_SAMPLES; i++)
+      column[i] = densitySample(world, x, i * 4, z);
+    cache.set(key, column);
   }
-  return world.netherDensity.get(key);
+  return column;
+}
+function cachedSample(world, column, x, y, z) {
+  const i = y / 4;
+  return i >= 0 && i < COLUMN_SAMPLES
+    ? column[i]
+    : densitySample(world, x, y, z);
 }
 export function netherDensity(world, x, y, z) {
   const bx = Math.floor(x / 4) * 4,
@@ -56,15 +74,19 @@ export function netherDensity(world, x, y, z) {
   const fx = (x - bx) / 4,
     fy = (y - by) / 4,
     fz = (z - bz) / 4;
-  const row = (yy, zz) =>
+  const c00 = densityColumn(world, bx, bz),
+    c10 = densityColumn(world, bx + 4, bz),
+    c01 = densityColumn(world, bx, bz + 4),
+    c11 = densityColumn(world, bx + 4, bz + 4);
+  const row = (yy, zz, a, b) =>
     lerp(
-      densitySample(world, bx, yy, zz),
-      densitySample(world, bx + 4, yy, zz),
+      cachedSample(world, a, bx, yy, zz),
+      cachedSample(world, b, bx + 4, yy, zz),
       fx,
     );
   return lerp(
-    lerp(row(by, bz), row(by + 4, bz), fy),
-    lerp(row(by, bz + 4), row(by + 4, bz + 4), fy),
+    lerp(row(by, bz, c00, c10), row(by + 4, bz, c00, c10), fy),
+    lerp(row(by, bz + 4, c01, c11), row(by + 4, bz + 4, c01, c11), fy),
     fz,
   );
 }
