@@ -17,7 +17,7 @@ This folder belongs to Claude (granted by Alex, 2026-10-12): reorganize, rename 
 - `textures/` — supplied original textures. Do not modify.
 - `tests/*.test.mjs` — engine tests (`npm test`). `tests/fixtures/` — HTML fixtures and test inputs.
 - `scripts/` — dev server (`serve.mjs`), asset pipeline, packaging (`package-game.py` → `release/`), scripted browser checks (`*-check.cjs`, write screenshots/results to `tests/results/`, which is gitignored).
-- `docs/STATUS.md` — implemented systems, known gaps and unverified areas. Keep it current and short; git history holds older audit logs.
+- `docs/ROADMAP.md` — prioritized plan toward 1:1 Java. `docs/STATUS.md` — implemented systems, known gaps and unverified areas. Keep it current and short; git history holds older audit logs.
 
 ## Verification
 
