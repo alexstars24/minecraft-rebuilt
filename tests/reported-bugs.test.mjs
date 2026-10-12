@@ -60,3 +60,32 @@ test("villages build wells, doors and roofs identically in any chunk order", asy
   assert.ok(doors >= 2, `doors ${doors}`);
   assert.ok(stairs > 20, `stairs ${stairs}`);
 });
+
+test("shears, fire charges and golden food are craftable and work", async () => {
+  const { findRecipe } = await import("../src/inventory.js");
+  const { B, items, blockDrop, miningTime } = await import("../src/blocks.js");
+  const grid = (cells) => cells.map((id) => (id ? { id, count: 1 } : null));
+  assert.equal(
+    findRecipe(grid([null, "iron_ingot", "iron_ingot", null]), 2)?.out,
+    "shears",
+  );
+  assert.equal(
+    findRecipe(grid(["gunpowder", "coal", "blaze_powder", null]), 2)?.out,
+    "fire_charge",
+  );
+  const g = "gold_ingot";
+  assert.equal(
+    findRecipe(grid([g, g, g, g, "apple", g, g, g, g]), 3)?.out,
+    "golden_apple",
+  );
+  assert.equal(
+    findRecipe(grid([B.BROWN_MUSHROOM, "bowl", B.RED_MUSHROOM, null]), 2)?.out,
+    "mushroom_stew",
+  );
+  assert.ok(items.golden_apple.food && items.pumpkin_pie.food);
+  assert.equal(blockDrop(B.OAK_LEAVES, "shears"), B.OAK_LEAVES);
+  assert.equal(blockDrop(B.COBWEB, "shears"), B.COBWEB);
+  assert.ok(
+    miningTime(B.OAK_LEAVES, "shears") < miningTime(B.OAK_LEAVES, null) / 5,
+  );
+});

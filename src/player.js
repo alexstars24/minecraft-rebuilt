@@ -586,7 +586,8 @@ export class Player {
     this.saturation = Math.min(this.hunger, this.saturation + it.saturation);
     if (!this.creative) {
       this.inventory.removeSelected();
-      if (s.id === "beetroot_soup") this.inventory.add("bowl");
+      if (["beetroot_soup", "mushroom_stew"].includes(s.id))
+        this.inventory.add("bowl");
     }
     return true;
   }

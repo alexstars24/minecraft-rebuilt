@@ -426,6 +426,22 @@ shaped("arrow", 4, ["F", "S", "E"], {
   E: ["feather"],
 });
 shapeless("flint_and_steel", 1, ["iron_ingot", "flint"]);
+shapeless("fire_charge", 3, [
+  "blaze_powder",
+  ["coal", "charcoal"],
+  "gunpowder",
+]);
+shaped("shears", 1, [" I", "I "], { I: ["iron_ingot"] });
+shapeless("mushroom_stew", 1, [B.BROWN_MUSHROOM, B.RED_MUSHROOM, "bowl"]);
+shapeless("pumpkin_pie", 1, [B.PUMPKIN, "sugar", "egg"]);
+shaped("golden_apple", 1, ["GGG", "GAG", "GGG"], {
+  G: ["gold_ingot"],
+  A: ["apple"],
+});
+shaped("golden_carrot", 1, ["NNN", "NCN", "NNN"], {
+  N: ["gold_nugget"],
+  C: ["carrot"],
+});
 shaped("white_bed", 1, ["WWW", "PPP"], { W: [41], P: planks });
 for (const [mat, id] of [
   ["coal", 55],
@@ -493,8 +509,10 @@ export function findRecipe(grid, size) {
     if (r.input) {
       const rem = [...ids];
       let ok = rem.length === r.input.length;
-      for (const id of r.input) {
-        const k = rem.indexOf(id);
+      for (const need of r.input) {
+        const k = rem.findIndex((id) =>
+          Array.isArray(need) ? need.includes(id) : id === need,
+        );
         if (k < 0) {
           ok = false;
           break;

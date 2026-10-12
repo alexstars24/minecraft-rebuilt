@@ -364,6 +364,7 @@ export class Entities {
         coat.geometry.rotateY(Math.PI);
         coat.rotation.x = Math.PI / 2;
         coat.position.set(0, 0.875, 0.06);
+        coat.userData.wool = true;
         group.add(coat);
         for (const leg of legs) {
           const fleece = skinBox(
@@ -379,6 +380,7 @@ export class Entities {
           );
           fleece.geometry.rotateY(Math.PI);
           fleece.position.y = -0.1875;
+          fleece.userData.wool = true;
           leg.add(fleece);
         }
       }
@@ -429,6 +431,7 @@ export class Entities {
       charged: false,
       orbit: 0,
       fromSpawner: false,
+      sheared: false,
     };
     mob.prevYaw = mob.yaw;
     this.ageModel(mob);
@@ -961,6 +964,21 @@ export class Entities {
       if (wasBaby && e.age === 0) this.ageModel(e);
       e.love = Math.max(0, e.love - 1);
       if (e.love && w.tickCount % 10 === 0) this.hearts(e, 1);
+      // Sheared sheep regrow their wool by grazing on grass.
+      if (
+        e.sheared &&
+        Math.random() < 1 / 1000 &&
+        w.get(Math.floor(pos.x), Math.floor(pos.y) - 1, Math.floor(pos.z)) ===
+          B.GRASS
+      ) {
+        w.set(
+          Math.floor(pos.x),
+          Math.floor(pos.y) - 1,
+          Math.floor(pos.z),
+          B.DIRT,
+        );
+        this.setSheared(e, false);
+      }
       if (e.type === "chicken" && e.age >= 0 && --e.eggTime <= 0) {
         this.drop("egg", 1, pos.clone());
         e.eggTime = 6000 + Math.floor(Math.random() * 6000);
@@ -1487,6 +1505,7 @@ export class Entities {
       blazeShots: m.blazeShots,
       charged: m.charged,
       fromSpawner: m.fromSpawner,
+      sheared: m.sheared,
     };
   }
   restoreMob(saved) {
@@ -1508,6 +1527,31 @@ export class Entities {
     m.blazeShots = saved.blazeShots || 0;
     m.charged = !!saved.charged;
     m.fromSpawner = !!saved.fromSpawner;
+    if (saved.sheared) this.setSheared(m, true);
+  }
+  setSheared(e, sheared) {
+    e.sheared = sheared;
+    e.group.traverse((m) => {
+      if (m.userData.wool) m.visible = !sheared;
+    });
+  }
+  // Shears take one to three white wool from an adult, unsheared sheep.
+  shear(e) {
+    const p = this.game.player;
+    if (e.type !== "sheep" || e.dead || e.sheared || e.age < 0) return false;
+    if (p.inventory.held?.id !== "shears" || p.mode === "Spectator")
+      return false;
+    this.setSheared(e, true);
+    this.drop(
+      B.WHITE_WOOL,
+      1 + Math.floor(Math.random() * 3),
+      e.pos.clone().add(new THREE.Vector3(0, 1, 0)),
+    );
+    if (!p.creative) p.inventory.damageHeld();
+    this.game.audio.play("mob.sheep.shear", 1, 1, e.pos);
+    this.renderer.swingHand();
+    this.game.ui.refreshHUD();
+    return true;
   }
   serialize() {
     return {

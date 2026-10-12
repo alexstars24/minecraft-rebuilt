@@ -873,12 +873,18 @@ for (const [key, name, food, saturation] of [
   ["poisonous_potato", "Poisonous Potato", 2, 1.2],
   ["beetroot", "Beetroot", 1, 1.2],
   ["beetroot_soup", "Beetroot Soup", 6, 7.2],
+  ["mushroom_stew", "Mushroom Stew", 6, 7.2],
+  ["pumpkin_pie", "Pumpkin Pie", 8, 4.8],
+  ["golden_apple", "Golden Apple", 4, 9.6],
+  ["golden_carrot", "Golden Carrot", 6, 14.4],
 ])
   item(key, name, { food, saturation });
 item("bucket", "Bucket", { stack: 16 });
 item("water_bucket", "Water Bucket", { stack: 1 });
 item("lava_bucket", "Lava Bucket", { stack: 1 });
 item("flint_and_steel", "Flint and Steel", { stack: 1, durability: 64 });
+item("fire_charge", "Fire Charge");
+item("shears", "Shears", { stack: 1, durability: 238, tool: "shears" });
 item("bow", "Bow", { stack: 1, durability: 384 });
 item("arrow", "Arrow");
 item("end_crystal", "End Crystal");
@@ -889,6 +895,7 @@ item("sugar_cane", "Sugar Cane", {
 });
 items.egg.stack = 16;
 items.beetroot_soup.stack = 1;
+items.mushroom_stew.stack = 1;
 item("white_bed", "White Bed", { stack: 1, block: B.BED });
 for (const [material, points, durability, toughness] of [
   ["leather", [1, 3, 2, 1], 55, 0],
@@ -967,6 +974,8 @@ export function miningTime(id, itemId, underwater = false, onGround = true) {
     correct = !!it?.tool && it.tool === b.tool,
     harvest = b.requires === undefined || (correct && it.tier >= b.requires);
   let speed = id === B.COBWEB && correct ? 15 : correct ? it.speed || 1 : 1;
+  if (it?.tool === "shears")
+    speed = b.leaf || id === B.COBWEB ? 15 : id === B.WHITE_WOOL ? 5 : 1;
   if (underwater) speed /= 5;
   if (!onGround) speed /= 5;
   return Math.max(0.05, (b.hardness * (harvest ? 1.5 : 5)) / speed);
@@ -974,6 +983,12 @@ export function miningTime(id, itemId, underwater = false, onGround = true) {
 export function blockDrop(id, held, random = Math.random) {
   const b = blocks[id],
     it = items[held];
+  // Shears collect leaves, cobwebs and plants as themselves.
+  if (
+    it?.tool === "shears" &&
+    (b.leaf || [B.COBWEB, B.TALL_GRASS, B.DEAD_BUSH].includes(id))
+  )
+    return id;
   if (
     b.requires !== undefined &&
     !(it?.tool === b.tool && it.tier >= b.requires)

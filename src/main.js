@@ -914,7 +914,11 @@ export class Game {
       this.useCooldown = 0.25;
       return;
     }
-    if (this.mobTarget && this.entities.feed(this.mobTarget)) {
+    if (
+      this.mobTarget &&
+      (this.entities.shear(this.mobTarget) ||
+        this.entities.feed(this.mobTarget))
+    ) {
       this.useCooldown = 0.25;
       return;
     }
@@ -1082,18 +1086,25 @@ export class Game {
       this.ui.refreshHUD();
       return;
     }
-    if (s?.id === "flint_and_steel" && h.id === B.TNT) {
+    const igniter = ["flint_and_steel", "fire_charge"].includes(s?.id);
+    // Flint and steel wears down; a fire charge is used up.
+    const spendIgniter = () => {
+      if (p.creative) return;
+      if (s.id === "fire_charge") p.inventory.removeSelected();
+      else p.inventory.damageHeld();
+    };
+    if (igniter && h.id === B.TNT) {
       this.world.set(h.x, h.y, h.z, 0);
       const pos = new THREE.Vector3(h.x + 0.5, h.y, h.z + 0.5);
       this.entities.prime(pos);
-      if (!p.creative) p.inventory.damageHeld();
+      spendIgniter();
       this.audio.play("fuse", 1, 1, pos);
       this.renderer.swingHand();
       this.ui.refreshHUD();
       this.useCooldown = 0.5;
       return;
     }
-    if (s?.id === "flint_and_steel") {
+    if (igniter) {
       const rect = ignitePortal(
         this.world,
         h.x + h.normal.x,
@@ -1109,7 +1120,7 @@ export class Game {
           h.z + h.normal.z,
         )
       ) {
-        if (!p.creative) p.inventory.damageHeld();
+        spendIgniter();
         this.audio.play(
           "fire.ignite",
           1,
