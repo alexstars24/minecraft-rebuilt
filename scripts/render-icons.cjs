@@ -15,9 +15,12 @@ const { chromium } = require("playwright-core");
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("http://127.0.0.1:4173/scripts/icon-renderer.html");
   await page.waitForFunction(() => window.ready, null, { timeout: 30000 });
-  const icons = await page.evaluate(() =>
-    window.iconBlocks.map((b) => [b.id, window.renderIcon(b)]),
-  );
+  const icons = await page.evaluate(async () => {
+    const out = [];
+    for (const b of window.iconBlocks)
+      out.push([b.id, await window.renderIcon(b)]);
+    return out;
+  });
   const dir = path.join(__dirname, "..", "assets", "icons");
   let written = 0;
   for (const [id, url] of icons) {

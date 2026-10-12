@@ -487,6 +487,87 @@ for (const [id, key, name, tex, shape, tool] of [
     drop: id === 76 ? 75 : id,
     ...([75, 76, 77].includes(id) ? { interact: shape } : {}),
   });
+// Wood families beyond oak: stairs, slab, fence, door (two halves) and
+// trapdoor for every plank type, numbered from 120 in groups of six.
+export const woodPlanks = {
+  oak: 7,
+  birch: 19,
+  spruce: 22,
+  acacia: 54,
+  cherry: 66,
+};
+export const woodShapes = {
+  oak: {
+    stairs: 71,
+    slab: 73,
+    door: 75,
+    door_upper: 76,
+    trapdoor: 77,
+    fence: 78,
+  },
+};
+for (const [i, wood] of ["spruce", "birch", "acacia", "cherry"].entries()) {
+  const base = 120 + i * 6,
+    title = wood[0].toUpperCase() + wood.slice(1),
+    planks = wood + "_planks",
+    ids = {
+      stairs: base,
+      slab: base + 1,
+      fence: base + 2,
+      door: base + 3,
+      door_upper: base + 4,
+      trapdoor: base + 5,
+    };
+  woodShapes[wood] = ids;
+  const wooden = (id, key, name, tex, shape, extra = {}) =>
+    def(id, key, name, tex, {
+      shape,
+      tool: "axe",
+      opaque: false,
+      hardness: shape === "door" || shape === "trapdoor" ? 3 : 2,
+      sound: "wood",
+      ...extra,
+    });
+  wooden(ids.stairs, `${wood}_stairs`, `${title} Stairs`, planks, "stairs");
+  wooden(ids.slab, `${wood}_slab`, `${title} Slab`, planks, "slab");
+  wooden(ids.fence, `${wood}_fence`, `${title} Fence`, planks, "fence");
+  wooden(
+    ids.door,
+    `${wood}_door`,
+    `${title} Door`,
+    `${wood}_door_bottom`,
+    "door",
+    {
+      cutout: true,
+      interact: "door",
+      doorUpper: ids.door_upper,
+    },
+  );
+  wooden(
+    ids.door_upper,
+    `${wood}_door_upper`,
+    `${title} Door`,
+    `${wood}_door_top`,
+    "door",
+    {
+      cutout: true,
+      interact: "door",
+      hidden: true,
+      drop: ids.door,
+      doorLower: ids.door,
+    },
+  );
+  wooden(
+    ids.trapdoor,
+    `${wood}_trapdoor`,
+    `${title} Trapdoor`,
+    `${wood}_trapdoor`,
+    "trapdoor",
+    { cutout: true, interact: "trapdoor" },
+  );
+}
+blocks[75].doorUpper = 76;
+blocks[76].doorLower = 75;
 for (const [id, key] of [
   [80, "white_bed"],
   [81, "white_bed_head"],

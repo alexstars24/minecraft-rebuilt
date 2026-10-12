@@ -388,16 +388,15 @@ export class Game {
       this.use();
     } else if (action === "Pick" && this.target) {
       const id = this.target.id,
-        picked =
-          id === B.OAK_DOOR_UPPER
-            ? B.OAK_DOOR
-            : [B.BED, B.BED_HEAD].includes(id)
-              ? "white_bed"
-              : id === B.WHEAT
-                ? "wheat_seeds"
-                : id === B.FARMLAND
-                  ? B.DIRT
-                  : id;
+        picked = blocks[id]?.doorLower
+          ? blocks[id].doorLower
+          : [B.BED, B.BED_HEAD].includes(id)
+            ? "white_bed"
+            : id === B.WHEAT
+              ? "wheat_seeds"
+              : id === B.FARMLAND
+                ? B.DIRT
+                : id;
       this.player.inventory.pick(picked, this.player.creative);
       this.ui.refreshHUD();
     }
@@ -929,7 +928,7 @@ export class Game {
           open = !st.open;
         this.world.setState(h.x, h.y, h.z, { open });
         if (type === "door") {
-          const yy = h.id === B.OAK_DOOR ? h.y + 1 : h.y - 1;
+          const yy = blocks[h.id].doorUpper ? h.y + 1 : h.y - 1;
           this.world.setState(h.x, yy, h.z, { open });
         }
         this.renderer.swingHand();
@@ -1281,7 +1280,7 @@ export class Game {
         open: false,
       });
       if (shape === "door") {
-        this.world.set(x, y + 1, z, B.OAK_DOOR_UPPER);
+        this.world.set(x, y + 1, z, blocks[it.block].doorUpper);
         this.world.setState(x, y + 1, z, { facing, open: false });
       }
     }

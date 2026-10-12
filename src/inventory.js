@@ -1,4 +1,4 @@
-import { B, items } from "./blocks.js";
+import { B, items, woodPlanks, woodShapes } from "./blocks.js";
 export const sameStack = (a, b) =>
   !!a && !!b && a.id === b.id && a.durability === b.durability;
 export function catalogStack(id, full = true) {
@@ -469,13 +469,17 @@ for (const [material, ingredient] of [
   shaped(material + "_leggings", 1, ["MMM", "M M", "M M"], { M: [ingredient] });
   shaped(material + "_boots", 1, ["M M", "M M"], { M: [ingredient] });
 }
-shaped(B.OAK_STAIRS, 4, ["P  ", "PP ", "PPP"], { P: planks });
 shaped(B.COBBLE_STAIRS, 4, ["C  ", "CC ", "CCC"], { C: [4] });
-shaped(B.OAK_SLAB, 6, ["PPP"], { P: planks });
 shaped(B.STONE_SLAB, 6, ["SSS"], { S: [3] });
-shaped(B.OAK_DOOR, 3, ["PP", "PP", "PP"], { P: planks });
-shaped(B.OAK_TRAPDOOR, 2, ["PPP", "PPP"], { P: planks });
-shaped(B.OAK_FENCE, 3, ["PSP", "PSP"], { P: planks, S: ["stick"] });
+// Each wood's shapes need planks of that wood, as in Java.
+for (const [wood, ids] of Object.entries(woodShapes)) {
+  const P = [woodPlanks[wood]];
+  shaped(ids.stairs, 4, ["P  ", "PP ", "PPP"], { P });
+  shaped(ids.slab, 6, ["PPP"], { P });
+  shaped(ids.door, 3, ["PP", "PP", "PP"], { P });
+  shaped(ids.trapdoor, 2, ["PPP", "PPP"], { P });
+  shaped(ids.fence, 3, ["PSP", "PSP"], { P, S: ["stick"] });
+}
 shaped(B.GLASS_PANE, 16, ["GGG", "GGG"], { G: [16] });
 shapeless("blaze_powder", 2, ["blaze_rod"]);
 shapeless("ender_eye", 1, ["ender_pearl", "blaze_powder"]);

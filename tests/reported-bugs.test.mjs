@@ -112,3 +112,22 @@ test("mining takes whole ticks as in Java", async () => {
   assert.equal(miningTime(B.STONE, "wooden_pickaxe"), 1.15);
   assert.equal(miningTime(B.OBSIDIAN, "diamond_pickaxe"), 9.4);
 });
+
+test("every wood has stairs, slab, fence, door and trapdoor recipes", async () => {
+  const { findRecipe } = await import("../src/inventory.js");
+  const { woodPlanks, woodShapes, blocks } = await import("../src/blocks.js");
+  for (const [wood, plank] of Object.entries(woodPlanks)) {
+    const ids = woodShapes[wood],
+      P = { id: plank, count: 1 };
+    assert.equal(
+      findRecipe([P, P, P, P, P, P, null, null, null], 3)?.out,
+      ids.trapdoor,
+    );
+    assert.equal(
+      findRecipe([P, P, P, null, null, null, null, null, null], 3)?.out,
+      ids.slab,
+    );
+    assert.equal(blocks[ids.door].doorUpper, ids.door_upper);
+    assert.equal(blocks[ids.door_upper].drop, ids.door);
+  }
+});

@@ -1416,7 +1416,7 @@ export class Entities {
           ? "assets/icons/white_bed.png"
           : typeof id === "number"
             ? blocks[id]?.shape === "door"
-              ? "textures/item/oak_door.png"
+              ? `textures/item/${blocks[id].key}.png`
               : `assets/icons/${id}.png`
             : `textures/${items[id].icon}`,
       visual =

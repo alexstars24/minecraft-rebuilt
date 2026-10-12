@@ -453,9 +453,10 @@ export class World {
           );
     }
     if (previous !== id) {
-      if (previous === B.OAK_DOOR && this.get(x, y + 1, z) === B.OAK_DOOR_UPPER)
+      const half = blocks[previous];
+      if (half?.doorUpper && this.get(x, y + 1, z) === half.doorUpper)
         this.set(x, y + 1, z, 0);
-      if (previous === B.OAK_DOOR_UPPER && this.get(x, y - 1, z) === B.OAK_DOOR)
+      if (half?.doorLower && this.get(x, y - 1, z) === half.doorLower)
         this.set(x, y - 1, z, 0);
       if (blocks[previous]?.shape === "bed" && previousState?.partner) {
         const [px, py, pz] = previousState.partner;

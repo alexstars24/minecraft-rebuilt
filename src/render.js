@@ -1114,7 +1114,7 @@ export class VoxelRenderer {
         pulling >= 0
           ? `textures/item/bow_pulling_${pulling}.png`
           : it?.shape === "door"
-            ? "textures/item/oak_door.png"
+            ? `textures/item/${it.key}.png`
             : it?.shape === "bed"
               ? "assets/icons/white_bed.png"
               : it
