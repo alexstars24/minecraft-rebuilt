@@ -20,8 +20,8 @@ const iterations = Number(process.argv[2] || 2);
 const requested = process.argv.slice(3);
 const selected = requested.length ? requested : scripts;
 const reportPath = requested.length
-  ? "tests/refinement-audit-results.json"
-  : "tests/bug-audit-results.json";
+  ? "tests/results/refinement-audit-results.json"
+  : "tests/results/bug-audit-results.json";
 function run(args) {
   return new Promise((resolve) => {
     const started = Date.now(),

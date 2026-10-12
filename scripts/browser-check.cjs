@@ -26,7 +26,7 @@ const {
   await page.waitForFunction(() => window.game?.renderer?.chunks.size >= 20, {
     timeout: 60000,
   });
-  await page.screenshot({ path: "tests/title.png" });
+  await page.screenshot({ path: "tests/results/title.png" });
   console.log(
     JSON.stringify(
       {

@@ -145,7 +145,7 @@ const assert = require("node:assert/strict"),
     }));
     assert.ok(report.death.age < 20);
     assert.ok(report.death.drops > 0);
-    await page.screenshot({ path: "tests/entity-death.png" });
+    await page.screenshot({ path: "tests/results/entity-death.png" });
     await page.getByRole("button", { name: "Save and Quit to Title" }).click();
     await page
       .getByRole("button", { name: "Singleplayer", exact: true })
@@ -273,7 +273,7 @@ const assert = require("node:assert/strict"),
       game.ui.refreshHUD();
     });
     await page.waitForTimeout(300);
-    await page.screenshot({ path: "tests/entity-torch-shadow.png" });
+    await page.screenshot({ path: "tests/results/entity-torch-shadow.png" });
     await page.evaluate(() => {
       document.getElementById("screens").style.visibility = "";
     });
@@ -304,7 +304,7 @@ const assert = require("node:assert/strict"),
     report.finished = new Date().toISOString();
     assert.deepEqual(errors, []);
     fs.writeFileSync(
-      "tests/entity-audit-results.json",
+      "tests/results/entity-audit-results.json",
       JSON.stringify(report, null, 2),
     );
     console.log(JSON.stringify(report, null, 2));
@@ -332,7 +332,7 @@ const assert = require("node:assert/strict"),
         .catch(() => null),
     );
     console.log("Runtime errors", errors);
-    await page.screenshot({ path: "tests/entity-failure.png" }).catch(() => {});
+    await page.screenshot({ path: "tests/results/entity-failure.png" }).catch(() => {});
     throw e;
   } finally {
     await browser.close();

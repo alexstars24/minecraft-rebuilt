@@ -100,7 +100,7 @@ const assert = require("node:assert/strict");
       await page.evaluate(() => game.player.inventory.held.count),
       5,
     );
-    await page.screenshot({ path: "tests/crop-seedling.png" });
+    await page.screenshot({ path: "tests/results/crop-seedling.png" });
     await page.keyboard.press("Digit3");
     await page.waitForFunction(
       (p) =>
@@ -133,7 +133,7 @@ const assert = require("node:assert/strict");
       { timeout: 60000 },
     );
     await command("/gamerule randomTickSpeed 0");
-    await page.screenshot({ path: "tests/crop-mature.png" });
+    await page.screenshot({ path: "tests/results/crop-mature.png" });
     await page.mouse.down({ button: "left" });
     await page.waitForFunction(
       (p) => game.world.get(p.x, p.y, p.z) === 0,
@@ -216,7 +216,7 @@ const assert = require("node:assert/strict");
       null,
       { timeout: 15000 },
     );
-    await page.screenshot({ path: "tests/cow-family.png" });
+    await page.screenshot({ path: "tests/results/cow-family.png" });
     const baby = await page.evaluate(() => {
       const m = game.entities.mobs.find((m) => m.type === "cow" && m.age < 0);
       return {
@@ -309,7 +309,7 @@ const assert = require("node:assert/strict");
         }))
         .catch(() => ({})),
     );
-    await page.screenshot({ path: "tests/farming-failure.png" });
+    await page.screenshot({ path: "tests/results/farming-failure.png" });
     process.exitCode = 1;
   } finally {
     await browser.close();

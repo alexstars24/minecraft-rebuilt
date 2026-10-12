@@ -111,7 +111,7 @@ const assert = require("node:assert/strict");
     await page.keyboard.down("KeyW");
     await page.waitForFunction(() => game.player.sprinting);
     await page.keyboard.up("KeyW");
-    await page.screenshot({ path: "tests/camera-fixed.png" });
+    await page.screenshot({ path: "tests/results/camera-fixed.png" });
     const command = async (text) => {
       await page.keyboard.press("Slash");
       await page.locator(".chat-input").fill(text);
@@ -214,7 +214,7 @@ const assert = require("node:assert/strict");
       await page.evaluate(() => game.renderer.atlas.mipmaps.length),
       5,
     );
-    await page.screenshot({ path: "tests/fidelity-polish.png" });
+    await page.screenshot({ path: "tests/results/fidelity-polish.png" });
     await command("/setblock 0 4 -3 air");
     await command("/setblock 0 5 -3 air");
     await command("/give @s bow");
@@ -242,7 +242,7 @@ const assert = require("node:assert/strict");
     await page.keyboard.press("Digit" + (bowSlot + 1));
     await page.mouse.down({ button: "right" });
     await page.waitForFunction(() => game.player.bowDrawTicks >= 20);
-    await page.screenshot({ path: "tests/bow-draw.png" });
+    await page.screenshot({ path: "tests/results/bow-draw.png" });
     await page.mouse.up({ button: "right" });
     await page.waitForFunction(() =>
       game.entities.mobs.some((m) => m.type === "zombie" && m.health < 20),
@@ -257,7 +257,7 @@ const assert = require("node:assert/strict");
       await page.evaluate(() => game.player.inventory.held.durability),
       383,
     );
-    await page.screenshot({ path: "tests/bow-hit.png" });
+    await page.screenshot({ path: "tests/results/bow-hit.png" });
     assert.deepEqual(errors, []);
     console.log(
       JSON.stringify(
@@ -298,7 +298,7 @@ const assert = require("node:assert/strict");
         pointerLock: document.pointerLockElement?.id,
       })),
     );
-    await page.screenshot({ path: "tests/interaction-failure.png" });
+    await page.screenshot({ path: "tests/results/interaction-failure.png" });
     throw error;
   } finally {
     await browser.close();

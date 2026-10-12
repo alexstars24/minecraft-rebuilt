@@ -369,7 +369,7 @@ test("currents push standing and swimming players downstream, approach 1.4m/s in
 });
 test("original flowing-fluid frames retain all 32 pixels, supplied inputs remain unchanged and new sounds retain official hashes", () => {
   const input = JSON.parse(
-    fs.readFileSync(new URL("./fluid-texture-inputs.json", import.meta.url)),
+    fs.readFileSync(new URL("./fixtures/fluid-texture-inputs.json", import.meta.url)),
   );
   for (const [name, hash] of Object.entries(input))
     assert.equal(

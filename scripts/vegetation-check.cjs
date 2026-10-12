@@ -96,7 +96,7 @@ const fs = require("node:fs");
             "expected",
             b,
           );
-          await page.screenshot({ path: "tests/vegetation-failure.png" });
+          await page.screenshot({ path: "tests/results/vegetation-failure.png" });
           throw e;
         }
       };
@@ -259,7 +259,7 @@ const fs = require("node:fs");
         game.ui.refreshHUD();
       });
       await page.waitForTimeout(1200);
-      await page.screenshot({ path: `tests/tree-species-${pass}.png` });
+      await page.screenshot({ path: `tests/results/tree-species-${pass}.png` });
       await page.evaluate(() => {
         game.entities.clear();
         for (const [type, x] of [
@@ -287,7 +287,7 @@ const fs = require("node:fs");
         document.getElementById("hud").style.visibility = "hidden";
       });
       await page.waitForTimeout(200);
-      await page.screenshot({ path: `tests/entity-faces-${pass}.png` });
+      await page.screenshot({ path: `tests/results/entity-faces-${pass}.png` });
       await page.evaluate(() => {
         for (const mob of game.entities.mobs) {
           mob.pose.headYaw = mob.prevPose.headYaw = 0.45;
@@ -299,7 +299,7 @@ const fs = require("node:fs");
         }
       });
       await page.waitForTimeout(100);
-      await page.screenshot({ path: `tests/entity-stride-${pass}.png` });
+      await page.screenshot({ path: `tests/results/entity-stride-${pass}.png` });
       await page.evaluate(() => {
         document.getElementById("screens").style.visibility = "";
         document.getElementById("hud").style.visibility = "";
@@ -353,7 +353,7 @@ const fs = require("node:fs");
     }
     report.finished = new Date().toISOString();
     fs.writeFileSync(
-      "tests/vegetation-audit-results.json",
+      "tests/results/vegetation-audit-results.json",
       JSON.stringify(report, null, 2),
     );
   } finally {

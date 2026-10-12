@@ -60,7 +60,7 @@ let qaBrowser, qaPage;
   await page.waitForTimeout(700);
   await page.keyboard.press("KeyE");
   await page.waitForSelector(".inv-panel");
-  await page.screenshot({ path: "tests/inventory.png" });
+  await page.screenshot({ path: "tests/results/inventory.png" });
   assert.equal(
     await page.evaluate(
       () => game.player.inventory.slots.filter(Boolean).length,
@@ -85,7 +85,7 @@ let qaBrowser, qaPage;
     4,
     "log craft gives four planks",
   );
-  await page.screenshot({ path: "tests/crafting.png" });
+  await page.screenshot({ path: "tests/results/crafting.png" });
   await page.keyboard.press("KeyE");
   await page.waitForFunction(() => game.locked);
   await page.keyboard.press("Digit2");
@@ -164,7 +164,7 @@ let qaBrowser, qaPage;
     ),
     "saved inventory restored",
   );
-  await page.screenshot({ path: "tests/gameplay.png" });
+  await page.screenshot({ path: "tests/results/gameplay.png" });
   console.log(
     JSON.stringify(
       {

@@ -61,7 +61,7 @@ const assert = require("node:assert/strict");
       { timeout: 30000 },
     );
     assert.equal(await p.evaluate(() => game.ui.container.slots[0].count), 2);
-    await p.screenshot({ path: "tests/furnace.png" });
+    await p.screenshot({ path: "tests/results/furnace.png" });
     await p.locator('[data-area="output"]').click();
     await p.locator('[data-area="inventory"][data-index="0"]').click();
     await p.keyboard.press("KeyE");
@@ -74,7 +74,7 @@ const assert = require("node:assert/strict");
     assert.equal(await p.locator('[data-area="chest"]').count(), 27);
     await p.locator('[data-area="inventory"][data-index="0"]').click();
     await p.locator('[data-area="chest"][data-index="0"]').click();
-    await p.screenshot({ path: "tests/chest.png" });
+    await p.screenshot({ path: "tests/results/chest.png" });
     assert.equal(
       await p.evaluate(() => game.ui.container.slots[0]?.id),
       "iron_ingot",

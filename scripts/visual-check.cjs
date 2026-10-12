@@ -24,7 +24,7 @@ const {
   try {
     await page.goto("http://127.0.0.1:4173");
     await page.waitForFunction(() => game?.renderer?.chunks.size >= 75);
-    await page.screenshot({ path: "tests/title.png" });
+    await page.screenshot({ path: "tests/results/title.png" });
     await page
       .getByRole("button", { name: "Singleplayer", exact: true })
       .click();
@@ -39,9 +39,9 @@ const {
     await enterWorld(page);
     await page.waitForFunction(() => game.locked);
     await page.waitForTimeout(1500);
-    await page.screenshot({ path: "tests/terrain.png" });
+    await page.screenshot({ path: "tests/results/terrain.png" });
     await page.keyboard.press("KeyE");
-    await page.screenshot({ path: "tests/creative.png" });
+    await page.screenshot({ path: "tests/results/creative.png" });
     await page.getByLabel("Search Items").fill("diamond");
     await page.locator('[data-area="catalog"]').first().click();
     await page.keyboard.press("KeyE");
@@ -60,19 +60,19 @@ const {
     );
     await page.keyboard.press("F5");
     await page.waitForTimeout(100);
-    await page.screenshot({ path: "tests/third-person.png" });
+    await page.screenshot({ path: "tests/results/third-person.png" });
     await page.keyboard.press("F5");
     await page.keyboard.press("F5");
     await page.keyboard.press("Slash");
     await page.locator(".chat-input").fill("/time set night");
     await page.keyboard.press("Enter");
     await page.waitForFunction(() => game.locked);
-    await page.screenshot({ path: "tests/night.png" });
+    await page.screenshot({ path: "tests/results/night.png" });
     await page.keyboard.press("Slash");
     await page.locator(".chat-input").fill("/weather rain");
     await page.keyboard.press("Enter");
     await page.waitForTimeout(200);
-    await page.screenshot({ path: "tests/rain.png" });
+    await page.screenshot({ path: "tests/results/rain.png" });
     console.log(
       JSON.stringify(
         {

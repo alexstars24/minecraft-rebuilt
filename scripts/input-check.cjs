@@ -129,12 +129,12 @@ const assert = require("node:assert/strict");
         .click();
       await captureAndLook("pause/options resume " + n);
     }
-    await page.screenshot({ path: "tests/input-fixed.png" });
+    await page.screenshot({ path: "tests/results/input-fixed.png" });
     console.log(JSON.stringify({ errors, checks }));
     assert.deepEqual(errors, []);
   } catch (e) {
     console.error(e);
-    await page.screenshot({ path: "tests/input-failure.png" });
+    await page.screenshot({ path: "tests/results/input-failure.png" });
     process.exitCode = 1;
   } finally {
     await browser.close();

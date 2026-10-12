@@ -36,7 +36,7 @@ const assert = require("node:assert/strict"),
       game.ui.refreshHUD();
     });
     await page.waitForTimeout(250);
-    await page.screenshot({ path: "tests/" + name + ".png" });
+    await page.screenshot({ path: "tests/results/" + name + ".png" });
   };
   try {
     await page.goto("http://127.0.0.1:4173");
@@ -220,12 +220,12 @@ const assert = require("node:assert/strict"),
     report.errors = errors;
     report.finished = new Date().toISOString();
     fs.writeFileSync(
-      "tests/atmosphere-audit-results.json",
+      "tests/results/atmosphere-audit-results.json",
       JSON.stringify(report, null, 2),
     );
     console.log(JSON.stringify(report));
   } catch (e) {
-    await page.screenshot({ path: "tests/atmosphere-failure.png" });
+    await page.screenshot({ path: "tests/results/atmosphere-failure.png" });
     console.error("Browser errors", errors);
     throw e;
   } finally {

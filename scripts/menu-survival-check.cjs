@@ -318,7 +318,7 @@ const assert = require("node:assert/strict");
     checks.push(
       "Hardcore death enters flying Spectator at the death position and prevents world/item interactions",
     );
-    await p.screenshot({ path: "tests/survival-audit.png" });
+    await p.screenshot({ path: "tests/results/survival-audit.png" });
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ errors, checks }));
   } catch (e) {
@@ -332,7 +332,7 @@ const assert = require("node:assert/strict");
         }))
         .catch(() => ({})),
     );
-    await p.screenshot({ path: "tests/survival-failure.png" });
+    await p.screenshot({ path: "tests/results/survival-failure.png" });
     process.exitCode = 1;
   } finally {
     await browser.close();

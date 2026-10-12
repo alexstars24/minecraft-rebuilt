@@ -98,7 +98,7 @@ const assert = require("node:assert/strict");
     await page.evaluate(() => {
       game.audio.recentSounds = [];
     });
-    await page.screenshot({ path: "tests/log-intact.png" });
+    await page.screenshot({ path: "tests/results/log-intact.png" });
     await page.mouse.down({ button: "left" });
     await page.waitForTimeout(1700);
     const progress = await page.evaluate(() => game.mineProgress);
@@ -106,7 +106,7 @@ const assert = require("node:assert/strict");
       progress > 0.45 && progress < 0.8,
       "hand mining oak log takes three seconds",
     );
-    await page.screenshot({ path: "tests/log-cracks.png" });
+    await page.screenshot({ path: "tests/results/log-cracks.png" });
     await page.waitForFunction(() => game.world.get(0, 5, -3) === 0);
     await page.mouse.up({ button: "left" });
     const sounds = await page.evaluate(() =>
@@ -135,7 +135,7 @@ const assert = require("node:assert/strict");
       "log produces a log drop",
     );
     await command("/tp @s 2.5 4 0.5 205 -18");
-    await page.screenshot({ path: "tests/leaves-fixed.png" });
+    await page.screenshot({ path: "tests/results/leaves-fixed.png" });
     await command("/setblock 0 4 -2 oak_slab");
     await command("/tp @s 0.5 4 0.5 180 31");
     await page.waitForFunction(() => game.target?.id === 73);
@@ -146,7 +146,7 @@ const assert = require("node:assert/strict");
     assert.ok(slab < 0.502, "slab cracks fit the half-height surface");
     await page.mouse.down({ button: "left" });
     await page.waitForTimeout(1500);
-    await page.screenshot({ path: "tests/slab-cracks.png" });
+    await page.screenshot({ path: "tests/results/slab-cracks.png" });
     await page.mouse.up({ button: "left" });
     await command("/setblock 0 5 -3 glass");
     await command("/tp @s 0.5 4 0.5 180 0");
@@ -223,7 +223,7 @@ const assert = require("node:assert/strict");
         }))
         .catch(() => ({})),
     );
-    await page.screenshot({ path: "tests/tree-failure.png" });
+    await page.screenshot({ path: "tests/results/tree-failure.png" });
     process.exitCode = 1;
   } finally {
     await browser.close();

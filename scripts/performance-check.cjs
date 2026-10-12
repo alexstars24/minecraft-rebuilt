@@ -25,7 +25,7 @@ const fs = require("node:fs");
   try {
     await page.goto("http://127.0.0.1:4173");
     await page.waitForFunction(() => game?.renderer?.chunks.size >= 75);
-    await page.screenshot({ path: "tests/title.png" });
+    await page.screenshot({ path: "tests/results/title.png" });
     await page
       .getByRole("button", { name: "Singleplayer", exact: true })
       .click();
@@ -182,7 +182,7 @@ const fs = require("node:fs");
       errors,
     };
     fs.writeFileSync(
-      "tests/performance-audit-results.json",
+      "tests/results/performance-audit-results.json",
       JSON.stringify(report, null, 2) + "\n",
     );
     console.log(JSON.stringify(report));
