@@ -29,3 +29,34 @@ test("new worlds spawn in temperate biomes rather than deserts", () => {
     );
   }
 });
+
+test("villages build wells, doors and roofs identically in any chunk order", async () => {
+  const { villagePlan } = await import("../src/villages.js");
+  const { B } = await import("../src/blocks.js");
+  const a = new World({ seed: "v1" }),
+    b = new World({ seed: "v1" });
+  const plan = villagePlan(a, 1, 1);
+  assert.ok(plan && plan.sites.length >= 4);
+  const { x, y, z } = plan.center,
+    cx = Math.floor(x / 16),
+    cz = Math.floor(z / 16),
+    keys = [];
+  for (let dz = -3; dz <= 3; dz++)
+    for (let dx = -3; dx <= 3; dx++) keys.push([cx + dx, cz + dz]);
+  for (const k of keys) a.generate(...k);
+  for (const k of [...keys].reverse()) b.generate(...k);
+  for (const k of keys)
+    assert.deepEqual(a.generate(...k).data, b.generate(...k).data);
+  assert.equal(a.get(x, y, z), B.WATER);
+  let doors = 0,
+    stairs = 0;
+  for (const [cxx, czz] of keys) {
+    const data = a.generate(cxx, czz).data;
+    for (const id of data) {
+      if (id === B.OAK_DOOR) doors++;
+      if (id === B.OAK_STAIRS) stairs++;
+    }
+  }
+  assert.ok(doors >= 2, `doors ${doors}`);
+  assert.ok(stairs > 20, `stairs ${stairs}`);
+});

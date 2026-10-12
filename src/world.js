@@ -18,6 +18,7 @@ import { endHeight, generateEndSteps } from "./end.js";
 import { updatePortal } from "./portals.js";
 import { generateStrongholds } from "./strongholds.js";
 import { updateWallTorches } from "./torches.js";
+import { generateVillages, nearVillage } from "./villages.js";
 import {
   updateLeafDistance,
   treePattern,
@@ -245,6 +246,8 @@ export class World {
                       ? 0
                       : 0.0055;
           if (h <= SEA + 2 || hash(wx, 0, wz, seed + 100) > density) continue;
+          if (this.meta.structures !== false && nearVillage(this, wx, wz))
+            continue;
           const birch =
               biome === "Birch Forest" || hash(wx, 0, wz, seed + 101) > 0.8,
             spruce = biome === "Taiga",
@@ -397,75 +400,13 @@ export class World {
     return ch;
   }
   structures(cx, cz, set) {
-    const sx = Math.floor(cx / 12),
-      sz = Math.floor(cz / 12);
-    for (let gz = sz - 1; gz <= sz + 1; gz++)
-      for (let gx = sx - 1; gx <= sx + 1; gx++) {
-        if (hash(gx, 0, gz, this.seed + 900) > 0.18) continue;
-        const vx = gx * 192 + 64,
-          vz = gz * 192 + 64,
-          col = this.column(vx, vz);
-        if (
-          col.height < SEA + 3 ||
-          col.biome === "Forest" ||
-          col.biome === "Taiga"
-        )
-          continue;
-        const y = col.height;
-        for (let i = -18; i <= 18; i++)
-          for (let k = -1; k <= 1; k++) {
-            set(vx + i, y, vz + k, B.GRAVEL);
-            set(vx + k, y, vz + i, B.GRAVEL);
-          }
-        for (const [ox, oz] of [
-          [-9, -8],
-          [8, -8],
-          [-9, 8],
-          [8, 8],
-        ]) {
-          const x = vx + ox,
-            z = vz + oz,
-            y = this.column(vx + ox + 2, vz + oz + 2).height;
-          for (let dz = 0; dz < 6; dz++)
-            for (let dx = 0; dx < 6; dx++) {
-              for (let dy = -5; dy <= 0; dy++)
-                set(x + dx, y + dy, z + dz, B.COBBLE);
-              for (let dy = 1; dy <= 4; dy++) {
-                const edge = dx === 0 || dx === 5 || dz === 0 || dz === 5;
-                set(
-                  x + dx,
-                  y + dy,
-                  z + dz,
-                  edge
-                    ? (dx === 0 || dx === 5) && (dz === 0 || dz === 5)
-                      ? B.OAK_LOG
-                      : B.OAK_PLANKS
-                    : 0,
-                );
-              }
-              set(x + dx, y + 5, z + dz, B.OAK_PLANKS);
-            }
-          set(x + 2, y + 1, z, 0);
-          set(x + 2, y + 2, z, 0);
-          for (const dx of [0, 5])
-            for (const dz of [2, 3]) set(x + dx, y + 3, z + dz, B.GLASS);
-          set(x + 1, y + 1, z + 4, B.CRAFTING);
-          set(x + 4, y + 1, z + 4, B.CHEST);
-          set(x + 2, y + 4, z + 3, B.TORCH);
-        }
-        for (let dz = -4; dz <= 4; dz++)
-          for (let dx = 22; dx < 30; dx++) {
-            set(vx + dx, y, vz + dz, dx === 25 ? B.WATER : B.FARMLAND);
-            if (dx !== 25) {
-              set(vx + dx, y + 1, vz + dz, B.WHEAT);
-              const key = `${vx + dx},${y + 1},${vz + dz}`;
-              if (!this.states.has(key)) this.states.set(key, { age: 7 });
-              const soil = `${vx + dx},${y},${vz + dz}`;
-              if (!this.states.has(soil))
-                this.states.set(soil, { moisture: 7 });
-            }
-          }
-      }
+    const setState = (x, y, z, state) => {
+      if (Math.floor(x / 16) !== cx || Math.floor(z / 16) !== cz) return;
+      const key = `${x},${y},${z}`;
+      if (!this.states.has(key) && !this.edits.has(key))
+        this.states.set(key, state);
+    };
+    generateVillages(this, cx, cz, set, setState);
   }
   get(x, y, z, generate = true) {
     x = Math.floor(x);
