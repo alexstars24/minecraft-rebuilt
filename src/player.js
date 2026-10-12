@@ -204,17 +204,36 @@ export class Player {
       ),
       water = wet.depth > 0,
       lava = hot.depth > 0;
-    this.sneaking = keys.has("ShiftLeft") || keys.has("ShiftRight");
-    this.height = this.sneaking ? 1.5 : 1.8;
-    // Releasing sneak under a low ceiling must not force the player into it.
-    if (!this.sneaking && this.collides(this.pos.x, this.pos.y, this.pos.z)) {
+    // Java sprint-swimming: sprinting forward with the eyes underwater
+    // starts it; it lasts while sprinting forward in water.
+    const eyeInWater =
+      this.world.get(this.pos.x, this.pos.y + this.eye, this.pos.z) === B.WATER;
+    const forwardHeld = keys.has("KeyW");
+    if (this.flying || !water) this.swimming = false;
+    else if (this.swimming) this.swimming = this.sprintRequested && forwardHeld;
+    else
+      this.swimming =
+        this.sprintRequested &&
+        forwardHeld &&
+        eyeInWater &&
+        (this.creative || this.hunger > 6);
+    this.sneaking =
+      !this.swimming && (keys.has("ShiftLeft") || keys.has("ShiftRight"));
+    this.height = this.swimming ? 0.6 : this.sneaking ? 1.5 : 1.8;
+    // Releasing sneak (or leaving a swim) under a low ceiling must not force
+    // the player into it: crouch if that fits, otherwise stay low.
+    if (!this.swimming && this.collides(this.pos.x, this.pos.y, this.pos.z)) {
+      const standing = this.height;
       this.height = 1.5;
       if (!this.collides(this.pos.x, this.pos.y, this.pos.z))
         this.sneaking = true;
-      else this.height = 1.8;
+      else if (this.lowPose) this.height = 0.6;
+      else this.height = standing;
     }
+    this.lowPose = this.height < 1;
     this.jumpCooldown = Math.max(0, this.jumpCooldown - 1);
-    this.eye += ((this.sneaking ? 1.27 : 1.62) - this.eye) * 0.5;
+    this.eye +=
+      ((this.lowPose ? 0.4 : this.sneaking ? 1.27 : 1.62) - this.eye) * 0.5;
     if (
       keys.has("ControlLeft") ||
       keys.has("ControlRight") ||
@@ -236,22 +255,27 @@ export class Player {
       forward /= len;
       strafe /= len;
     }
-    const speed = this.flying
-        ? this.sprinting
-          ? 2
-          : 1
-        : this.sneaking
-          ? 0.3
-          : this.sprinting
-            ? 1.3
-            : 1,
-      acc = this.flying
-        ? 0.049
-        : water || lava
-          ? 0.02
-          : this.onGround
-            ? 0.098
-            : 0.02;
+    // Sprint-swimming settles near 5.6 blocks/s, as in Java.
+    const speed = this.swimming
+        ? 1
+        : this.flying
+          ? this.sprinting
+            ? 2
+            : 1
+          : this.sneaking
+            ? 0.3
+            : this.sprinting
+              ? 1.3
+              : 1,
+      acc = this.swimming
+        ? 0.02806
+        : this.flying
+          ? 0.049
+          : water || lava
+            ? 0.02
+            : this.onGround
+              ? 0.098
+              : 0.02;
     const dx =
         (strafe * Math.cos(this.yaw) - forward * Math.sin(this.yaw)) *
         acc *
@@ -262,15 +286,17 @@ export class Player {
         acc *
         speed *
         (this.usingItem ? 0.2 : 1);
-    const friction = this.flying
-      ? 0.91
-      : lava
-        ? 0.5
-        : water
-          ? 0.8
-          : this.onGround
-            ? 0.546
-            : 0.91;
+    const friction = this.swimming
+      ? 0.9
+      : this.flying
+        ? 0.91
+        : lava
+          ? 0.5
+          : water
+            ? 0.8
+            : this.onGround
+              ? 0.546
+              : 0.91;
     // Java damps each tick's motion by the friction of the ground it was on
     // during that tick, so last tick's friction applies to the carried
     // velocity (a jump's sprint boost is damped by the ground it left).
@@ -305,6 +331,18 @@ export class Player {
       // 0.375 blocks/tick (7.5 blocks/s) like Java. Sprint is horizontal only.
       this.vel.y =
         this.vel.y * 0.6 + (space ? 0.15 : 0) - (this.sneaking ? 0.15 : 0);
+    } else if (this.swimming) {
+      // Swimmers follow their view up and down, but only rise while there
+      // is water above their head, so they glide along the surface.
+      const lookY = Math.sin(this.pitch),
+        above = this.world.get(
+          this.pos.x,
+          this.pos.y + this.height + 0.1,
+          this.pos.z,
+        );
+      const target = lookY > 0 && above !== B.WATER ? 0 : lookY * 0.2806;
+      this.vel.y += (target - this.vel.y) * (lookY < -0.2 ? 0.085 : 0.06);
+      this.vel.y *= 0.95;
     } else if (water || lava) {
       this.vel.y = this.vel.y * (lava ? 0.5 : 0.8) - 0.02;
       if (space) this.vel.y += 0.04;

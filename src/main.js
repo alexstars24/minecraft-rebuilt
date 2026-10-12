@@ -91,13 +91,20 @@ export class Game {
         this.locked = false;
         this.keys.clear();
         this.mouseLeft = this.mouseRight = false;
+        // A release right after closing a screen with Escape comes from the
+        // browser's own Escape handling, not from the player: keep playing.
+        const afterEscape =
+          performance.now() - (this.escapeCaptureAt || -Infinity) < 1000;
         if (
           unexpected &&
           this.active &&
           this.ui.state === "playing" &&
-          !this.changing
+          !this.changing &&
+          !afterEscape
         )
           this.ui.pause();
+        else if (unexpected && afterEscape)
+          this.ui.toast("Click the game window to capture the mouse.");
       },
       onError: () => {
         if (this.ui.state === "playing") {
@@ -175,9 +182,13 @@ export class Game {
         return;
       if (e.code === "Escape") {
         if (this.ui.state === "inventory") {
+          // Like Java, Escape only closes the screen. Browsers release or
+          // refuse mouse capture during an Escape press, so capture again
+          // when the key comes back up instead of on the press.
           this.closeInventory();
           this.ui.inventoryType = null;
-          this.resume();
+          this.ui.playing();
+          this.captureOnEscapeUp = true;
         } else if (this.ui.state === "playing") {
           this.ui.pause();
         } else if (this.ui.state === "pause") this.resume();
@@ -274,6 +285,13 @@ export class Game {
     window.addEventListener("keyup", (e) => {
       const code = inputCode(this.settings, e.code);
       if (code === "Space") this.ui.endingFast = false;
+      if (e.code === "Escape" && this.captureOnEscapeUp) {
+        this.captureOnEscapeUp = false;
+        if (this.ui.state === "playing") {
+          this.escapeCaptureAt = performance.now();
+          this.lock();
+        }
+      }
       this.keys.delete(code);
       if (["Attack", "Use", "Pick"].includes(code))
         this.pointerAction(code, false);

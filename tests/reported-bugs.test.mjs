@@ -131,3 +131,29 @@ test("every wood has stairs, slab, fence, door and trapdoor recipes", async () =
     assert.equal(blocks[ids.door_upper].drop, ids.door);
   }
 });
+
+test("sprint-swimming like Java: low pose, ~5.6 blocks/s, follows the view", async () => {
+  const { B } = await import("../src/blocks.js");
+  const w = new World({ type: "Superflat" });
+  for (let x = -4; x <= 4; x++)
+    for (let z = -70; z <= 4; z++)
+      for (let y = 4; y <= 12; y++) w.set(x, y, z, B.WATER, false);
+  const p = new Player(w, { x: 0.5, y: 6, z: 0.5 });
+  p.sprintRequested = true;
+  const keys = new Set(["KeyW", "ControlLeft"]);
+  for (let i = 0; i < 40; i++) p.tick(keys);
+  assert.ok(p.swimming);
+  assert.equal(p.height, 0.6);
+  assert.ok(Math.abs(p.eye - 0.4) < 0.01);
+  const z = p.pos.z;
+  for (let i = 0; i < 40; i++) p.tick(keys);
+  const speed = (z - p.pos.z) / 2;
+  assert.ok(speed > 5.3 && speed < 5.9, `swim ${speed}`);
+  p.pitch = -0.6;
+  const y = p.pos.y;
+  for (let i = 0; i < 20; i++) p.tick(keys);
+  assert.ok(p.pos.y < y - 0.8, "dives where it looks");
+  for (let i = 0; i < 5; i++) p.tick(new Set());
+  assert.equal(p.swimming, false);
+  assert.equal(p.height, 1.8);
+});
