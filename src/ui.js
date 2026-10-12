@@ -1943,14 +1943,12 @@ export class UI {
       // One entry per output; prefer a variant the player can craft now.
       const byOut = new Map();
       for (const r of recipes) {
-        if (!items[r.out]) continue;
+        // As in Java, the 2x2 inventory book lists only 2x2 recipes.
+        if (!fits(r) || !items[r.out]) continue;
         if (query && !items[r.out].name.toLowerCase().includes(query)) continue;
-        // 3x3 recipes stay listed in the 2x2 book so they can be found.
-        const table = !fits(r),
-          can = !table && craftable(r, have),
+        const can = craftable(r, have),
           prev = byOut.get(r.out);
-        if (!prev || (can && !prev.can) || (prev.table && !table))
-          byOut.set(r.out, { r, can, table });
+        if (!prev || (can && !prev.can)) byOut.set(r.out, { r, can });
       }
       let list = [...byOut.values()];
       if (this.recipeCraftableOnly) list = list.filter((e) => e.can);
@@ -1959,7 +1957,7 @@ export class UI {
       this.recipePage = Math.min(this.recipePage || 0, pages - 1);
       list
         .slice(this.recipePage * 20, this.recipePage * 20 + 20)
-        .forEach(({ r, can, table }, i) => {
+        .forEach(({ r, can }, i) => {
           const cell = el("div", "recipe-slot" + (can ? "" : " uncraftable"));
           cell.style.left = 11 + (i % 5) * 25 + "px";
           cell.style.top = 31 + Math.floor(i / 5) * 25 + "px";
@@ -1971,9 +1969,7 @@ export class UI {
                   items[r.out].name +
                   (can
                     ? ""
-                    : (table
-                        ? "\nRequires a Crafting Table\nNeeds: "
-                        : "\nNeeds: ") +
+                    : "\nNeeds: " +
                       [
                         ...new Set(
                           ingredients(r).map(
@@ -1988,10 +1984,7 @@ export class UI {
           cell.onmouseleave = () => this.tooltip(null, false);
           cell.onclick = () => {
             this.tooltip(null, false);
-            if (!can)
-              return this.toast(
-                table ? "Requires a Crafting Table" : "Missing ingredients",
-              );
+            if (!can) return this.toast("Missing ingredients");
             this.fillRecipe(r, size);
             this.inventory(this.inventoryType, this.container, true);
           };

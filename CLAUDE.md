@@ -5,6 +5,7 @@ This folder belongs to Claude (granted by Alex, 2026-10-12): reorganize, rename 
 ## Rules
 
 - Independently implement the game. Research original Minecraft appearance and mechanics only; never search for, copy or adapt recreation code or Minecraft implementation source.
+- Target 1:1 Java Minecraft behavior and look; leave out only overly complex systems. When fixing a reported problem, restore the original behavior rather than inventing a different rule (e.g. "too many desert spawns" means fix the biome bias, not forbid desert spawns).
 - Prioritize playability bugs before small fidelity details. Preserve supplied textures (`textures/`) and original media (`assets/`).
 - Report verified coverage accurately. A stopped or partial audit is not a completed audit.
 - After fixing a bug, add an engine regression test when the logic allows it, and repeat the targeted check. Cover save/reload, chunk boundaries and varied interaction order where relevant.

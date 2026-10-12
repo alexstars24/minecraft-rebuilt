@@ -18,16 +18,20 @@ test("Creative flight rises and descends at about 7.5 blocks/second", () => {
   assert.ok(Math.abs(top - p.pos.y - 7.5) < 0.1, `fell ${top - p.pos.y}`);
 });
 
-test("new worlds spawn in temperate biomes rather than deserts", () => {
-  const temperate = ["Plains", "Forest", "Birch Forest", "Taiga"];
-  for (let s = 0; s < 12; s++) {
+test("spawn biomes follow land shares and spawns are under open sky", () => {
+  const counts = {};
+  for (let s = 0; s < 40; s++) {
     const w = new World({ seed: String(s * 7919 + 12345) }),
-      sp = w.spawn();
+      sp = w.spawn(),
+      biome = w.biome(Math.floor(sp.x), Math.floor(sp.z));
+    counts[biome] = (counts[biome] || 0) + 1;
     assert.ok(
-      temperate.includes(w.biome(Math.floor(sp.x), Math.floor(sp.z))),
-      `seed ${s}`,
+      w.canSeeSky(Math.floor(sp.x), Math.floor(sp.y) + 1, Math.floor(sp.z)),
     );
   }
+  // Deserts happen, as in Java, but no longer at twice their land share.
+  assert.ok((counts.Desert || 0) <= 6, JSON.stringify(counts));
+  assert.ok(Object.keys(counts).length >= 4, JSON.stringify(counts));
 });
 
 test("villages build wells, doors and roofs identically in any chunk order", async () => {

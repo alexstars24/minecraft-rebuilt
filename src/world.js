@@ -68,15 +68,19 @@ export class World {
     if (this.dimension === "end")
       return Math.hypot(x, z) < 1000 ? "The End" : "End Highlands";
     if (this.meta.type === "Superflat") return "Plains";
-    const temp = this.n.fbm(x / 330 + 100, z / 330, 3),
-      wet = this.n.fbm(x / 270 - 300, z / 270, 3);
-    return temp > 0.27
+    // Fractional offsets: at whole-number noise coordinates every octave hit
+    // a lattice point, which made the spawn area unusually hot or cold.
+    const temp = this.n.fbm(x / 330 + 100.37, z / 330 + 0.61, 3),
+      wet = this.n.fbm(x / 270 - 299.58, z / 270 + 0.29, 3);
+    // Thresholds keep land shares near Java's: desert and snowy plains are
+    // each well under a tenth of the land, plains and forests dominate.
+    return temp > 0.35
       ? "Desert"
       : temp > 0.15 && wet < -0.02
         ? "Savanna"
-        : temp < -0.25
+        : temp < -0.36
           ? "Snowy Plains"
-          : temp < -0.14
+          : temp < -0.2
             ? "Taiga"
             : wet > 0.12
               ? "Forest"
@@ -571,27 +575,23 @@ export class World {
     if (this.dimension !== "overworld")
       return { x: 0.5, y: this.height(0, 0) + 0.01, z: 0.5 };
     if (this.meta.type === "Superflat") return { x: 0.5, y: 4.01, z: 0.5 };
-    // Like Java, prefer temperate land near the origin; deserts and snowy
-    // plains are only used when no temperate land is in range.
-    const temperate = new Set(["Plains", "Forest", "Birch Forest", "Taiga"]);
-    for (const accept of [(b) => temperate.has(b), () => true])
-      for (let r = 0; r < 1024; r += r < 80 ? 4 : 16)
-        for (let a = 0; a < 16; a++) {
-          const x = Math.round(Math.cos((a * Math.PI) / 8) * r),
-            z = Math.round(Math.sin((a * Math.PI) / 8) * r);
-          if (!accept(this.biome(x, z))) continue;
-          const c = this.column(x, z);
-          if (c.height > SEA + 2) {
-            let y = c.height + 1;
-            // Open sky keeps the player out of tree trunks and canopies.
-            if (
-              (!isSolid(this.get(x, y, z)) || this.get(x, y, z) === B.SNOW) &&
-              !isSolid(this.get(x, y + 1, z)) &&
-              this.canSeeSky(x, y + 1, z)
-            )
-              return { x: x + 0.5, y: y + 0.01, z: z + 0.5 };
-          }
+    // Like Java, take the first dry land near the origin in any biome.
+    for (let r = 0; r < 1024; r += r < 80 ? 4 : 16)
+      for (let a = 0; a < 16; a++) {
+        const x = Math.round(Math.cos((a * Math.PI) / 8) * r),
+          z = Math.round(Math.sin((a * Math.PI) / 8) * r);
+        const c = this.column(x, z);
+        if (c.height > SEA + 2) {
+          const y = c.height + 1;
+          // Open sky keeps the player out of tree trunks and canopies.
+          if (
+            (!isSolid(this.get(x, y, z)) || this.get(x, y, z) === B.SNOW) &&
+            !isSolid(this.get(x, y + 1, z)) &&
+            this.canSeeSky(x, y + 1, z)
+          )
+            return { x: x + 0.5, y: y + 0.01, z: z + 0.5 };
         }
+      }
     return { x: 0.5, y: this.height(0, 0) + 0.01, z: 0.5 };
   }
   schedule(x, y, z) {
