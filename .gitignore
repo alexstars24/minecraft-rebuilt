@@ -4,3 +4,4 @@ node_modules/
 saved-pages/
 release/
 __pycache__/
+tests/results/

@@ -1,8 +1,7 @@
-require("./browser-policy.cjs")();
 const enterWorld = require("./enter-world.cjs");
 const {
   chromium,
-} = require("/Users/alexchen/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright");
+} = require("playwright-core");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 (async () => {

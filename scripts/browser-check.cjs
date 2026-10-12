@@ -1,7 +1,6 @@
-require("./browser-policy.cjs")();
 const {
   chromium,
-} = require("/Users/alexchen/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright");
+} = require("playwright-core");
 (async () => {
   const browser = await chromium.launch({
     executablePath:
