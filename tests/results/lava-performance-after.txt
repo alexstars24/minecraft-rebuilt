@@ -1,3 +1,0 @@
-{"dimension":"overworld","generationMaxMs":15.605458999999996,"generationMeanMs":8.582125111111111,"generationMaxStepMs":1.7434579999999968,"lightingMaxStepMs":4.790541999999988,"lightingTotalMs":34.603458000000074}
-{"dimension":"nether","generationMaxMs":40.224582999999996,"generationMeanMs":36.27055544444445,"generationMaxStepMs":1.4884169999999983,"lightingMaxStepMs":5.683791999999926,"lightingTotalMs":48.193670999999824}
-{"dimension":"end","generationMaxMs":4.267749999999978,"generationMeanMs":1.4964118888888658,"generationMaxStepMs":3.3007499999999936,"lightingMaxStepMs":1.6042090000000826,"lightingTotalMs":35.25804700000083}

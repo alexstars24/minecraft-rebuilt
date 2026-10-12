@@ -1,8 +1,0 @@
-{
-  "date": "2026-10-11",
-  "browser": "Codex in-app browser",
-  "gameCodePresent": false,
-  "report": "Ready: pointer lock API=function, fullscreen API=function\nrequest: focused=true, visible=visible, activation=true, fullscreen=false, raw=false\nUnknownError: If you see this error we have a bug. Please report this bug to chromium.\npointerlockerror\nrequest: focused=true, visible=visible, activation=true, fullscreen=false, raw=true\nUnknownError: If you see this error we have a bug. Please report this bug to chromium.\npointerlockerror\nrequest: focused=true, visible=visible, activation=false, fullscreen=true, raw=false\nUnknownError: If you see this error we have a bug. Please report this bug to chromium.\npointerlockerror",
-  "mouseCaptureWorking": false,
-  "scope": "This installation and current test session; not a statement about every app version."
-}

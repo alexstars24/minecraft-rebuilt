@@ -1,3 +1,0 @@
-Browser tab: 17, Title: "Stronghold and End entry audit", URL: "http://127.0.0.1:4173/tests/end-entry-fixture.html".
-There has been no change in the accessibility tree.
-The focused UI element is 13 button Create disposable End entry world, ID: create

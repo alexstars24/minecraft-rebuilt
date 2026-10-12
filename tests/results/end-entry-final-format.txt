@@ -1,3 +1,0 @@
-src/render.js 67ms
-tests/end-entry.test.mjs 15ms
-tests/end-entry-fixture.html 38ms

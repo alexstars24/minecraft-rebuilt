@@ -1,7 +1,6 @@
 node_modules/
 .tools/
 .DS_Store
-saved-pages/
 release/
 __pycache__/
 tests/results/
