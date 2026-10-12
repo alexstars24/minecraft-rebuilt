@@ -583,8 +583,12 @@ export class World {
           const c = this.column(x, z);
           if (c.height > SEA + 2) {
             let y = c.height + 1;
-            while (isSolid(this.get(x, y, z))) y++;
-            if (!isSolid(this.get(x, y + 1, z)))
+            // Open sky keeps the player out of tree trunks and canopies.
+            if (
+              (!isSolid(this.get(x, y, z)) || this.get(x, y, z) === B.SNOW) &&
+              !isSolid(this.get(x, y + 1, z)) &&
+              this.canSeeSky(x, y + 1, z)
+            )
               return { x: x + 0.5, y: y + 0.01, z: z + 0.5 };
           }
         }

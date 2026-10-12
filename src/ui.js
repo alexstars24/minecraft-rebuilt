@@ -1604,34 +1604,16 @@ export class UI {
         this.drawPlayerPreview(preview);
         panel.append(preview);
       }
-      const book = this.button(
-        "",
-        () => {
-          this.recipeOpen = !this.recipeOpen;
-          this.inventory(this.inventoryType, this.container, true);
-        },
-        20,
-      );
-      book.className = "recipe-button";
+      const book = el("button", "recipe-button");
+      book.title = "Recipe Book";
+      book.style.left = (n === 3 ? 5 : 104) + "px";
+      book.style.top = (n === 3 ? 34 : 61) + "px";
+      book.onclick = () => {
+        this.recipeOpen = !this.recipeOpen;
+        this.inventory(this.inventoryType, this.container, true);
+      };
       panel.append(book);
-      if (this.recipeOpen) {
-        const bookPanel = el("div", "recipe-panel");
-        for (const recipe of recipes) {
-          const entry = el("div", "recipe-entry"),
-            img = el("img");
-          img.src =
-            typeof recipe.out === "number"
-              ? `assets/icons/${recipe.out}.png`
-              : `textures/${items[recipe.out].icon}`;
-          entry.append(img, el("span", "", items[recipe.out].name));
-          entry.onclick = () => {
-            this.fillRecipe(recipe, n);
-            this.inventory(this.inventoryType, this.container, true);
-          };
-          bookPanel.append(entry);
-        }
-        panel.append(bookPanel);
-      }
+      if (this.recipeOpen) this.recipeBook(panel, n);
     }
     if (type === "creative") {
       panel.style.height = "136px";
@@ -1908,6 +1890,150 @@ export class UI {
     const r = this.game.renderer;
     r.previewRenderer ??= r.createPreviewRenderer();
     r.renderAvatarPreview(canvas, this.game.player);
+  }
+  // Java-style recipe book: every recipe that fits the grid, with search,
+  // a craftable-only filter and pages of 20. Clicking fills the grid.
+  recipeBook(panel, size) {
+    panel.classList.add("with-recipe-book");
+    const inv = this.game.player.inventory,
+      book = el("div", "recipe-book"),
+      grid = el("div", "recipe-grid"),
+      search = el("input", "recipe-search"),
+      filter = el("button", "recipe-filter"),
+      pager = el("div", "recipe-pager");
+    search.placeholder = "Search...";
+    search.value = this.recipeSearch || "";
+    search.spellcheck = false;
+    filter.title = this.recipeCraftableOnly
+      ? "Showing Craftable"
+      : "Showing All";
+    filter.classList.toggle("enabled", !!this.recipeCraftableOnly);
+    const available = () => {
+      const have = new Map();
+      for (const s of [...inv.slots, ...inv.grid])
+        if (s) have.set(s.id, (have.get(s.id) || 0) + s.count);
+      return have;
+    };
+    const ingredients = (r) =>
+      r.input
+        ? r.input
+        : r.pattern.flatMap((row) =>
+            [...row].filter((c) => c !== " ").map((c) => r.keys[c]),
+          );
+    const craftable = (r, have) => {
+      const left = new Map(have);
+      for (const need of ingredients(r)) {
+        const pick = (Array.isArray(need) ? need : [need]).find(
+          (id) => left.get(id) > 0,
+        );
+        if (pick === undefined) return false;
+        left.set(pick, left.get(pick) - 1);
+      }
+      return true;
+    };
+    const fits = (r) =>
+      r.input
+        ? r.input.length <= size * size
+        : r.pattern.length <= size && r.pattern[0].length <= size;
+    const draw = () => {
+      grid.replaceChildren();
+      pager.replaceChildren();
+      const have = available(),
+        query = (this.recipeSearch || "").trim().toLowerCase();
+      // One entry per output; prefer a variant the player can craft now.
+      const byOut = new Map();
+      for (const r of recipes) {
+        if (!items[r.out]) continue;
+        if (query && !items[r.out].name.toLowerCase().includes(query)) continue;
+        // 3x3 recipes stay listed in the 2x2 book so they can be found.
+        const table = !fits(r),
+          can = !table && craftable(r, have),
+          prev = byOut.get(r.out);
+        if (!prev || (can && !prev.can) || (prev.table && !table))
+          byOut.set(r.out, { r, can, table });
+      }
+      let list = [...byOut.values()];
+      if (this.recipeCraftableOnly) list = list.filter((e) => e.can);
+      list.sort((a, b) => b.can - a.can);
+      const pages = Math.max(1, Math.ceil(list.length / 20));
+      this.recipePage = Math.min(this.recipePage || 0, pages - 1);
+      list
+        .slice(this.recipePage * 20, this.recipePage * 20 + 20)
+        .forEach(({ r, can, table }, i) => {
+          const cell = el("div", "recipe-slot" + (can ? "" : " uncraftable"));
+          cell.style.left = 11 + (i % 5) * 25 + "px";
+          cell.style.top = 31 + Math.floor(i / 5) * 25 + "px";
+          this.icon({ id: r.out, count: r.count }, cell);
+          cell.onmouseenter = () =>
+            this.tooltip(
+              {
+                name:
+                  items[r.out].name +
+                  (can
+                    ? ""
+                    : (table
+                        ? "\nRequires a Crafting Table\nNeeds: "
+                        : "\nNeeds: ") +
+                      [
+                        ...new Set(
+                          ingredients(r).map(
+                            (need) =>
+                              items[Array.isArray(need) ? need[0] : need]?.name,
+                          ),
+                        ),
+                      ].join(", ")),
+              },
+              true,
+            );
+          cell.onmouseleave = () => this.tooltip(null, false);
+          cell.onclick = () => {
+            this.tooltip(null, false);
+            if (!can)
+              return this.toast(
+                table ? "Requires a Crafting Table" : "Missing ingredients",
+              );
+            this.fillRecipe(r, size);
+            this.inventory(this.inventoryType, this.container, true);
+          };
+          grid.append(cell);
+        });
+      if (pages > 1) {
+        const back = el("button", "recipe-page back"),
+          next = el("button", "recipe-page next");
+        back.disabled = this.recipePage === 0;
+        next.disabled = this.recipePage >= pages - 1;
+        back.onclick = () => {
+          this.recipePage--;
+          draw();
+        };
+        next.onclick = () => {
+          this.recipePage++;
+          draw();
+        };
+        pager.append(
+          back,
+          el("span", "", `${this.recipePage + 1}/${pages}`),
+          next,
+        );
+      }
+    };
+    search.oninput = () => {
+      this.recipeSearch = search.value;
+      this.recipePage = 0;
+      draw();
+    };
+    filter.onclick = () => {
+      this.recipeCraftableOnly = !this.recipeCraftableOnly;
+      filter.classList.toggle("enabled", this.recipeCraftableOnly);
+      filter.title = this.recipeCraftableOnly
+        ? "Showing Craftable"
+        : "Showing All";
+      this.recipePage = 0;
+      draw();
+    };
+    book.append(search, filter, grid, pager);
+    panel.append(book);
+    draw();
   }
   fillRecipe(r, size) {
     const inv = this.game.player.inventory;

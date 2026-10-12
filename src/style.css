@@ -695,41 +695,107 @@ canvas#game {
 }
 .recipe-button {
   position: absolute;
-  left: -23px;
-  top: 55px;
   width: 20px;
-  height: 20px;
+  height: 18px;
+  padding: 0;
   border: 0;
-  background: url("../textures/gui/sprites/recipe_book/button.png") center/100%;
-  color: white;
+  background: url("../textures/gui/sprites/recipe_book/button.png") 0 0/20px
+    18px;
   cursor: pointer;
 }
-.recipe-panel {
+.recipe-button:hover {
+  background-image: url("../textures/gui/sprites/recipe_book/button_highlighted.png");
+}
+/* The inventory slides right so the book and inventory stay centered. */
+.inv-panel.with-recipe-book {
+  transform: translate(calc(-50% + 77px), -50%);
+}
+.recipe-book {
   position: absolute;
-  right: calc(100% + 6px);
+  right: calc(100% + 1px);
   top: 0;
-  width: 145px;
+  width: 147px;
   height: 166px;
-  background: #c6c6c6;
-  border: 2px solid #555;
-  padding: 5px;
-  overflow: auto;
+  background: url("../textures/gui/recipe_book.png") -1px -1px/256px 256px;
 }
-.recipe-entry {
+.recipe-search {
+  position: absolute;
+  left: 25px;
+  top: 14px;
+  width: 81px;
+  height: 12px;
+  padding: 0 2px;
+  border: 1px solid #a0a0a0;
+  background: #000;
+  color: #e0e0e0;
+  font: inherit;
+  font-size: 8px;
+  outline: none;
+}
+.recipe-filter {
+  position: absolute;
+  left: 110px;
+  top: 12px;
+  width: 26px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: url("../textures/gui/sprites/recipe_book/filter_disabled.png") 0
+    0/26px 16px;
   cursor: pointer;
+}
+.recipe-filter.enabled {
+  background-image: url("../textures/gui/sprites/recipe_book/filter_enabled.png");
+}
+.recipe-slot {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: url("../textures/gui/sprites/recipe_book/slot_craftable.png") 0
+    0/25px 25px;
+  cursor: pointer;
+}
+.recipe-slot.uncraftable {
+  background-image: url("../textures/gui/sprites/recipe_book/slot_uncraftable.png");
+}
+.recipe-slot .item-icon {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+}
+.recipe-slot .count {
+  right: 3px;
+  bottom: 3px;
+}
+.recipe-slot:hover {
+  filter: brightness(1.25);
+}
+.recipe-pager {
+  position: absolute;
+  left: 38px;
+  top: 137px;
+  width: 67px;
+  height: 17px;
   display: flex;
   align-items: center;
-  height: 20px;
-  color: #333;
+  justify-content: space-between;
+  color: #fff;
   font-size: 8px;
-  gap: 8px;
 }
-.recipe-entry:hover {
-  background: #ddd;
+.recipe-page {
+  width: 12px;
+  height: 17px;
+  padding: 0;
+  border: 0;
+  background: url("../textures/gui/sprites/recipe_book/page_forward.png") 0
+    0/12px 17px;
+  cursor: pointer;
 }
-.recipe-entry img {
-  width: 16px;
-  height: 16px;
+.recipe-page.back {
+  background-image: url("../textures/gui/sprites/recipe_book/page_backward.png");
+}
+.recipe-page:disabled {
+  visibility: hidden;
 }
 .furnace-progress {
   position: absolute;
@@ -759,7 +825,7 @@ canvas#game {
   pointer-events: none;
   z-index: 10000;
   display: none;
-  white-space: nowrap;
+  white-space: pre;
   text-shadow: 2px 2px #333;
 }
 #toast {
