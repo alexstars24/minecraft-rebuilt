@@ -1,5 +1,7 @@
 import * as THREE from "three";
 import { skinBox } from "./render.js";
+// Sign of the forward tilt that lays the model along its facing.
+const SWIM_TILT = 1;
 export class Avatar {
   constructor(texture) {
     this.group = new THREE.Group();
@@ -57,6 +59,24 @@ export class Avatar {
       this.headPivot.rotation.x = 0;
       this.body.rotation.x = 0;
       for (const limb of this.limbs) limb.rotation.x = 0;
+      return;
+    }
+    if (player.lowPose && !player.sneaking) {
+      // Swimming/crawling: the body lies along the view, arms stroke.
+      this.group.position.y = pos.y + 0.3;
+      this.group.rotation.set(
+        SWIM_TILT * (Math.PI / 2 - player.pitch),
+        player.yaw + Math.PI,
+        0,
+        "YXZ",
+      );
+      const stroke = player.stats.distance * Math.PI * 0.4;
+      this.headPivot.rotation.x = -SWIM_TILT * 0.9;
+      this.body.rotation.x = 0;
+      this.limbs[0].rotation.x = this.limbs[1].rotation.x =
+        Math.PI + Math.sin(stroke) * 0.6;
+      this.limbs[2].rotation.x = Math.sin(stroke * 2) * 0.3;
+      this.limbs[3].rotation.x = -Math.sin(stroke * 2) * 0.3;
       return;
     }
     this.group.rotation.set(0, player.yaw + Math.PI, 0, "YXZ");
