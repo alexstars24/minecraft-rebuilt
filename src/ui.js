@@ -1,4 +1,4 @@
-import { B, items, blocks } from "./blocks.js";
+import { B, items, blocks, faceTexture } from "./blocks.js";
 import {
   recipes,
   findRecipe,
@@ -941,7 +941,24 @@ export class UI {
     // five times a second. Animated fire is handled by CSS; debug/captions and
     // portal transitions retain their live updates.
     const fight = this.game.entities?.endFight?.state;
+    // Java covers the first-person view with the texture of an opaque block
+    // the camera is inside, darkened to a tenth of its brightness.
+    const eye = this.game.renderer?.camera?.position,
+      wallId =
+        eye && !this.game.thirdPerson && p.mode !== "Spectator"
+          ? this.game.world.get(
+              Math.floor(eye.x),
+              Math.floor(eye.y),
+              Math.floor(eye.z),
+              false,
+            )
+          : 0,
+      wall =
+        blocks[wallId]?.opaque && !blocks[wallId].shape
+          ? faceTexture(wallId, 0)
+          : null;
     const snapshot = JSON.stringify([
+      wall,
       this.hideHUD,
       this.lastSelected,
       this.debug,
@@ -1002,6 +1019,11 @@ export class UI {
         Math.floor((this.game.renderer.animationTime || 0) * 10) % 32;
       overlay.style.backgroundPositionY = (frame / 31) * 100 + "%";
       this.hud.append(overlay);
+    }
+    if (wall) {
+      const inWall = el("div", "in-wall-overlay");
+      inWall.style.backgroundImage = `url("textures/block/${wall}.png")`;
+      this.hud.append(inWall);
     }
     if (p.fireTicks > 0 && !p.creative && !this.game.thirdPerson)
       this.hud.append(el("div", "fire-overlay"));

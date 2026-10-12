@@ -981,6 +981,14 @@ canvas#game {
 .game-rule-row .field[aria-invalid="true"] {
   border-color: #ff5555;
 }
+.in-wall-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  filter: brightness(0.1);
+}
 .portal-overlay {
   position: fixed;
   inset: 0;
