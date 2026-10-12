@@ -266,7 +266,8 @@ export class VoxelRenderer {
       map: atlas,
       vertexColors: true,
       transparent: true,
-      opacity: 0.7,
+      // Water's own texture alpha sets its translucency, as in Java.
+      opacity: 1,
       side: THREE.DoubleSide,
       depthWrite: false,
     });
