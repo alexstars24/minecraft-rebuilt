@@ -209,7 +209,7 @@ export class SkyEnvironment {
         depthWrite: false,
         vertexShader: `varying vec3 skyDirection;void main(){skyDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
         fragmentShader: `uniform vec3 zenith,horizon,sunDirection;uniform float sunset;varying vec3 skyDirection;
-        void main(){vec3 d=normalize(skyDirection);float elevation=pow(clamp(d.y*2.2,0.,1.),.35);
+        void main(){vec3 d=normalize(skyDirection);float elevation=smoothstep(-.04,.42,d.y);
           vec3 color=mix(horizon,zenith,elevation);
           float glow=exp(-abs(d.y-.04)*13.)*pow(max(0.,dot(normalize(d.xz),normalize(sunDirection.xz))),8.)*sunset;
           color=mix(color,vec3(1.,.24,.055),glow*.65);gl_FragColor=vec4(color,1.);

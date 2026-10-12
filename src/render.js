@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import "./fog.js";
 import { blocks, B, faceTexture } from "./blocks.js";
 import { SIZE, MIN_Y, MAX_Y, chunkKey, index } from "./world.js";
 import { lightingSteps, sampleChunkLight } from "./lighting.js";
@@ -1313,11 +1314,14 @@ export class VoxelRenderer {
       this.scene.fog.near = 0;
       this.scene.fog.far = 22;
     } else {
+      // Java: fog ends at the render distance and starts a tenth earlier
+      // (between 4 and 64 blocks).
+      const end = this.settings.renderDistance * 16;
       this.scene.fog.near =
         this.world?.dimension === "nether"
           ? 0
-          : this.settings.renderDistance * 16 * 0.75;
-      this.scene.fog.far = this.settings.renderDistance * 16;
+          : end - Math.min(64, Math.max(4, end / 10));
+      this.scene.fog.far = end;
     }
     this.scene.background.copy(sky);
     this.scene.fog.color.copy(fog);
