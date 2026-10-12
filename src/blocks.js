@@ -978,7 +978,9 @@ export function miningTime(id, itemId, underwater = false, onGround = true) {
     speed = b.leaf || id === B.COBWEB ? 15 : id === B.WHITE_WOOL ? 5 : 1;
   if (underwater) speed /= 5;
   if (!onGround) speed /= 5;
-  return Math.max(0.05, (b.hardness * (harvest ? 1.5 : 5)) / speed);
+  // Java breaks blocks in whole ticks: ceil(hardness x 30 (or 100) / speed).
+  const seconds = (b.hardness * (harvest ? 1.5 : 5)) / speed;
+  return Math.max(0.05, Math.ceil(seconds * 20 - 1e-6) / 20);
 }
 export function blockDrop(id, held, random = Math.random) {
   const b = blocks[id],

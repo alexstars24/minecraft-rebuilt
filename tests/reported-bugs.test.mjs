@@ -93,3 +93,22 @@ test("shears, fire charges and golden food are craftable and work", async () => 
     miningTime(B.OAK_LEAVES, "shears") < miningTime(B.OAK_LEAVES, null) / 5,
   );
 });
+
+test("sprint-jumping averages about 7.1 blocks/second like Java", () => {
+  const w = new World({ type: "Superflat" }),
+    p = new Player(w, { x: 0.5, y: 4, z: 0.5 });
+  p.onGround = true;
+  p.sprintRequested = true;
+  const keys = new Set(["KeyW", "Space"]);
+  for (let i = 0; i < 100; i++) p.tick(keys);
+  const z = p.pos.z;
+  for (let i = 0; i < 200; i++) p.tick(keys);
+  const speed = ((z - p.pos.z) / 200) * 20;
+  assert.ok(speed > 6.9 && speed < 7.4, `sprint-jump ${speed}`);
+});
+
+test("mining takes whole ticks as in Java", async () => {
+  const { miningTime, B } = await import("../src/blocks.js");
+  assert.equal(miningTime(B.STONE, "wooden_pickaxe"), 1.15);
+  assert.equal(miningTime(B.OBSIDIAN, "diamond_pickaxe"), 9.4);
+});

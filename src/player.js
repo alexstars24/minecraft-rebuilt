@@ -271,8 +271,13 @@ export class Player {
           : this.onGround
             ? 0.546
             : 0.91;
-    this.vel.x = this.vel.x * friction + dx;
-    this.vel.z = this.vel.z * friction + dz;
+    // Java damps each tick's motion by the friction of the ground it was on
+    // during that tick, so last tick's friction applies to the carried
+    // velocity (a jump's sprint boost is damped by the ground it left).
+    const carried = this.lastFriction ?? friction;
+    this.lastFriction = friction;
+    this.vel.x = this.vel.x * carried + dx;
+    this.vel.z = this.vel.z * carried + dz;
     if (
       !this.flying &&
       this.onGround &&
