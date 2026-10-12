@@ -277,6 +277,17 @@ export class SkyEnvironment {
       this.cloudMaterial,
     );
     this.clouds.visible = false;
+    // Two passes, like the original fancy clouds: the depth pass keeps only
+    // the nearest cloud surface, so overlapping faces don't stack alpha.
+    this.cloudDepth = new THREE.Mesh(
+      this.clouds.geometry,
+      this.cloudMaterial.clone(),
+    );
+    this.cloudDepth.material.colorWrite = false;
+    this.cloudDepth.material.depthWrite = true;
+    this.cloudDepth.renderOrder = 1;
+    this.clouds.renderOrder = 2;
+    this.clouds.add(this.cloudDepth);
     this.dayColor = new THREE.Color("#78a7ff");
     this.nightColor = new THREE.Color("#05070d");
     this.dayFog = new THREE.Color("#b8d4ff");
@@ -397,6 +408,7 @@ export class SkyEnvironment {
         cx,
         cz,
       );
+      this.cloudDepth.geometry = this.clouds.geometry;
       this.cloudKey = key;
     }
     this.clouds.position.set(cx * 12 - drift, 192, cz * 12);

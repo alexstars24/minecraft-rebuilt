@@ -630,18 +630,23 @@ export class World {
     if (this.dimension !== "overworld")
       return { x: 0.5, y: this.height(0, 0) + 0.01, z: 0.5 };
     if (this.meta.type === "Superflat") return { x: 0.5, y: 4.01, z: 0.5 };
-    for (let r = 0; r < 1024; r += r < 80 ? 4 : 16)
-      for (let a = 0; a < 16; a++) {
-        const x = Math.round(Math.cos((a * Math.PI) / 8) * r),
-          z = Math.round(Math.sin((a * Math.PI) / 8) * r),
-          c = this.column(x, z);
-        if (c.height > SEA + 2) {
-          let y = c.height + 1;
-          while (isSolid(this.get(x, y, z))) y++;
-          if (!isSolid(this.get(x, y + 1, z)))
-            return { x: x + 0.5, y: y + 0.01, z: z + 0.5 };
+    // Like Java, prefer temperate land near the origin; deserts and snowy
+    // plains are only used when no temperate land is in range.
+    const temperate = new Set(["Plains", "Forest", "Birch Forest", "Taiga"]);
+    for (const accept of [(b) => temperate.has(b), () => true])
+      for (let r = 0; r < 1024; r += r < 80 ? 4 : 16)
+        for (let a = 0; a < 16; a++) {
+          const x = Math.round(Math.cos((a * Math.PI) / 8) * r),
+            z = Math.round(Math.sin((a * Math.PI) / 8) * r);
+          if (!accept(this.biome(x, z))) continue;
+          const c = this.column(x, z);
+          if (c.height > SEA + 2) {
+            let y = c.height + 1;
+            while (isSolid(this.get(x, y, z))) y++;
+            if (!isSolid(this.get(x, y + 1, z)))
+              return { x: x + 0.5, y: y + 0.01, z: z + 0.5 };
+          }
         }
-      }
     return { x: 0.5, y: this.height(0, 0) + 0.01, z: 0.5 };
   }
   schedule(x, y, z) {

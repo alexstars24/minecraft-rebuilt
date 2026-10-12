@@ -296,8 +296,10 @@ export class Player {
     const space = keys.has("Space") || this.jumpBuffer > 0 || automatic;
     this.jumpBuffer = Math.max(0, this.jumpBuffer - 1);
     if (this.flying) {
+      // Each tick adds 0.15 and vertical flight drag keeps 60%, settling at
+      // 0.375 blocks/tick (7.5 blocks/s) like Java. Sprint is horizontal only.
       this.vel.y =
-        (space ? 0.15 : this.sneaking ? -0.15 : 0) * (this.sprinting ? 2 : 1);
+        this.vel.y * 0.6 + (space ? 0.15 : 0) - (this.sneaking ? 0.15 : 0);
     } else if (water || lava) {
       this.vel.y = this.vel.y * (lava ? 0.5 : 0.8) - 0.02;
       if (space) this.vel.y += 0.04;

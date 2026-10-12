@@ -146,6 +146,15 @@ export class Game {
       if (this.ui.bindingCapture) return;
       const e = mappedKeyEvent(this.settings, nativeEvent);
       if (e.target.tagName === "INPUT" && e.code !== "Escape") return;
+      // In a world, Ctrl/Cmd combos and function keys belong to the game
+      // (Ctrl is sprint, so Ctrl+W is common). F11/F12 stay with the browser.
+      if (
+        this.active &&
+        (nativeEvent.ctrlKey ||
+          nativeEvent.metaKey ||
+          /^F([1-9]|10)$/.test(nativeEvent.code))
+      )
+        nativeEvent.preventDefault();
       if (
         [
           "Space",
@@ -327,8 +336,18 @@ export class Game {
     document.addEventListener("pointerlockerror", () =>
       this.mouseCapture.error(),
     );
-    window.addEventListener("beforeunload", () => {
-      if (this.active) this.save();
+    window.addEventListener("beforeunload", (e) => {
+      if (!this.active) return;
+      this.save();
+      // Browsers reserve Ctrl+W outside fullscreen; ask before closing a world.
+      e.preventDefault();
+      e.returnValue = "";
+    });
+    // Keyboard Lock lets fullscreen play receive Ctrl+W, Ctrl+T and similar.
+    document.addEventListener("fullscreenchange", () => {
+      if (document.fullscreenElement)
+        navigator.keyboard?.lock?.().catch(() => {});
+      else navigator.keyboard?.unlock?.();
     });
   }
   pointerAction(action, down) {
