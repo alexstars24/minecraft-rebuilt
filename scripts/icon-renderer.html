@@ -1,0 +1,156 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script type="importmap">
+      { "imports": { "three": "/node_modules/three/build/three.module.js" } }
+    </script>
+  </head>
+  <body style="margin: 0; background: transparent">
+    <canvas id="c" width="48" height="48"></canvas>
+    <script type="module">
+      // Renders block inventory icons with Java's GUI item transform: the
+      // model is seen from 30 degrees above, turned 45 degrees, at 0.625
+      // scale, so a cube is 14.1 x 15.7 pixels of a 16-pixel slot.
+      import * as THREE from "three";
+      const [defs, coords, atlas] = await Promise.all([
+        fetch("/assets/definitions.json").then((r) => r.json()),
+        fetch("/assets/atlas.json").then((r) => r.json()),
+        new Promise((done) => {
+          const im = new Image();
+          im.onload = () => done(im);
+          im.src = "/assets/item-atlas.png";
+        }),
+      ]);
+      const canvas = document.getElementById("c");
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: false,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      // One block unit is 0.625 of the 48-pixel icon: 30 pixels.
+      const half = 24 / 30,
+        camera = new THREE.OrthographicCamera(
+          -half,
+          half,
+          half,
+          -half,
+          0.1,
+          20,
+        );
+      const elevation = (30 * Math.PI) / 180;
+      camera.position.set(
+        -Math.cos(elevation) * Math.SQRT1_2 * 5,
+        Math.sin(elevation) * 5,
+        -Math.cos(elevation) * Math.SQRT1_2 * 5,
+      );
+      camera.lookAt(0, 0, 0);
+      window.camera = camera;
+      const tiles = new Map();
+      function tile(name) {
+        if (tiles.has(name)) return tiles.get(name);
+        const c = coords[name] || coords.stone,
+          cv = document.createElement("canvas");
+        cv.width = cv.height = 16;
+        const x = Math.round(c[0] * 512),
+          y = Math.round((1 - c[3]) * 512);
+        cv.getContext("2d").drawImage(atlas, x, y, 16, 16, 0, 0, 16, 16);
+        tiles.set(name, cv);
+        return cv;
+      }
+      // Visible faces: top (full light), north on the left, west on the right.
+      const shade = { px: 0.6, nx: 0.6, py: 1, ny: 0.5, pz: 0.8, nz: 0.8 };
+      function faceMaterial(name, crop, light) {
+        const t = new THREE.CanvasTexture(tile(name));
+        t.magFilter = t.minFilter = THREE.NearestFilter;
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.offset.set(crop[0], crop[1]);
+        t.repeat.set(crop[2] - crop[0], crop[3] - crop[1]);
+        return new THREE.MeshBasicMaterial({
+          map: t,
+          color: new THREE.Color(light, light, light),
+          transparent: true,
+          alphaTest: 0.1,
+        });
+      }
+      function boxMesh(box, tex) {
+        const [x0, y0, z0, x1, y1, z1] = box;
+        const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
+        const side = tex.side,
+          front = tex.front || side;
+        // BoxGeometry face order: +x, -x, +y, -y, +z, -z (north is -z).
+        const mats = [
+          faceMaterial(side, [1 - z1, y0, 1 - z0, y1], shade.px),
+          faceMaterial(side, [z0, y0, z1, y1], shade.nx),
+          faceMaterial(tex.top, [x0, 1 - z1, x1, 1 - z0], shade.py),
+          faceMaterial(tex.bottom, [x0, z0, x1, z1], shade.ny),
+          faceMaterial(side, [x0, y0, x1, y1], shade.pz),
+          faceMaterial(front, [1 - x1, y0, 1 - x0, y1], shade.nz),
+        ];
+        const m = new THREE.Mesh(g, mats);
+        m.position.set(
+          (x0 + x1) / 2 - 0.5,
+          (y0 + y1) / 2 - 0.5,
+          (z0 + z1) / 2 - 0.5,
+        );
+        return m;
+      }
+      const shapes = {
+        cube: [[0, 0, 0, 1, 1, 1]],
+        soul_sand: [[0, 0, 0, 1, 1, 1]],
+        slab: [[0, 0, 0, 1, 0.5, 1]],
+        // Stair icons show the step toward the viewer, as in Java.
+        stairs: [
+          [0, 0, 0, 1, 0.5, 1],
+          [0, 0.5, 0.5, 1, 1, 1],
+        ],
+        trapdoor: [[0, 0, 0, 1, 0.1875, 1]],
+        farmland: [[0, 0, 0, 1, 0.9375, 1]],
+        end_frame: [[0, 0, 0, 1, 0.8125, 1]],
+        chest: [[0.0625, 0, 0.0625, 0.9375, 0.875, 0.9375]],
+        layer: [[0, 0, 0, 1, 0.125, 1]],
+      };
+      window.renderIcon = (block) => {
+        const t = block.texture,
+          tex =
+            typeof t === "string"
+              ? { side: t, top: t, bottom: t }
+              : {
+                  side: t.side,
+                  top: t.top || t.side,
+                  bottom: t.bottom || t.top || t.side,
+                  front: t.front,
+                },
+          boxes = shapes[block.layer ? "layer" : block.shape || "cube"];
+        if (!boxes) return null;
+        const scene = new THREE.Scene();
+        for (const box of boxes) scene.add(boxMesh(box, tex));
+        renderer.render(scene, camera);
+        return canvas.toDataURL("image/png");
+      };
+      window.iconBlocks = defs.blocks.filter(
+        (b) =>
+          b &&
+          b.id &&
+          b.texture &&
+          !b.plant &&
+          !b.fluid &&
+          (b.layer ||
+            !b.shape ||
+            [
+              "soul_sand",
+              "slab",
+              "stairs",
+              "trapdoor",
+              "farmland",
+              "end_frame",
+              "chest",
+            ].includes(b.shape)),
+      );
+      window.ready = true;
+    </script>
+  </body>
+</html>

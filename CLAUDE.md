@@ -13,7 +13,7 @@ This folder belongs to Claude (granted by Alex, 2026-10-12): reorganize, rename 
 ## Layout
 
 - `index.html`, `src/` — the game (buildless ES modules, Three.js via import map).
-- `assets/` — generated atlases, sounds, font, icons. Regenerate with `npm run assets` (uses `.tools/` fontTools).
+- `assets/` — generated atlases, sounds, font, icons. Regenerate with `npm run assets` (Pillow + `.tools/` fontTools), then `npm run icons` (headless Chrome, server running) for 3D block icons.
 - `textures/` — supplied original textures. Do not modify.
 - `tests/*.test.mjs` — engine tests (`npm test`). `tests/fixtures/` — HTML fixtures and test inputs.
 - `scripts/` — dev server (`serve.mjs`), asset pipeline, packaging (`package-game.py` → `release/`), scripted browser checks (`*-check.cjs`, write screenshots/results to `tests/results/`, which is gitignored).
