@@ -1027,7 +1027,8 @@ export class UI {
     }
     if (p.fireTicks > 0 && !p.creative && !this.game.thirdPerson)
       this.hud.append(el("div", "fire-overlay"));
-    this.hud.append(el("div", "crosshair"));
+    // Java draws the crosshair only in first person.
+    if (!this.game.thirdPerson) this.hud.append(el("div", "crosshair"));
     const hot = el("div", "hotbar"),
       sel = el("div", "hotbar-selected");
     sel.style.left = p.inventory.selected * 20 - 1 + "px";

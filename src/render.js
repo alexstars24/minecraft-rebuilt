@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import "./fog.js";
-import { blocks, B, faceTexture } from "./blocks.js";
+import { blocks, B, faceTexture, items } from "./blocks.js";
 import { SIZE, MIN_Y, MAX_Y, chunkKey, index } from "./world.js";
 import { lightingSteps, sampleChunkLight } from "./lighting.js";
 import { Avatar } from "./avatar.js";
@@ -1104,10 +1104,11 @@ export class VoxelRenderer {
       this.held = null;
     }
     this.arm.visible = !id;
-    if (!id) return;
+    if (!id) return this.attachAvatarHeld();
     const it = blocks[id];
     if (it && !it.plant && !["door", "bed", "ladder"].includes(it.shape)) {
       this.held = this.blockItemMesh(id, 0.32);
+      this.held.userData.block = true;
       this.held.rotation.set(0.15, 0.3, 0.1);
     } else {
       const key = typeof id === "number" ? blocks[id]?.key : id;
@@ -1129,6 +1130,42 @@ export class VoxelRenderer {
       this.held.rotation.set(-0.2, 0.2, -0.65);
     }
     this.hand.add(this.held);
+    this.attachAvatarHeld();
+  }
+  // Third person shows the held item in the right hand, as in Java.
+  attachAvatarHeld() {
+    this.avatarHeld?.removeFromParent();
+    this.avatarHeld = null;
+    if (!this.held || !this.avatar) return;
+    // Third-person hand transforms modelled on Java's item displays (tools
+    // tilt forward and up, blocks sit in the fist, flat items face forward),
+    // matched by eye against Java's look in this engine's axes.
+    const item = this.held.clone(),
+      deg = Math.PI / 180,
+      q = (x, y, z) =>
+        new THREE.Quaternion().setFromEuler(
+          new THREE.Euler(x * deg, y * deg, z * deg, "XYZ"),
+        );
+    const hand = new THREE.Object3D();
+    hand.position.set(0, -0.625, -0.0625);
+    hand.quaternion.copy(q(90, 180, 0));
+    const id = this.heldId.split(":")[0],
+      block = this.held.userData.block,
+      key = blocks[id]?.key ?? id,
+      handheld =
+        !!items[key]?.tool ||
+        ["stick", "bone", "blaze_rod", "bow"].includes(key),
+      [rot, lift, push, scale] = block
+        ? [[75, 45, 0], 2.5, 0, 0.375 / 0.32]
+        : handheld
+          ? [[0, -90, 55], 4, 0.5, 0.85 / 0.55]
+          : [[90, 0, 0], 3, 1, 0.55 / 0.55];
+    item.position.set(0, lift / 16, push / 16);
+    item.quaternion.copy(q(...rot));
+    item.scale.setScalar(scale);
+    hand.add(item);
+    this.avatar.limbs[0].add(hand);
+    this.avatarHeld = hand;
   }
   swingHand() {
     this.swing = 1;
@@ -1396,11 +1433,15 @@ export class VoxelRenderer {
           const origin = this.camera.position
             .clone()
             .add(new THREE.Vector3(dx, dy, 0).applyEuler(this.camera.rotation));
+          // Java clips the camera against collision shapes, so grass,
+          // flowers and torches don't pull it in.
           const hit = raycastWorld(
             this.world,
             origin,
             dir.clone().normalize(),
             4,
+            false,
+            true,
           );
           if (hit)
             distance = Math.min(distance, Math.max(0.1, hit.distance - 0.15));
