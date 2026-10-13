@@ -108,6 +108,7 @@ const keys = {
     "farmland",
   ],
   functional: [
+    "ladder",
     "dragon_egg",
     "end_crystal",
     "book",

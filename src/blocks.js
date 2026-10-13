@@ -560,6 +560,16 @@ for (const [i, color] of colors.entries()) {
   }
   blocks[colored.concrete_powder[color]].hardensTo = colored.concrete[color];
 }
+def(250, "ladder", "Ladder", "ladder", {
+  shape: "ladder",
+  opaque: false,
+  cutout: true,
+  climbable: true,
+  hardness: 0.4,
+  tool: "axe",
+  sound: "wood",
+});
+B.LADDER = 250;
 // Wood families beyond oak: stairs, slab, fence, door (two halves) and
 // trapdoor for every plank type, numbered from 120 in groups of six.
 export const woodPlanks = {

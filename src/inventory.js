@@ -472,6 +472,7 @@ for (const [material, ingredient] of [
 shaped(B.COBBLE_STAIRS, 4, ["C  ", "CC ", "CCC"], { C: [4] });
 shaped(B.STONE_SLAB, 6, ["SSS"], { S: [3] });
 shaped(41, 1, ["SS", "SS"], { S: ["string"] });
+shaped(B.LADDER, 3, ["S S", "SSS", "S S"], { S: ["stick"] });
 // Dyes from flowers, bone meal and lapis, then Java's dye mixes.
 shapeless("white_dye", 1, ["bone_meal"]);
 shapeless("red_dye", 1, [B.POPPY]);

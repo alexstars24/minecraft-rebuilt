@@ -1106,7 +1106,7 @@ export class VoxelRenderer {
     this.arm.visible = !id;
     if (!id) return;
     const it = blocks[id];
-    if (it && !it.plant && it.shape !== "door" && it.shape !== "bed") {
+    if (it && !it.plant && !["door", "bed", "ladder"].includes(it.shape)) {
       this.held = this.blockItemMesh(id, 0.32);
       this.held.rotation.set(0.15, 0.3, 0.1);
     } else {

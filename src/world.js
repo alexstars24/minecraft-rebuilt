@@ -502,6 +502,29 @@ export class World {
     if (previous !== id && blocks[this.get(x, y + 1, z)]?.plant)
       updatePlantSupport(this, x, y + 1, z, this.get(x, y + 1, z));
     if (previous !== id) updateWallTorches(this, x, y, z);
+    // A ladder whose wall is gone drops as an item.
+    if (previous !== id && !isSolid(id))
+      [
+        [0, -1],
+        [-1, 0],
+        [0, 1],
+        [1, 0],
+      ].forEach(([dx, dz], facing) => {
+        const lx = x - dx,
+          lz = z - dz;
+        if (
+          this.get(lx, y, lz, false) === B.LADDER &&
+          (this.states.get(`${lx},${y},${lz}`)?.facing || 0) === facing
+        ) {
+          this.set(lx, y, lz, 0);
+          this.onDrop?.(
+            B.LADDER,
+            { x: lx + 0.5, y: y + 0.5, z: lz + 0.5 },
+            1,
+            {},
+          );
+        }
+      });
     // Concrete powder hardens wherever it touches water.
     if (previous !== id) {
       const touches = (px, py, pz) =>

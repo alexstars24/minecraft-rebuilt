@@ -412,6 +412,19 @@ export class Player {
       this.vel.y *= 0.05;
       this.vel.z *= 0.25;
     }
+    // Ladders (Java): slow falls to 0.15/tick and horizontal drift to 0.15;
+    // sneaking holds the player in place.
+    const climbing =
+      !this.flying &&
+      (blocks[this.world.get(this.pos.x, this.pos.y, this.pos.z, false)]
+        ?.climbable ||
+        blocks[this.world.get(this.pos.x, this.pos.y + 1, this.pos.z, false)]
+          ?.climbable);
+    if (climbing) {
+      this.vel.x = clamp(this.vel.x, -0.15, 0.15);
+      this.vel.z = clamp(this.vel.z, -0.15, 0.15);
+      this.vel.y = Math.max(this.vel.y, this.sneaking ? 0 : -0.15);
+    }
     const horizontalMotion = { x: this.vel.x, z: this.vel.z };
     this.move("y", this.vel.y);
     this.move("x", this.vel.x);
@@ -434,6 +447,15 @@ export class Player {
       this.vel.y = 0;
       this.vel.z = 0;
     }
+    // Pushing into the ladder or jumping climbs at 0.2 before gravity,
+    // about 2.35 blocks/s.
+    if (
+      climbing &&
+      (space ||
+        (horizontalMotion.x && !this.vel.x) ||
+        (horizontalMotion.z && !this.vel.z))
+    )
+      this.vel.y = 0.2;
     if (!this.flying && !water && !lava)
       this.vel.y = (this.vel.y - 0.08) * 0.98;
     // Lava dissipates accumulated falling distance while the body is immersed.
@@ -456,7 +478,12 @@ export class Player {
       if (fall > 3 && !water)
         this.damage(Math.ceil(fall - 3), "hit the ground too hard");
       this.lastGroundY = this.pos.y;
-    } else if (this.pos.y > this.lastGroundY || water || this.flying)
+    } else if (
+      this.pos.y > this.lastGroundY ||
+      water ||
+      this.flying ||
+      climbing
+    )
       this.lastGroundY = this.pos.y;
     const distance = Math.hypot(
       this.pos.x - this.prev.x,

@@ -183,3 +183,30 @@ test("16 colors: dye recipes, colored blocks and concrete hardening", async () =
   w.set(5, 5, 0, colored.concrete_powder.red);
   assert.equal(w.get(5, 5, 0), colored.concrete.red);
 });
+
+test("ladders: climb ~2.35 blocks/s, hold when sneaking, drop with their wall", async () => {
+  const { B } = await import("../src/blocks.js");
+  const w = new World({ type: "Superflat" });
+  for (let y = 4; y < 20; y++) {
+    w.set(0, y, -1, B.STONE);
+    w.set(0, y, 0, B.LADDER);
+    w.setState(0, y, 0, { facing: 0 });
+  }
+  const p = new Player(w, { x: 0.5, y: 4, z: 0.5 });
+  p.yaw = 0;
+  for (let i = 0; i < 20; i++) p.tick(new Set(["KeyW"]));
+  const y = p.pos.y;
+  for (let i = 0; i < 40; i++) p.tick(new Set(["KeyW"]));
+  const speed = (p.pos.y - y) / 2;
+  assert.ok(speed > 2.2 && speed < 2.5, `climb ${speed}`);
+  for (let i = 0; i < 5; i++) p.tick(new Set(["ShiftLeft"]));
+  const held = p.pos.y;
+  for (let i = 0; i < 20; i++) p.tick(new Set(["ShiftLeft"]));
+  assert.ok(Math.abs(p.pos.y - held) < 0.05, "sneaking holds");
+  const top = p.pos.y;
+  for (let i = 0; i < 20; i++) p.tick(new Set());
+  assert.ok(top - p.pos.y <= 3.01, `descent ${top - p.pos.y}`);
+  assert.equal(p.health, 20);
+  w.set(0, 10, -1, 0);
+  assert.equal(w.get(0, 10, 0), 0, "ladder falls off without its wall");
+});

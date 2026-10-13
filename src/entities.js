@@ -1417,12 +1417,14 @@ export class Entities {
           : typeof id === "number"
             ? blocks[id]?.shape === "door"
               ? `textures/item/${blocks[id].key}.png`
-              : `assets/icons/${id}.png`
+              : blocks[id]?.shape === "ladder"
+                ? "textures/block/ladder.png"
+                : `assets/icons/${id}.png`
             : `textures/${items[id].icon}`,
       visual =
         typeof id === "number" &&
         !blocks[id]?.plant &&
-        blocks[id]?.shape !== "door"
+        !["door", "ladder"].includes(blocks[id]?.shape)
           ? this.renderer.blockItemMesh(id, 0.25)
           : this.renderer.spriteItemMesh(path, 0.3);
     group.add(visual);

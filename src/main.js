@@ -1261,6 +1261,17 @@ export class Game {
         ? torchPlacement(this.world, x, y, z, h.normal)
         : null;
     if (it.block === B.TORCH && !torchState) return;
+    // Ladders hang on the side face that was clicked, like Java.
+    const ladderWall =
+      shape === "ladder" && !h.normal.y
+        ? [
+            [0, -1],
+            [-1, 0],
+            [0, 1],
+            [1, 0],
+          ].findIndex(([dx, dz]) => dx === -h.normal.x && dz === -h.normal.z)
+        : -1;
+    if (shape === "ladder" && (ladderWall < 0 || !isSolid(h.id))) return;
     if (
       shape === "door" &&
       (isSolid(this.world.get(x, y + 1, z)) || p.intersects(x, y + 1, z))
@@ -1288,9 +1299,12 @@ export class Game {
           ? { axis: h.normal.x ? "x" : h.normal.z ? "z" : "y" }
           : {}),
         ...(blocks[it.block].leaf ? { persistent: true } : {}),
-        facing: ["stairs", "door", "trapdoor"].includes(shape)
-          ? facing
-          : (facing + 2) % 4,
+        facing:
+          shape === "ladder"
+            ? ladderWall
+            : ["stairs", "door", "trapdoor"].includes(shape)
+              ? facing
+              : (facing + 2) % 4,
         half:
           h.normal.y < 0 || (h.normal.y === 0 && h.point?.y % 1 > 0.5)
             ? "top"

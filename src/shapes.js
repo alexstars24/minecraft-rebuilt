@@ -103,6 +103,9 @@ export function boxesFor(
               [0, 0.5, 0, 1, 1, 0.5],
             ];
       break;
+    case "ladder":
+      // facing is the wall it hangs on: north, west, south, east.
+      return [rotateBox([0, 0, 0, 1, 1, 0.1875], s.facing || 0)];
     case "door":
       boxes = [[0, 0, 0, 1, 1, 0.1875]];
       return boxes.map((box) =>

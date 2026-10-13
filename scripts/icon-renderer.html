@@ -133,10 +133,11 @@
             done(c.toDataURL("image/png"));
           };
           im.onerror = () => done(null);
-          im.src = `/textures/item/${key}.png`;
+          im.src = `/textures/${key}.png`;
         });
       window.renderIcon = (block) => {
-        if (block.shape === "door") return sprite(block.key);
+        if (block.shape === "door") return sprite(`item/${block.key}`);
+        if (block.shape === "ladder") return sprite(`block/${block.texture}`);
         const t = block.texture,
           tex =
             typeof t === "string"
@@ -173,6 +174,7 @@
               "chest",
               "fence",
               "door",
+              "ladder",
             ].includes(b.shape)) &&
           !b.hidden,
       );
