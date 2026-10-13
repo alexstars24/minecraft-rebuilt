@@ -153,8 +153,21 @@ export class Game {
       if (this.ui.bindingCapture) return;
       const e = mappedKeyEvent(this.settings, nativeEvent);
       if (e.target.tagName === "INPUT" && e.code !== "Escape") return;
+      // F11 toggles fullscreen, as in Java. Page fullscreen (unlike the
+      // browser's own F11 mode) allows Keyboard Lock, so Escape and Ctrl+W
+      // reach the game and the mouse stays captured when Esc closes a screen.
+      if (nativeEvent.code === "F11" && !nativeEvent.repeat) {
+        nativeEvent.preventDefault();
+        if (document.fullscreenElement) document.exitFullscreen?.();
+        else
+          document.documentElement
+            .requestFullscreen?.()
+            .then(() => this.ui.state === "playing" && this.lock())
+            .catch(() => {});
+        return;
+      }
       // In a world, Ctrl/Cmd combos and function keys belong to the game
-      // (Ctrl is sprint, so Ctrl+W is common). F11/F12 stay with the browser.
+      // (Ctrl is sprint, so Ctrl+W is common). F12 stays with the browser.
       if (
         this.active &&
         (nativeEvent.ctrlKey ||
