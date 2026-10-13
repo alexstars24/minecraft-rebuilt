@@ -23,3 +23,4 @@ This folder belongs to Claude (granted by Alex, 2026-10-12): reorganize, rename 
 
 - Engine: `npm test` (must stay green).
 - Browser: `npm start` → http://localhost:4173. The game freezes simulation until pointer lock succeeds, so captured mouse movement/camera checks need a real Chrome window; menus, inventory and rendering can be checked anywhere.
+

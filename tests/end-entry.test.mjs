@@ -416,8 +416,10 @@ test("portal-frame side UVs remain nondegenerate in all four directions and End 
         n.getX(i) === 1
       )
         us.push(uv.getX(i));
+    // At least 80% of one atlas tile wide, whatever the atlas size.
+    const [u0, , u1] = r.coords.end_portal_frame_side;
     assert.ok(
-      Math.max(...us) - Math.min(...us) > 0.025,
+      Math.max(...us) - Math.min(...us) > (u1 - u0) * 0.8,
       "stretched facing " + f,
     );
   }

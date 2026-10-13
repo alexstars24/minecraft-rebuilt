@@ -487,6 +487,79 @@ for (const [id, key, name, tex, shape, tool] of [
     drop: id === 76 ? 75 : id,
     ...([75, 76, 77].includes(id) ? { interact: shape } : {}),
   });
+// The 16 Java dye colors and their block families: wool (white is 41),
+// concrete, terracotta, stained glass and concrete powder.
+export const colors = [
+  "white",
+  "orange",
+  "magenta",
+  "light_blue",
+  "yellow",
+  "lime",
+  "pink",
+  "gray",
+  "light_gray",
+  "cyan",
+  "purple",
+  "blue",
+  "brown",
+  "green",
+  "red",
+  "black",
+];
+const titleCase = (key) =>
+  key
+    .split("_")
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(" ");
+export const colored = {
+  wool: {},
+  concrete: {},
+  terracotta: {},
+  stained_glass: {},
+  concrete_powder: {},
+};
+def(186, "terracotta", "Terracotta", "terracotta", {
+  hardness: 1.25,
+  tool: "pickaxe",
+  requires: 0,
+});
+for (const [i, color] of colors.entries()) {
+  const wool = color === "white" ? 41 : 150 + i;
+  if (color !== "white")
+    def(wool, `${color}_wool`, `${titleCase(color)} Wool`, `${color}_wool`, {
+      hardness: 0.8,
+      sound: "wool",
+    });
+  colored.wool[color] = wool;
+  for (const [family, base, opts] of [
+    ["concrete", 170, { hardness: 1.8, tool: "pickaxe", requires: 0 }],
+    ["terracotta", 190, { hardness: 1.25, tool: "pickaxe", requires: 0 }],
+    [
+      "stained_glass",
+      210,
+      {
+        opaque: false,
+        cutout: true,
+        translucent: true,
+        hardness: 0.3,
+        drop: 0,
+        sound: "glass",
+      },
+    ],
+    [
+      "concrete_powder",
+      230,
+      { hardness: 0.5, tool: "shovel", gravity: true, sound: "sand" },
+    ],
+  ]) {
+    const id = base + i,
+      key = `${color}_${family}`;
+    def(id, key, titleCase(key), key, opts);
+    colored[family][color] = id;
+  }
+  blocks[colored.concrete_powder[color]].hardensTo = colored.concrete[color];
+}
 // Wood families beyond oak: stairs, slab, fence, door (two halves) and
 // trapdoor for every plank type, numbered from 120 in groups of six.
 export const woodPlanks = {
@@ -961,6 +1034,7 @@ for (const [key, name, food, saturation] of [
 ])
   item(key, name, { food, saturation });
 item("bucket", "Bucket", { stack: 16 });
+for (const color of colors) item(`${color}_dye`, `${titleCase(color)} Dye`);
 item("water_bucket", "Water Bucket", { stack: 1 });
 item("lava_bucket", "Lava Bucket", { stack: 1 });
 item("flint_and_steel", "Flint and Steel", { stack: 1, durability: 64 });

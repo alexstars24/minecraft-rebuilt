@@ -55,8 +55,8 @@
         const c = coords[name] || coords.stone,
           cv = document.createElement("canvas");
         cv.width = cv.height = 16;
-        const x = Math.round(c[0] * 512),
-          y = Math.round((1 - c[3]) * 512);
+        const x = Math.round(c[0] * atlas.width),
+          y = Math.round((1 - c[3]) * atlas.height);
         cv.getContext("2d").drawImage(atlas, x, y, 16, 16, 0, 0, 16, 16);
         tiles.set(name, cv);
         return cv;

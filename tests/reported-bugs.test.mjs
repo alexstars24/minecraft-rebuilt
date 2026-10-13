@@ -157,3 +157,29 @@ test("sprint-swimming like Java: low pose, ~5.6 blocks/s, follows the view", asy
   assert.equal(p.swimming, false);
   assert.equal(p.height, 1.8);
 });
+
+test("16 colors: dye recipes, colored blocks and concrete hardening", async () => {
+  const { findRecipe, smelting } = await import("../src/inventory.js");
+  const { B, colored } = await import("../src/blocks.js");
+  const g = (cells) => cells.map((id) => (id ? { id, count: 1 } : null));
+  assert.equal(
+    findRecipe(g(["red_dye", "yellow_dye", null, null]), 2)?.out,
+    "orange_dye",
+  );
+  assert.equal(
+    findRecipe(g(["blue_dye", colored.wool.red, null, null]), 2)?.out,
+    colored.wool.blue,
+  );
+  assert.equal(
+    findRecipe(g([16, 16, 16, 16, "lime_dye", 16, 16, 16, 16]), 3)?.out,
+    colored.stained_glass.lime,
+  );
+  assert.equal(smelting[35], 186);
+  const w = new World({ type: "Superflat" });
+  w.set(0, 4, 0, colored.concrete_powder.cyan);
+  w.set(1, 4, 0, B.WATER);
+  assert.equal(w.get(0, 4, 0), colored.concrete.cyan);
+  w.set(5, 4, 0, B.WATER);
+  w.set(5, 5, 0, colored.concrete_powder.red);
+  assert.equal(w.get(5, 5, 0), colored.concrete.red);
+});

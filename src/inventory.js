@@ -1,4 +1,4 @@
-import { B, items, woodPlanks, woodShapes } from "./blocks.js";
+import { B, items, woodPlanks, woodShapes, colors, colored } from "./blocks.js";
 export const sameStack = (a, b) =>
   !!a && !!b && a.id === b.id && a.durability === b.durability;
 export function catalogStack(id, full = true) {
@@ -471,6 +471,49 @@ for (const [material, ingredient] of [
 }
 shaped(B.COBBLE_STAIRS, 4, ["C  ", "CC ", "CCC"], { C: [4] });
 shaped(B.STONE_SLAB, 6, ["SSS"], { S: [3] });
+shaped(41, 1, ["SS", "SS"], { S: ["string"] });
+// Dyes from flowers, bone meal and lapis, then Java's dye mixes.
+shapeless("white_dye", 1, ["bone_meal"]);
+shapeless("red_dye", 1, [B.POPPY]);
+shapeless("yellow_dye", 1, [B.DANDELION]);
+shapeless("blue_dye", 1, ["lapis_lazuli"]);
+for (const [out, count, input] of [
+  ["orange_dye", 2, ["red_dye", "yellow_dye"]],
+  ["pink_dye", 2, ["red_dye", "white_dye"]],
+  ["light_blue_dye", 2, ["blue_dye", "white_dye"]],
+  ["lime_dye", 2, ["green_dye", "white_dye"]],
+  ["gray_dye", 2, ["black_dye", "white_dye"]],
+  ["light_gray_dye", 2, ["gray_dye", "white_dye"]],
+  ["light_gray_dye", 3, ["black_dye", "white_dye", "white_dye"]],
+  ["cyan_dye", 2, ["blue_dye", "green_dye"]],
+  ["purple_dye", 2, ["red_dye", "blue_dye"]],
+  ["magenta_dye", 2, ["purple_dye", "pink_dye"]],
+  ["magenta_dye", 3, ["blue_dye", "red_dye", "pink_dye"]],
+  ["magenta_dye", 4, ["blue_dye", "red_dye", "red_dye", "white_dye"]],
+])
+  shapeless(out, count, input);
+const anyWool = Object.values(colored.wool);
+for (const color of colors) {
+  const dye = `${color}_dye`;
+  // Any wool takes a new color from one dye; glass and terracotta dye eight.
+  shapeless(colored.wool[color], 1, [
+    dye,
+    anyWool.filter((id) => id !== colored.wool[color]),
+  ]);
+  shaped(colored.stained_glass[color], 8, ["GGG", "GDG", "GGG"], {
+    G: [16],
+    D: [dye],
+  });
+  shaped(colored.terracotta[color], 8, ["TTT", "TDT", "TTT"], {
+    T: [186],
+    D: [dye],
+  });
+  shapeless(colored.concrete_powder[color], 8, [
+    dye,
+    ...Array(4).fill(8),
+    ...Array(4).fill(11),
+  ]);
+}
 // Each wood's shapes need planks of that wood, as in Java.
 for (const [wood, ids] of Object.entries(woodShapes)) {
   const P = [woodPlanks[wood]];
@@ -604,6 +647,8 @@ export const smelting = {
   chicken: "cooked_chicken",
   mutton: "cooked_mutton",
   potato: "baked_potato",
+  35: 186,
+  37: "green_dye",
 };
 export function fuelTime(id) {
   return id === "coal" || id === "charcoal"

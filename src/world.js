@@ -502,6 +502,36 @@ export class World {
     if (previous !== id && blocks[this.get(x, y + 1, z)]?.plant)
       updatePlantSupport(this, x, y + 1, z, this.get(x, y + 1, z));
     if (previous !== id) updateWallTorches(this, x, y, z);
+    // Concrete powder hardens wherever it touches water.
+    if (previous !== id) {
+      const touches = (px, py, pz) =>
+        [
+          [1, 0, 0],
+          [-1, 0, 0],
+          [0, 1, 0],
+          [0, -1, 0],
+          [0, 0, 1],
+          [0, 0, -1],
+        ].some(
+          ([dx, dy, dz]) =>
+            this.get(px + dx, py + dy, pz + dz, false) === B.WATER,
+        );
+      if (blocks[id]?.hardensTo && touches(x, y, z))
+        this.set(x, y, z, blocks[id].hardensTo, record);
+      else if (id === B.WATER)
+        for (const [dx, dy, dz] of [
+          [1, 0, 0],
+          [-1, 0, 0],
+          [0, 1, 0],
+          [0, -1, 0],
+          [0, 0, 1],
+          [0, 0, -1],
+        ]) {
+          const n = blocks[this.get(x + dx, y + dy, z + dz, false)];
+          if (n?.hardensTo)
+            this.set(x + dx, y + dy, z + dz, n.hardensTo, record);
+        }
+    }
     if (blocks[id]?.fluid) {
       for (const [dx, dy, dz] of [
         [0, 0, 0],

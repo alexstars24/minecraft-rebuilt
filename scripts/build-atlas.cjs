@@ -134,13 +134,16 @@ const root = path.join(__dirname, "..");
       ["item-atlas.png", true],
     ]) {
       const atlas = document.createElement("canvas");
-      atlas.width = atlas.height = 512;
+      // 32-pixel cells: 256 tiles fit in 512 px, beyond that grow to 1024.
+      const size = names.length <= 256 ? 512 : 1024,
+        columns = size / 32;
+      atlas.width = atlas.height = size;
       const a = atlas.getContext("2d");
       a.imageSmoothingEnabled = false;
       const P = 8;
       for (const [i, name] of names.entries()) {
-        const px = (i % 16) * 32 + P,
-          py = Math.floor(i / 16) * 32 + P,
+        const px = (i % columns) * 32 + P,
+          py = Math.floor(i / columns) * 32 + P,
           t = await load(name, tinted);
         a.drawImage(t, px, py);
         // Repeat edge pixels into the padding for nearest-neighbor mipmaps.
@@ -156,10 +159,10 @@ const root = path.join(__dirname, "..");
         ])
           a.drawImage(t, sx, sy, 1, 1, dx, dy, P, P);
         out.coords[name] = [
-          px / 512,
-          1 - (py + 16) / 512,
-          (px + 16) / 512,
-          1 - py / 512,
+          px / size,
+          1 - (py + 16) / size,
+          (px + 16) / size,
+          1 - py / size,
         ];
       }
       out[file] = atlas.toDataURL("image/png");

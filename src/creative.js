@@ -1,4 +1,4 @@
-import { items } from "./blocks.js";
+import { items, colors } from "./blocks.js";
 
 // Authored from the game's visible category layout and item roles. This is
 // catalog data for the independently implemented blocks, not game source.
@@ -42,7 +42,19 @@ const keys = {
     "diamond_block",
     "emerald_block",
   ],
-  colored: ["white_wool", "glass", "glass_pane", "white_bed"],
+  colored: [
+    ...[
+      "wool",
+      "terracotta",
+      "concrete",
+      "concrete_powder",
+      "stained_glass",
+    ].flatMap((family) => colors.map((color) => `${color}_${family}`)),
+    "terracotta",
+    "glass",
+    "glass_pane",
+    "white_bed",
+  ],
   natural: [
     "cobweb",
     "grass_block",
@@ -161,6 +173,7 @@ const keys = {
     "golden_apple",
   ],
   ingredients: [
+    ...colors.map((color) => `${color}_dye`),
     "ghast_tear",
     "nether_brick",
     "nether_wart",

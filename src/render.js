@@ -780,7 +780,8 @@ export class VoxelRenderer {
                     })
                   : null;
             quad(
-              arrays[0],
+              // Stained glass blends like water instead of cutting out.
+              arrays[b.translucent ? 1 : 0],
               vs,
               d,
               tile,
