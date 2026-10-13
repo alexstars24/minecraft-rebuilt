@@ -560,6 +560,25 @@ for (const [i, color] of colors.entries()) {
   }
   blocks[colored.concrete_powder[color]].hardensTo = colored.concrete[color];
 }
+// Stone varieties found in underground blobs, and their polished forms.
+for (const [id, key] of [
+  [251, "granite"],
+  [252, "diorite"],
+  [253, "andesite"],
+  [254, "polished_granite"],
+  [255, "polished_diorite"],
+  [256, "polished_andesite"],
+])
+  def(id, key, titleCase(key), key, {
+    hardness: 1.5,
+    tool: "pickaxe",
+    requires: 0,
+  });
+Object.assign(B, {
+  GRANITE: 251,
+  DIORITE: 252,
+  ANDESITE: 253,
+});
 def(250, "ladder", "Ladder", "ladder", {
   shape: "ladder",
   opaque: false,

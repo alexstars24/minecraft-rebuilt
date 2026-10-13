@@ -210,3 +210,18 @@ test("ladders: climb ~2.35 blocks/s, hold when sneaking, drop with their wall", 
   w.set(0, 10, -1, 0);
   assert.equal(w.get(0, 10, 0), 0, "ladder falls off without its wall");
 });
+
+test("granite, diorite and andesite form blobs in stone across chunk borders", async () => {
+  const { B } = await import("../src/blocks.js");
+  const a = new World({ seed: "rocks" }),
+    b = new World({ seed: "rocks" });
+  let rocks = 0;
+  for (let cz = 0; cz < 3; cz++)
+    for (let cx = 0; cx < 3; cx++)
+      for (const id of a.generate(cx, cz).data)
+        if ([B.GRANITE, B.DIORITE, B.ANDESITE].includes(id)) rocks++;
+  assert.ok(rocks > 9 * 3 * 40, `rocks ${rocks}`);
+  b.generate(2, 2);
+  b.generate(1, 1);
+  assert.deepEqual(a.generate(1, 1).data, b.generate(1, 1).data);
+});

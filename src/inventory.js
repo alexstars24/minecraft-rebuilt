@@ -472,6 +472,15 @@ for (const [material, ingredient] of [
 shaped(B.COBBLE_STAIRS, 4, ["C  ", "CC ", "CCC"], { C: [4] });
 shaped(B.STONE_SLAB, 6, ["SSS"], { S: [3] });
 shaped(41, 1, ["SS", "SS"], { S: ["string"] });
+shaped(B.DIORITE, 2, ["CQ", "QC"], { C: [4], Q: ["quartz"] });
+shapeless(B.GRANITE, 1, [B.DIORITE, "quartz"]);
+shapeless(B.ANDESITE, 2, [B.DIORITE, 4]);
+for (const [rock, polished] of [
+  [251, 254],
+  [252, 255],
+  [253, 256],
+])
+  shaped(polished, 4, ["RR", "RR"], { R: [rock] });
 shaped(B.LADDER, 3, ["S S", "SSS", "S S"], { S: ["stick"] });
 // Dyes from flowers, bone meal and lapis, then Java's dye mixes.
 shapeless("white_dye", 1, ["bone_meal"]);

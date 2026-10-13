@@ -312,6 +312,35 @@ export class World {
             }
           }
         }
+    // Granite, diorite and andesite replace stone in blobs (Java: about two
+    // 64-block blobs of each per chunk between y 0 and 60). Blobs from the
+    // neighboring chunks are applied too, so they cross chunk borders.
+    if (this.meta.type !== "Superflat")
+      for (let nz = cz - 1; nz <= cz + 1; nz++)
+        for (let nx = cx - 1; nx <= cx + 1; nx++)
+          for (const [k, rock] of [B.GRANITE, B.DIORITE, B.ANDESITE].entries())
+            for (let n = 0; n < 2; n++) {
+              const r = (i) => hash(nx, k * 8 + n * 3 + i, nz, seed + 700),
+                bx = nx * 16 + r(0) * 16,
+                by = r(1) * 60,
+                bz = nz * 16 + r(2) * 16,
+                radius = 2 + r(3) * 1.6;
+              for (let y = Math.floor(by - radius); y <= by + radius; y++)
+                for (let z = Math.floor(bz - radius); z <= bz + radius; z++)
+                  for (let x = Math.floor(bx - radius); x <= bx + radius; x++) {
+                    const lx = x - cx * 16,
+                      lz = z - cz * 16;
+                    if (lx < 0 || lx > 15 || lz < 0 || lz > 15 || y < 0)
+                      continue;
+                    const d =
+                      ((x + 0.5 - bx) ** 2 + (z + 0.5 - bz) ** 2) /
+                        radius ** 2 +
+                      (y + 0.5 - by) ** 2 / (radius * 0.75) ** 2;
+                    if (d > 1) continue;
+                    const at = index(lx, y, lz);
+                    if (data[at] === B.STONE) data[at] = rock;
+                  }
+            }
     const ch = {
       cx,
       cz,
