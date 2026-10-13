@@ -175,6 +175,7 @@ const keys = {
     "chicken",
     "cooked_chicken",
     "rotten_flesh",
+    "spider_eye",
     "bread",
     "pumpkin_pie",
     "mushroom_stew",

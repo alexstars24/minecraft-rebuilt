@@ -586,6 +586,7 @@ export class Player {
         "was blown up by a Creeper",
         "tried to swim in lava",
         "was fireballed",
+        "was shot by Skeleton",
       ].includes(cause)
     ) {
       const rawDamage = n;

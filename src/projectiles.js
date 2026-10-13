@@ -152,7 +152,13 @@ export class Projectiles {
   arrow(
     pos,
     velocity,
-    { critical = false, pickup = true, age = 0, block = null } = {},
+    {
+      critical = false,
+      pickup = true,
+      age = 0,
+      block = null,
+      shooter = null,
+    } = {},
   ) {
     const group = new THREE.Group(),
       texture = this.game.renderer.texture(
@@ -180,6 +186,7 @@ export class Projectiles {
       prev: pos.clone(),
       velocity: velocity.clone(),
       critical,
+      shooter,
       pickup,
       age,
       block,
@@ -289,7 +296,7 @@ export class Projectiles {
       let nearest = wall?.distance ?? length,
         target = null;
       for (const mob of entities.mobs) {
-        if (mob.dead) continue;
+        if (mob.dead || mob === a.shooter) continue;
         const [w, h] = entities.dimensions(mob),
           p = mob.pos || mob.group.position,
           hit = rayBox(
@@ -314,6 +321,26 @@ export class Projectiles {
       if (endHit) {
         target = endHit.target;
         nearest = endHit.distance;
+      }
+      // Arrows from mobs can hit the player (0.6 x 1.8 box).
+      let hitsPlayer = false;
+      if (a.shooter && !player.dead && player.mode !== "Spectator") {
+        const hit = rayBox(
+          a.pos,
+          direction,
+          [-0.3, 0, -0.3, 0.3, player.height, 0.3],
+          player.pos.x,
+          player.pos.y,
+          player.pos.z,
+        );
+        if (hit && hit.distance <= nearest) hitsPlayer = true;
+      }
+      if (hitsPlayer) {
+        player.damage(Math.ceil(length * 2), "was shot by Skeleton");
+        this.remove(a);
+        this.game.audio.play("bow.hit", 1);
+        this.game.ui.refreshHUD();
+        continue;
       }
       if (target) {
         const base = Math.ceil(length * 2),

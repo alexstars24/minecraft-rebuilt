@@ -1060,6 +1060,7 @@ for (const [key, name, food, saturation] of [
   ["pumpkin_pie", "Pumpkin Pie", 8, 4.8],
   ["golden_apple", "Golden Apple", 4, 9.6],
   ["golden_carrot", "Golden Carrot", 6, 14.4],
+  ["spider_eye", "Spider Eye", 2, 3.2],
 ])
   item(key, name, { food, saturation });
 item("bucket", "Bucket", { stack: 16 });

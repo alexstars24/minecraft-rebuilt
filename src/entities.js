@@ -52,6 +52,20 @@ const mobInfo = {
     xp: 5,
     hostile: true,
   },
+  skeleton: {
+    skin: "skeleton/skeleton",
+    health: 20,
+    drop: "bone",
+    xp: 5,
+    hostile: true,
+  },
+  spider: {
+    skin: "spider/spider",
+    health: 16,
+    drop: "string",
+    xp: 5,
+    hostile: true,
+  },
   creeper: {
     skin: "creeper/creeper",
     health: 20,
@@ -275,6 +289,51 @@ export class Entities {
           [Math.PI / 2, 0, 0],
         );
       }
+    } else if (type === "skeleton") {
+      // Zombie proportions with 2-pixel limbs, arms raised to aim a bow.
+      head = add([0.5, 0.5, 0.5], [0, 0], [8, 8, 8], [0, 1.75, 0]);
+      body = add([0.5, 0.75, 0.25], [16, 16], [8, 12, 4], [0, 1.125, 0]);
+      for (const x of [-0.125, 0.125])
+        addLeg([0.125, 0.75, 0.125], [0, 16], [2, 12, 2], [x, 0.375, 0]);
+      for (const x of [-0.3125, 0.3125]) {
+        const arm = add(
+          [0.125, 0.75, 0.125],
+          [40, 16],
+          [2, 12, 2],
+          [x, 1.375, -0.3],
+          [Math.PI / 2, 0, 0],
+        );
+        if (x < 0 && this.renderer.spriteItemMesh) {
+          const bow = this.renderer.spriteItemMesh(
+            "textures/item/bow.png",
+            0.6,
+          );
+          bow.position.set(0, 0.42, 0.05);
+          bow.rotation.set(-Math.PI / 2, Math.PI / 2, 0);
+          arm.add(bow);
+        }
+      }
+    } else if (type === "spider") {
+      // Java spider: head, small thorax, large abdomen and eight legs.
+      head = add([0.5, 0.5, 0.5], [32, 4], [8, 8, 8], [0, 0.5625, -0.5]);
+      body = add([0.375, 0.375, 0.375], [0, 0], [6, 6, 6], [0, 0.5625, 0]);
+      add([0.625, 0.5, 0.75], [0, 12], [10, 8, 12], [0, 0.5625, 0.5625]);
+      for (const [i, z] of [0.125, 0.0625, 0, -0.0625].entries())
+        for (const side of [-1, 1]) {
+          const pivot = new THREE.Group();
+          pivot.position.set(side * 0.25, 0.5625, z);
+          const leg = skinBox(1, 0.125, 0.125, tex, 18, 0, [16, 2, 2], 64, 32);
+          leg.position.x = side * 0.5;
+          pivot.add(leg);
+          pivot.rotation.set(
+            0,
+            side * [0.785, 0.393, -0.393, -0.785][i],
+            side * -0.6,
+          );
+          pivot.userData.spiderLeg = { side, i };
+          group.add(pivot);
+          legs.push(pivot);
+        }
     } else if (type === "creeper") {
       head = add([0.5, 0.5, 0.5], [0, 0], [8, 8, 8], [0, 1.375, 0]);
       body = add([0.5, 0.75, 0.25], [16, 16], [8, 12, 4], [0, 0.75, 0]);
@@ -457,7 +516,9 @@ export class Entities {
           ? 0.4
           : e.type === "silverfish"
             ? 0.4
-            : 0.6) * scale,
+            : e.type === "spider"
+              ? 1.4
+              : 0.6) * scale,
       (e.type === "chicken"
         ? 0.7
         : e.type === "pig"
@@ -466,15 +527,17 @@ export class Entities {
             ? 1.4
             : e.type === "sheep"
               ? 1.3
-              : e.type === "zombie"
+              : e.type === "zombie" || e.type === "skeleton"
                 ? 1.95
-                : e.type === "enderman"
-                  ? 2.9
-                  : e.type === "blaze"
-                    ? 1.8
-                    : e.type === "silverfish"
-                      ? 0.3
-                      : 1.7) * scale,
+                : e.type === "spider"
+                  ? 0.9
+                  : e.type === "enderman"
+                    ? 2.9
+                    : e.type === "blaze"
+                      ? 1.8
+                      : e.type === "silverfish"
+                        ? 0.3
+                        : 1.7) * scale,
     ];
   }
   collides(e, pos) {
@@ -895,6 +958,19 @@ export class Entities {
   }
   // Java-style monster spawning: dark spots anywhere around the player
   // (caves by day too), block light 0, sky light darkened by night.
+  // Light after night darkening, as Java uses for spiders and spawning.
+  effectiveLight(x, y, z) {
+    const w = this.game.world,
+      sky = w.skyLightAt(Math.floor(x), Math.floor(y), Math.floor(z)) ?? 0,
+      block = w.blockLightAt(Math.floor(x), Math.floor(y), Math.floor(z)) ?? 0,
+      darken = Math.round(
+        (1 -
+          skyState(w.time, w.weather !== "clear", w.weather === "thunder")
+            .daylight) *
+          11,
+      );
+    return Math.max(block, sky - darken);
+  }
   spawnMonsters() {
     const p = this.game.player,
       w = this.game.world;
@@ -941,8 +1017,19 @@ export class Entities {
       const pos = { x: x + 0.5, y, z: z + 0.5 };
       if (Math.hypot(pos.x - p.pos.x, pos.y - p.pos.y, pos.z - p.pos.z) < 24)
         continue;
-      const roll = Math.random() * 205,
-        type = roll < 95 ? "zombie" : roll < 195 ? "creeper" : "enderman";
+      // Java overworld weights: zombie 95, skeleton, spider and creeper 100,
+      // enderman 10.
+      const roll = Math.random() * 405,
+        type =
+          roll < 95
+            ? "zombie"
+            : roll < 195
+              ? "skeleton"
+              : roll < 295
+                ? "spider"
+                : roll < 395
+                  ? "creeper"
+                  : "enderman";
       if (type === "enderman" && !spawnSpace(this, pos, "enderman")) continue;
       this.mob(type, pos);
     }
@@ -1062,7 +1149,7 @@ export class Entities {
       }
       // Zombies catch fire in daylight under open sky (8 seconds, 1 damage
       // per second), as in Java.
-      if (e.type === "zombie" && e.age >= 0) {
+      if (["zombie", "skeleton"].includes(e.type) && e.age >= 0) {
         const head = Math.floor(pos.y + bodyHeight * 0.9);
         if (
           w.dimension === "overworld" &&
@@ -1121,17 +1208,92 @@ export class Entities {
       }
       if (special) {
         // Their distinct movement and targeting are handled above.
+      } else if (
+        e.type === "spider" &&
+        !e.flee &&
+        !e.provoked &&
+        (this.effectiveLight(pos.x, pos.y + 0.5, pos.z) >= 9 ||
+          !canTarget ||
+          dist >= 16)
+      ) {
+        // Java spiders are neutral in bright light unless hit.
+        if (e.wander <= 0) {
+          e.yaw = Math.random() * Math.PI * 2;
+          e.wander = 40 + Math.random() * 120;
+        }
+        moving = e.wander > 50;
+      } else if (
+        e.type === "skeleton" &&
+        canTarget &&
+        dist < 16 &&
+        seesPlayer
+      ) {
+        // Keep range, strafe a little and loose an arrow every 2 seconds
+        // (1 on Hard).
+        e.yaw = Math.atan2(-(p.pos.x - pos.x), -(p.pos.z - pos.z));
+        moving = dist > 8;
+        if (dist < 5) {
+          e.yaw += Math.PI;
+          moving = true;
+        }
+        e.bowTimer = (e.bowTimer ?? 30) - 1;
+        if (e.bowTimer <= 0) {
+          e.bowTimer = w.meta.difficulty === "Hard" ? 20 : 40;
+          const from = new THREE.Vector3(pos.x, pos.y + 1.6, pos.z),
+            dx = p.pos.x - pos.x,
+            dz = p.pos.z - pos.z,
+            dy = p.pos.y + p.height / 3 - from.y,
+            horizontal = Math.hypot(dx, dz),
+            spread =
+              14 - { Easy: 1, Normal: 2, Hard: 3 }[w.meta.difficulty] * 4;
+          const velocity = new THREE.Vector3(dx, dy + horizontal * 0.2, dz)
+            .normalize()
+            .add(
+              new THREE.Vector3(
+                Math.random() - 0.5,
+                Math.random() - 0.5,
+                Math.random() - 0.5,
+              ).multiplyScalar(0.015 * spread),
+            )
+            .normalize()
+            .multiplyScalar(1.6);
+          this.game.projectiles.arrow(from, velocity, {
+            pickup: false,
+            shooter: e,
+          });
+          this.game.audio.play("bow.shoot", 1, 0.8 + Math.random() * 0.4, pos);
+        }
       } else if (e.info.hostile && dist < 24 && canTarget) {
         e.yaw = Math.atan2(-(p.pos.x - pos.x), -(p.pos.z - pos.z));
         moving = dist > 1.35 && !e.fuse;
+        // Spiders leap at a nearby target.
+        if (
+          e.type === "spider" &&
+          e.onGround &&
+          dist > 2 &&
+          dist < 6 &&
+          Math.random() < 0.1
+        ) {
+          e.velY = 0.4;
+          e.velX = -Math.sin(e.yaw) * 0.4;
+          e.velZ = -Math.cos(e.yaw) * 0.4;
+        }
         if (
           dist < 1.65 &&
           seesPlayer &&
           e.attack === 0 &&
-          ["zombie", "silverfish"].includes(e.type)
+          ["zombie", "silverfish", "spider"].includes(e.type)
         ) {
           p.damage(
-            e.type === "silverfish" ? 1 : w.meta.difficulty === "Hard" ? 4 : 3,
+            e.type === "silverfish"
+              ? 1
+              : e.type === "spider"
+                ? w.meta.difficulty === "Hard"
+                  ? 3
+                  : 2
+                : w.meta.difficulty === "Hard"
+                  ? 4
+                  : 3,
           );
           e.attack = 20;
           this.game.audio.play("hurt");
@@ -1205,7 +1367,8 @@ export class Entities {
           jump.y += 1.05;
           jump.x += dx * 5;
           jump.z += dz * 5;
-          if (!this.collides(e, jump)) e.velY = 0.42;
+          if (e.type === "spider") e.velY = 0.2;
+          else if (!this.collides(e, jump)) e.velY = 0.42;
           else if (!following) e.yaw += 0.3;
         }
       }
@@ -1227,14 +1390,6 @@ export class Entities {
         if (m.material?.color)
           m.material.color.setRGB(1, e.hurt ? 0.45 : 1, e.hurt ? 0.45 : 1);
       });
-      if (
-        e.type === "zombie" &&
-        w.time > 0 &&
-        w.time < 12000 &&
-        w.tickCount % 20 === 0 &&
-        w.column(pos.x, pos.z).height < pos.y
-      )
-        e.health--;
       if (e.health <= 0) this.kill(e);
     }
     // Living entities push apart, including a newborn between its parents.
@@ -1345,6 +1500,7 @@ export class Entities {
     e.health -= damage;
     e.hurt = 10;
     e.flee = 100;
+    if (e.type === "spider") e.provoked = true;
     e.love = 0;
     if (e.type === "enderman") e.anger = 400 + Math.floor(Math.random() * 400);
     this.knockback(e, -Math.sin(p.yaw), -Math.cos(p.yaw));
@@ -1372,6 +1528,7 @@ export class Entities {
     e.health -= damage;
     e.hurt = 10;
     e.flee = 100;
+    if (e.type === "spider") e.provoked = true;
     e.love = 0;
     this.knockback(e, direction.x, direction.z);
     this.game.player.stats.kills += e.health <= 0 ? 1 : 0;
@@ -1422,6 +1579,11 @@ export class Entities {
       if (e.type === "cow") this.drop("leather", 1, pos);
       if (e.type === "sheep") this.drop(B.WHITE_WOOL, 1, pos);
       if (e.type === "chicken") this.drop("feather", 1, pos);
+      // Java: skeletons drop 0-2 arrows too, spiders a spider eye 1 in 3.
+      if (e.type === "skeleton")
+        this.drop("arrow", Math.floor(Math.random() * 3), pos);
+      if (e.type === "spider" && Math.random() < 1 / 3)
+        this.drop("spider_eye", 1, pos);
       if (credited) this.game.player.xp += e.info.xp;
     }
   }
