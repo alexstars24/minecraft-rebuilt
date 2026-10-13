@@ -483,12 +483,18 @@ canvas#game {
   height: 9px;
   gap: 0;
 }
+/* Java draws these 9 px icons every 8 px, so neighbors share their outline.
+   No repeat: a repeating background leaked slivers above and below. */
 .heart,
 .food-icon {
   width: 9px;
   height: 9px;
+  flex: none;
+  margin-right: -1px;
   position: relative;
-  background: url("../textures/gui/sprites/hud/heart/container.png") center/100%;
+  background: url("../textures/gui/sprites/hud/heart/container.png") 0 0 / 9px
+    9px no-repeat;
+  image-rendering: pixelated;
 }
 .heart img,
 .food-icon img {
@@ -497,6 +503,7 @@ canvas#game {
   top: 0;
   width: 9px;
   height: 9px;
+  image-rendering: pixelated;
 }
 .food-icon {
   background-image: url("../textures/gui/sprites/hud/food_empty.png");
@@ -537,6 +544,8 @@ canvas#game {
 .air img {
   width: 9px;
   height: 9px;
+  margin-right: -1px;
+  image-rendering: pixelated;
 }
 .item-name {
   position: absolute;
@@ -942,6 +951,8 @@ canvas#game {
 .armor-bar img {
   width: 9px;
   height: 9px;
+  margin-right: -1px;
+  image-rendering: pixelated;
 }
 
 .catalog::-webkit-scrollbar {
