@@ -1312,6 +1312,7 @@ export class VoxelRenderer {
     this.animatedAtlas.update(this.animationTime);
     if (this.animatedItemMeshes.size)
       this.animatedItemAtlas.update(this.animationTime);
+    this.avatar.setArmor(player.inventory?.armor, (path) => this.texture(path));
     this.avatar.update(player, performance.now());
     if (this.world) this.fallingRenderer.update(this.world, alpha);
     this.avatar.group.visible = perspective !== 0;
