@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { gameRuleValue } from "./game-rules.js";
+import { skyState } from "./sky.js";
 import { bodyCollides, clipBodyMotion, suffocating } from "./body-collision.js";
 import { skinBox } from "./render.js";
 import { EndFight } from "./end-fight.js";
@@ -12,6 +13,7 @@ import {
   teleportEnderman,
   tickBlazeSpawners,
   populateProgressionMobs,
+  spawnSpace,
 } from "./progression-mobs.js";
 import {
   attachEntityLighting,
@@ -704,6 +706,25 @@ export class Entities {
         this.dimensions(e)[1],
       );
       if (e.type === "blaze") e.lighting.entityBlock.value = 1;
+      if (e.fireTicks > 0 && !e.burnFx && this.renderer.animatedPlane) {
+        const [width, height] = this.dimensions(e);
+        e.burnFx = new THREE.Group();
+        for (let n = 0; n < 3; n++) {
+          const plane = this.renderer.animatedPlane(
+            "fire_0",
+            width * 1.4,
+            height * 0.55,
+          );
+          plane.position.set(0, height * (0.25 + n * 0.3), -n * 0.02);
+          e.burnFx.add(plane);
+        }
+        e.group.add(e.burnFx);
+      }
+      if (e.burnFx) {
+        e.burnFx.visible = e.fireTicks > 0 && !e.dead;
+        e.burnFx.rotation.y =
+          this.renderer.camera.rotation.y - e.group.rotation.y;
+      }
       if (e.flames) {
         e.flames.visible = e.charged && !e.dead;
         e.flames.rotation.y =
@@ -870,22 +891,60 @@ export class Entities {
           this.mob(type, { x: wx + i * 2, y: w.height(wx + i * 2, wz), z: wz });
         localAnimals += 2;
       }
-    const night = w.time > 13000 && w.time < 23000;
+    this.spawnMonsters();
+  }
+  // Java-style monster spawning: dark spots anywhere around the player
+  // (caves by day too), block light 0, sky light darkened by night.
+  spawnMonsters() {
+    const p = this.game.player,
+      w = this.game.world;
     if (
-      night &&
-      w.meta.difficulty !== "Peaceful" &&
-      w.tickCount - this.lastNight > 200 &&
-      this.mobs.filter((m) => m.info.hostile).length < 8
-    ) {
-      this.lastNight = w.tickCount;
-      const a = Math.random() * 6.28,
-        x = p.pos.x + Math.cos(a) * 25,
-        z = p.pos.z + Math.sin(a) * 25;
-      this.mob(Math.random() > 0.4 ? "zombie" : "creeper", {
-        x,
-        y: w.height(x, z),
-        z,
-      });
+      w.meta.difficulty === "Peaceful" ||
+      w.tickCount % 20 !== 0 ||
+      this.mobs.filter((m) => m.info.hostile && !m.dead).length >= 30
+    )
+      return;
+    const sky = skyState(
+        w.time,
+        w.weather !== "clear",
+        w.weather === "thunder",
+      ),
+      skyDarken = Math.round((1 - sky.daylight) * 11);
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const a = Math.random() * Math.PI * 2,
+        r = 24 + Math.random() * 40,
+        x = Math.floor(p.pos.x + Math.cos(a) * r),
+        z = Math.floor(p.pos.z + Math.sin(a) * r);
+      if (!w.chunks.has(`${Math.floor(x / 16)},${Math.floor(z / 16)}`))
+        continue;
+      let y = Math.floor(p.pos.y + (Math.random() - 0.5) * 48);
+      y = Math.max(w.minY + 1, Math.min(w.maxY - 2, y));
+      // Settle onto a floor with two open blocks above it.
+      let found = false;
+      for (let k = 0; k < 24 && y > w.minY + 1; k++, y--)
+        if (
+          blocks[w.get(x, y - 1, z, false)]?.opaque &&
+          !isSolid(w.get(x, y, z, false)) &&
+          !isSolid(w.get(x, y + 1, z, false)) &&
+          !blocks[w.get(x, y, z, false)]?.fluid
+        ) {
+          found = true;
+          break;
+        }
+      if (!found) continue;
+      const block = w.blockLightAt(x, y, z),
+        skyLight = w.skyLightAt(x, y, z);
+      if (block === null || skyLight === null) continue;
+      if (skyLight > Math.floor(Math.random() * 32) || block > 0) continue;
+      if (Math.max(skyLight - skyDarken, block) > Math.floor(Math.random() * 8))
+        continue;
+      const pos = { x: x + 0.5, y, z: z + 0.5 };
+      if (Math.hypot(pos.x - p.pos.x, pos.y - p.pos.y, pos.z - p.pos.z) < 24)
+        continue;
+      const roll = Math.random() * 205,
+        type = roll < 95 ? "zombie" : roll < 195 ? "creeper" : "enderman";
+      if (type === "enderman" && !spawnSpace(this, pos, "enderman")) continue;
+      this.mob(type, pos);
     }
   }
   tick() {
@@ -922,7 +981,15 @@ export class Entities {
         this.mobs.splice(i, 1);
         continue;
       }
-      if (dist > 128) {
+      // Java: monsters vanish beyond 128 blocks, and beyond 32 blocks have a
+      // 1 in 800 chance each tick.
+      if (
+        dist > 128 ||
+        (e.info.hostile &&
+          !e.fromSpawner &&
+          dist > 32 &&
+          Math.random() < 1 / 800)
+      ) {
         if (e.info.hostile) this.dispose(e);
         else this.sleepMob(e);
         this.mobs.splice(i, 1);
@@ -992,6 +1059,28 @@ export class Entities {
       if (!e.hurt && suffocating(w, pos, bodyHeight * 0.85, bodyWidth)) {
         this.environmentHit(e, 1);
         if (e.dead) continue;
+      }
+      // Zombies catch fire in daylight under open sky (8 seconds, 1 damage
+      // per second), as in Java.
+      if (e.type === "zombie" && e.age >= 0) {
+        const head = Math.floor(pos.y + bodyHeight * 0.9);
+        if (
+          w.dimension === "overworld" &&
+          w.weather === "clear" &&
+          skyState(w.time).daylight > 0.5 &&
+          w.canSeeSky(Math.floor(pos.x), head, Math.floor(pos.z)) &&
+          !blocks[w.get(pos.x, pos.y + 0.5, pos.z, false)]?.fluid &&
+          Math.random() * 30 < 1.2
+        )
+          e.fireTicks = Math.max(e.fireTicks || 0, 160);
+      }
+      if (e.fireTicks > 0) {
+        if (blocks[w.get(pos.x, pos.y + 0.5, pos.z, false)]?.fluid)
+          e.fireTicks = 0;
+        else if (--e.fireTicks % 20 === 0) {
+          this.environmentHit(e, 1);
+          if (e.dead) continue;
+        }
       }
       e.attack = Math.max(0, e.attack - 1);
       e.flee = Math.max(0, e.flee - 1);

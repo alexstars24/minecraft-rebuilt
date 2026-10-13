@@ -760,6 +760,15 @@ export class World {
       (Math.imul(this.randomState, 1664525) + 1013904223) >>> 0;
     return this.randomState / 4294967296;
   }
+  skyLightAt(x, y, z) {
+    if (y > MAX_Y) return this.hasSky ? 15 : 0;
+    if (y < MIN_Y) return 0;
+    const chunk = this.chunks.get(
+      chunkKey(Math.floor(x / 16), Math.floor(z / 16)),
+    );
+    if (!chunk || !hasCurrentLighting(chunk)) return null;
+    return chunk.sky[index(((x % 16) + 16) % 16, y, ((z % 16) + 16) % 16)];
+  }
   blockLightAt(x, y, z) {
     if (y < MIN_Y || y > MAX_Y) return 0;
     const chunk = this.chunks.get(
