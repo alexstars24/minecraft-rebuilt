@@ -82,6 +82,7 @@ export class Game {
       document,
       canCapture: () => this.canCapture(),
       onCaptured: () => {
+        this.setSoftCapture(false);
         this.locked = true;
         if (this.active) this.worldInputReady = true;
         this.ui.dismissToast("Click the game window to capture the mouse.");
@@ -103,10 +104,10 @@ export class Game {
           !afterEscape
         )
           this.ui.pause();
-        else if (unexpected && afterEscape)
-          this.ui.toast("Click the game window to capture the mouse.");
+        else if (unexpected && afterEscape) this.setSoftCapture(true);
       },
       onError: () => {
+        if (this.softCapture) return;
         if (this.ui.state === "playing") {
           this.ui.toast("Click the game window to capture the mouse.");
           this.ui.refreshHUD();
@@ -147,6 +148,7 @@ export class Game {
     window.addEventListener("blur", () => {
       this.keys.clear();
       this.mouseLeft = this.mouseRight = false;
+      this.setSoftCapture(false);
       if (this.active && this.ui.state === "playing") this.ui.pause();
     });
     this.handleKeyDown = (nativeEvent) => {
@@ -201,8 +203,10 @@ export class Game {
           this.closeInventory();
           this.ui.inventoryType = null;
           this.ui.playing();
+          this.setSoftCapture(true);
           this.captureOnEscapeUp = true;
         } else if (this.ui.state === "playing") {
+          this.setSoftCapture(false);
           this.ui.pause();
         } else if (this.ui.state === "pause") this.resume();
         else if (this.ui.escapeAction) this.ui.escapeAction();
@@ -310,7 +314,7 @@ export class Game {
         this.pointerAction(code, false);
     });
     window.addEventListener("mousemove", (e) => {
-      if (!this.locked || this.ui.state !== "playing") return;
+      if (!this.inputActive || this.ui.state !== "playing") return;
       const sensitivity =
         ((this.settings.sensitivity * 0.6 + 0.2) ** 3 * 8 * 0.15 * Math.PI) /
         180;
@@ -330,7 +334,7 @@ export class Game {
       if (this.ui.state !== "playing") return;
       if (!this.locked) {
         this.lock();
-        return;
+        if (!this.softCapture) return;
       }
       const code = inputCode(this.settings, `Mouse${e.button}`);
       if (["Attack", "Use", "Pick"].includes(code))
@@ -400,7 +404,7 @@ export class Game {
       return;
     if (!this.locked) {
       this.lock();
-      return;
+      if (!this.softCapture) return;
     }
     if (action === "Attack") {
       if (teleportDragonEgg(this, this.target)) {
@@ -552,6 +556,18 @@ export class Game {
     this.ui.playing();
     this.lock();
   }
+  // After Escape closes a screen Chrome will not recapture the mouse until
+  // the next click or key press. Until then the cursor stays hidden and the
+  // game keeps playing from raw mouse movement, so closing a screen feels
+  // like Java; the next Escape opens the menu and shows the cursor.
+  get inputActive() {
+    return this.locked || this.softCapture;
+  }
+  setSoftCapture(on) {
+    this.softCapture = on;
+    document.body.classList.toggle("soft-capture", on);
+    if (on) this.ui.dismissToast("Click the game window to capture the mouse.");
+  }
   canCapture() {
     return (
       (this.active && this.ui.state === "playing") ||
@@ -578,6 +594,7 @@ export class Game {
     return this.mouseCapture.lastError;
   }
   unlock() {
+    this.setSoftCapture(false);
     this.mouseCapture.release();
     this.keys.clear();
     this.mouseLeft = this.mouseRight = false;
@@ -1374,7 +1391,7 @@ export class Game {
       : 0;
     // Inventory and chat do not pause a single-player world's simulation.
     this.player.tick(
-      this.ui.state === "playing" && this.locked
+      this.ui.state === "playing" && this.inputActive
         ? movementKeys(this.keys, this.settings, this.controlToggles)
         : new Set(),
       this.settings,
@@ -1471,7 +1488,7 @@ export class Game {
   }
   simulating() {
     if (!this.active) return false;
-    if (this.ui.state === "playing") return this.locked;
+    if (this.ui.state === "playing") return this.inputActive;
     return (
       this.worldInputReady &&
       ["inventory", "chat", "sleeping"].includes(this.ui.state)

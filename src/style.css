@@ -1124,3 +1124,10 @@ canvas#game {
     background-position-y: 48.3871%;
   }
 }
+
+/* Escape closed a screen: Chrome has released the mouse, but the game keeps
+   playing with the cursor hidden until it is captured again. */
+body.soft-capture,
+body.soft-capture * {
+  cursor: none !important;
+}
