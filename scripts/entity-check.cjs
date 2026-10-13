@@ -59,6 +59,8 @@ const assert = require("node:assert/strict"),
       game.entities.populate = () => {};
       game.world.time = 18000;
       game.world.meta.randomTickSpeed = 0;
+      // Natural spawns could put another animal in front of the test cow.
+      game.world.meta.doMobSpawning = false;
       game.player.pos = { x: 8.5, y: 4, z: 12.5 };
       game.player.prev = { ...game.player.pos };
       game.player.yaw = 0;
@@ -81,7 +83,7 @@ const assert = require("node:assert/strict"),
     });
     await resume();
     await page.waitForFunction(() => game.mobTarget?.type === "cow");
-    await page.mouse.click(640, 400);
+    await page.mouse.down(); await page.mouse.up(); // no move: moving turns the camera
     await page.waitForTimeout(150);
     assert.ok(
       await page.evaluate(() => game.entities.mobs[0].health < 10),
@@ -104,7 +106,7 @@ const assert = require("node:assert/strict"),
     });
     await resume();
     await page.waitForFunction(() => game.mobTarget?.type === "cow");
-    await page.mouse.click(640, 400);
+    await page.mouse.down(); await page.mouse.up(); // no move: moving turns the camera
     await page.waitForTimeout(600);
     report.knockback = await page.evaluate(() => ({
       z: game.entities.mobs[0].pos.z,
@@ -133,7 +135,7 @@ const assert = require("node:assert/strict"),
     });
     await resume();
     await page.waitForFunction(() => game.mobTarget?.type === "cow");
-    await page.mouse.click(640, 400);
+    await page.mouse.down(); await page.mouse.up(); // no move: moving turns the camera
     await page.waitForFunction(() => game.entities.mobs[0]?.dead);
     await pause();
     report.death = await page.evaluate(() => ({

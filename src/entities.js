@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { gameRuleValue } from "./game-rules.js";
 import { bodyCollides, clipBodyMotion, suffocating } from "./body-collision.js";
 import { skinBox } from "./render.js";
 import { EndFight } from "./end-fight.js";
@@ -824,6 +825,9 @@ export class Entities {
   }
   populate() {
     this.wakeNearby();
+    // /gamerule doMobSpawning false stops natural spawning, as in Java;
+    // spawners and existing mobs are unaffected.
+    if (!gameRuleValue(this.game.world.meta, "doMobSpawning")) return;
     populateProgressionMobs(this);
     if (
       this.game.world.dimension !== "overworld" ||

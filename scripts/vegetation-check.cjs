@@ -324,7 +324,8 @@ const fs = require("node:fs");
       const saved = await page.evaluate(async () => {
         const { loadWorld } = await import("/src/storage.js");
         const s = await loadWorld(game.world.meta.id);
-        return s.states;
+        // Saves nest each dimension (format 2).
+        return s.dimensions?.overworld?.states ?? s.states;
       });
       assert.ok(saved.some(([k, s]) => k === "5,5,-2" && s.persistent));
       for (const p of placed)

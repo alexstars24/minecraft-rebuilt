@@ -225,3 +225,11 @@ test("granite, diorite and andesite form blobs in stone across chunk borders", a
   b.generate(1, 1);
   assert.deepEqual(a.generate(1, 1).data, b.generate(1, 1).data);
 });
+
+test("doMobSpawning is a Java game rule that defaults to true", async () => {
+  const { gameRuleValue, setGameRule } = await import("../src/game-rules.js");
+  const meta = {};
+  assert.equal(gameRuleValue(meta, "doMobSpawning"), true);
+  assert.ok(setGameRule(meta, "doMobSpawning", "false").ok);
+  assert.equal(gameRuleValue(meta, "doMobSpawning"), false);
+});

@@ -71,7 +71,7 @@ const assert = require("node:assert/strict"),
     }));
     assert.equal(report.view.distance, 8);
     assert.equal(report.view.fogFar, 128);
-    assert.equal(report.view.fogNear, 96);
+    assert.equal(report.view.fogNear, 128 - 12.8); // Java: end minus a tenth
     await command("/time set 6000");
     await command("/tp @s 3 170 20 150 -16");
     await page.evaluate(() => {
@@ -113,14 +113,15 @@ const assert = require("node:assert/strict"),
     assert.equal(report.night.vertices, 6000);
     assert.equal(report.night.zenith, "05070d");
     await command("/weather rain");
-    await shot("sky-rain");
-    assert.ok(
-      await page.evaluate(
-        () =>
-          game.renderer.stars.material.opacity < 0.1 &&
-          game.renderer.sun.material.opacity === 0,
-      ),
+    // Rain strength fades in over a few seconds, as in Java.
+    await page.waitForFunction(
+      () =>
+        game.renderer.stars.material.opacity < 0.1 &&
+        game.renderer.sun.material.opacity === 0,
+      null,
+      { timeout: 20000 },
     );
+    await shot("sky-rain");
     await command("/weather clear");
     await page.evaluate(() => {
       game.world.day = 4;

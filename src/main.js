@@ -406,6 +406,9 @@ export class Game {
       this.lock();
       if (!this.softCapture) return;
     }
+    // Aim from the current view: a target from an earlier frame can be a
+    // mob that has since died or been removed.
+    this.getTarget();
     if (action === "Attack") {
       if (teleportDragonEgg(this, this.target)) {
         this.renderer.swingHand();

@@ -18,6 +18,12 @@ export const gameRules = [
     default: true,
   },
   {
+    key: "doMobSpawning",
+    label: "Spawn mobs",
+    type: "boolean",
+    default: true,
+  },
+  {
     key: "doWeatherCycle",
     label: "Update weather",
     type: "boolean",
