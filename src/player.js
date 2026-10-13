@@ -546,9 +546,13 @@ export class Player {
       else if (this.world.meta.difficulty !== "Peaceful")
         this.hunger = Math.max(0, this.hunger - 1);
     }
+    // Java: a full bar with saturation heals every half second, otherwise
+    // 18+ hunger heals every 4 seconds.
     if (this.hunger >= 18 && this.health < 20) {
       this.regenTicks++;
-      if (this.regenTicks >= (this.saturation > 0 ? 10 : 80)) {
+      if (
+        this.regenTicks >= (this.hunger === 20 && this.saturation > 0 ? 10 : 80)
+      ) {
         this.health = Math.min(20, this.health + 1);
         this.exhaustion += 6;
         this.regenTicks = 0;
@@ -556,8 +560,11 @@ export class Player {
     } else if (this.hunger === 0) {
       this.regenTicks++;
       if (this.regenTicks >= 80) {
-        if (this.health > 1 || this.world.meta.difficulty === "Hard")
-          this.damage(1, "starved to death");
+        // Starving stops at 5 hearts on Easy and half a heart on Normal.
+        const floor = { Easy: 10, Normal: 1, Hard: 0 }[
+          this.world.meta.difficulty
+        ];
+        if (this.health > (floor ?? 1)) this.damage(1, "starved to death");
         this.regenTicks = 0;
       }
     } else this.regenTicks = 0;
@@ -602,6 +609,8 @@ export class Player {
       }
     }
     this.health = Math.max(0, this.health - n);
+    // Java: every hit taken costs 0.1 exhaustion.
+    this.exhaustion += 0.1;
     this.hurtSequence = (this.hurtSequence || 0) + 1;
     this.hurtTime = 10;
     this.deathCause = cause;

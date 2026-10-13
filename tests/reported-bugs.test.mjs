@@ -233,3 +233,22 @@ test("doMobSpawning is a Java game rule that defaults to true", async () => {
   assert.ok(setGameRule(meta, "doMobSpawning", "false").ok);
   assert.equal(gameRuleValue(meta, "doMobSpawning"), false);
 });
+
+test("Java regen and starvation: fast heal only on a full bar, Easy stops at 5 hearts", () => {
+  const w = new World({ type: "Superflat", difficulty: "Easy" }),
+    p = new Player(w, { x: 0.5, y: 4, z: 0.5 });
+  p.onGround = true;
+  p.health = 10;
+  p.hunger = 19;
+  p.saturation = 5;
+  for (let i = 0; i < 40; i++) p.tick(new Set());
+  assert.equal(p.health, 10, "no fast regen below a full bar");
+  p.hunger = 20;
+  for (let i = 0; i < 40; i++) p.tick(new Set());
+  assert.ok(p.health > 10, "fast regen on a full bar");
+  p.hunger = 0;
+  p.saturation = 0;
+  p.health = 12;
+  for (let i = 0; i < 400; i++) p.tick(new Set());
+  assert.equal(p.health, 10, "Easy starvation stops at 5 hearts");
+});
