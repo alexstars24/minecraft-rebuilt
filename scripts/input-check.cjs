@@ -107,7 +107,8 @@ const assert = require("node:assert/strict");
     for (let n = 0; n < 4; n++) {
       await page.waitForTimeout(600);
       await page.keyboard.press("KeyE");
-      await page.getByLabel("Search Items").fill(n % 2 ? "diamond" : "leaves");
+      await page.getByRole("button", { name: "Search Items" }).click();
+      await page.locator(".catalog-search").fill(n % 2 ? "diamond" : "leaves");
       await page.keyboard.press("Escape");
       await captureAndLook("focused Creative search " + n);
     }

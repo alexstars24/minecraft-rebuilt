@@ -195,8 +195,8 @@ const assert = require("node:assert/strict");
           r.atlas.image
             .getContext("2d")
             .getImageData(
-              Math.round(u * 512),
-              Math.round((1 - v) * 512),
+              Math.round(u * r.atlas.image.width),
+              Math.round((1 - v) * r.atlas.image.height),
               16,
               16,
             ).data,

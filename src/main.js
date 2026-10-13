@@ -1551,11 +1551,15 @@ export class Game {
         this.player.pitch = -0.12;
         this.renderer.target(null);
       }
+      // Chunk work fills the frame time left after last frame's rendering,
+      // between 4 and 12 ms, so loading speeds up on capable machines while
+      // the frame rate holds (Java builds chunks on background threads).
+      const frameBudget = 1000 / Math.min(this.settings.maxFps || 120, 60);
       if (this.ui.state !== "loading")
         this.renderer.stream(
           this.player.pos,
           this.active ? this.settings.renderDistance : 5,
-          this.active ? 4 : 6,
+          clamp(frameBudget - (this.lastRenderCost || 8) - 3, 4, 12),
         );
     }
     const alpha = clamp((this.accumulator || 0) / 0.05, 0, 1);
@@ -1576,6 +1580,7 @@ export class Game {
     this.player.renderEye = simulating
       ? this.player.prevEye + (this.player.eye - this.player.prevEye) * alpha
       : this.player.eye;
+    const renderStart = performance.now();
     this.projectiles.render(simulating ? alpha : 1);
     this.entities.render(simulating ? alpha : 1);
     this.renderer.update(
@@ -1585,6 +1590,9 @@ export class Game {
       this.active ? this.thirdPerson : 0,
       simulating ? alpha : 1,
     );
+    this.lastRenderCost =
+      (this.lastRenderCost ?? 8) * 0.8 +
+      (performance.now() - renderStart) * 0.2;
     requestAnimationFrame((t) => this.frame(t));
   }
   command(text) {

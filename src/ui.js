@@ -1182,6 +1182,29 @@ export class UI {
       ?.closest(".slot")?.slotData;
   }
   inventoryKey(e) {
+    // Java: typing a character in a Creative tab jumps to Search Items and
+    // starts the query (E still closes the inventory).
+    if (
+      this.inventoryType === "inventory" &&
+      this.game.player.creative &&
+      this.creativeTab !== "search" &&
+      e.key?.length === 1 &&
+      /\S/.test(e.key) &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      !["KeyE", "KeyQ", "KeyF"].includes(e.code) &&
+      !/^Digit[1-9]$/.test(e.code)
+    ) {
+      e.preventDefault();
+      this.creativeTab = "search";
+      this.creativeSearch = e.key;
+      this.creativeScroll = 0;
+      this.inventory(this.inventoryType, this.container, true);
+      const input = this.root.querySelector(".catalog-search");
+      input?.focus();
+      input?.setSelectionRange(input.value.length, input.value.length);
+      return true;
+    }
     const hovered = this.hoveredSlot(),
       inv = this.game.player.inventory;
     if (!hovered) return false;

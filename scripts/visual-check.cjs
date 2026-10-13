@@ -41,7 +41,8 @@ const {
     await page.screenshot({ path: "tests/results/terrain.png" });
     await page.keyboard.press("KeyE");
     await page.screenshot({ path: "tests/results/creative.png" });
-    await page.getByLabel("Search Items").fill("diamond");
+    await page.getByRole("button", { name: "Search Items" }).click();
+    await page.locator(".catalog-search").fill("diamond");
     await page.locator('[data-area="catalog"]').first().click();
     await page.keyboard.press("KeyE");
     await page.waitForFunction(() => game.locked);
